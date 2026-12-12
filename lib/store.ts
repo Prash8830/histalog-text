@@ -38,10 +38,17 @@ export async function claimEvent(eventId: string): Promise<boolean> {
 }
 
 export async function diaryEntries(diaryId: string, sinceDate: string): Promise<DiaryEntry[]> {
-  const rows = await rest(
-    `sync_rows?diary_id=eq.${diaryId}&kind=eq.entry&deleted=eq.false&select=uid,data&order=updated_at.desc&limit=1500`,
-  );
-  return (rows ?? [])
+  // The database hands back at most 1000 rows a request, and six busy months can be more: read in pages.
+  const PAGE = 1000;
+  const rows: any[] = [];
+  for (let offset = 0; offset < 10 * PAGE; offset += PAGE) {
+    const page = await rest(
+      `sync_rows?diary_id=eq.${diaryId}&kind=eq.entry&deleted=eq.false&data->>date=gte.${encodeURIComponent(sinceDate)}&select=uid,data&order=uid.asc&limit=${PAGE}&offset=${offset}`,
+    );
+    rows.push(...(page ?? []));
+    if (!page || page.length < PAGE) break;
+  }
+  return rows
     .map((r: any) => ({ uid: r.uid, ...(r.data ?? {}) }))
     .filter((e: DiaryEntry) => typeof e.date === 'string' && e.date >= sinceDate && typeof e.ts === 'string');
 }
