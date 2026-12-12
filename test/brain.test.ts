@@ -126,3 +126,27 @@ test('time zones and bucket', () => {
   assert.equal(localDate(new Date('2026-12-12T23:30:00Z'), 'Asia/Kolkata'), '2026-12-13');
   assert.equal(bucketFor([{ uid: '1', kind: 'meal', date: 'd', ts: 't', value: null, data: { ingredients: ['tomato', 'rice'] } }], 'd'), 3);
 });
+
+import { applyToSession, readSession } from '../lib/session.js';
+
+test('playground session carries the diary across messages', async () => {
+  const demo = demoDiary(now, tz);
+  let s = readSession({ entries: demo.entries, triggers: [] })!;
+  assert.equal(s.entries.length, demo.entries.length);
+  const before = bucketFor(s.entries, '2026-12-12');
+  const r1 = await think({ text: 'pizza', now, tz, texter: me(), entries: s.entries, parser: stub({ meals: [{ name: 'pizza', ingredients: ['tomato', 'aged cheese', 'bread'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
+  s = applyToSession(s, r1.effects);
+  assert.ok(bucketFor(s.entries, '2026-12-12') > before);
+  const r2 = await think({ text: 'undo', now, tz, texter: me(), entries: s.entries });
+  s = applyToSession(s, r2.effects);
+  assert.equal(bucketFor(s.entries, '2026-12-12'), before);
+  s = applyToSession(s, [{ type: 'texter', patch: { triggers: ['peanut'] } }]);
+  assert.deepEqual(s.triggers, ['peanut']);
+});
+
+test('readSession rejects junk', () => {
+  assert.equal(readSession(null), null);
+  assert.equal(readSession({ entries: 'x' }), null);
+  const s = readSession({ entries: [{ uid: 'a', kind: 'evil', date: '2026-12-12', ts: 'x', value: 1, data: {} }, { uid: 'b', kind: 'meal', date: '2026-12-12', ts: '2026-12-12T10:00:00Z', value: null, data: { name: 'x' } }] })!;
+  assert.deepEqual(s.entries.map((e) => e.uid), ['b']);
+});

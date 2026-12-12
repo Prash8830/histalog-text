@@ -42,7 +42,7 @@ The model only *reads* the message. Verdicts, bucket scores and trigger stats co
 | `GET /` | Companion page: one-tap START button, QR, playground, live mirror |
 | `GET /api/health` | 200 + config check |
 | `POST /api/linq` | Linq webhook (`message.received`) |
-| `POST /api/brain` | `{"text":"had pizza"}` → the same brain on a sample diary, nothing saved |
+| `POST /api/brain` | `{"text":"had pizza", "session": …}` → the same brain on a sample diary; send back the returned `session` and the diary builds up across messages. Nothing stored server-side |
 | `GET /api/turns` | Last 5 turns, redacted, plus the live Nebius badge (model, latency, tok/s) and median reply time |
 
 ## Privacy

@@ -125,7 +125,8 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
   <section class="try">
     <div class="card">
       <h2>Try it here</h2>
-      <p class="sub">The same brain that answers iMessages, on a sample week of logs. Nothing is saved.</p>
+      <p class="sub">The same brain that answers iMessages. It starts with a sample week of logs and remembers what you add, so your bucket builds up message by message. Nothing is saved on our side; refresh to start over.</p>
+      <div class="meta" id="sessionInfo"></div>
       <div class="chips" id="chips"></div>
       <form id="f"><input id="q" placeholder="e.g. had pad thai for lunch" maxlength="300" autocomplete="off"><button class="send" id="go">Send</button></form>
       <div id="chat"></div>
@@ -143,7 +144,7 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
     <h2>Things you can text</h2>
     <div class="card">
       <table>
-        <tr><td>START</td><td>Begin. Nothing is saved until you send it.</td></tr>
+        <tr><td>START</td><td>Begin. Nothing is saved until you send it. From then on your diary is kept between texts, so your bucket and triggers build up over days, until you text DELETE.</td></tr>
         <tr><td>“porridge with banana”</td><td>Logs a meal and checks it for histamine.</td></tr>
         <tr><td>“itchy 6/10”</td><td>Logs a symptom and finds the likely meal. Reply a number to change the score.</td></tr>
         <tr><td>“can I have prawns?”</td><td>A quick verdict, what your own diary says, and a gentler swap.</td></tr>
@@ -184,6 +185,14 @@ const badge = (n) => n ? `<span class="badge" data-nebius-badge="true"><i></i>${
   $('chips').appendChild(b);
 });
 
+let session = null;
+function showSession() {
+  if (!session) return;
+  const today = new Date().toLocaleDateString('en-CA');
+  const meals = session.entries.filter((e) => e.date === today && e.kind === 'meal').length;
+  const syms = session.entries.filter((e) => e.date === today && e.kind === 'symptom').length;
+  $('sessionInfo').textContent = `Your test diary today: ${meals} meal${meals === 1 ? '' : 's'}, ${syms} symptom${syms === 1 ? '' : 's'} (${session.entries.length} logs this week). Try “how’s today?”.`;
+}
 async function ask() {
   const text = $('q').value.trim(); if (!text) return;
   $('q').value = ''; $('go').disabled = true;
@@ -191,8 +200,9 @@ async function ask() {
   chat.insertAdjacentHTML('beforeend', `<div class="bubble me">${esc(text)}</div><div class="bubble bot" id="pending">…</div>`);
   chat.scrollTop = chat.scrollHeight;
   try {
-    const r = await fetch('/api/brain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, tz: Intl.DateTimeFormat().resolvedOptions().timeZone }) });
+    const r = await fetch('/api/brain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, session }) });
     const j = await r.json();
+    if (j.session) { session = j.session; showSession(); }
     $('pending').outerHTML = `<div class="bubble bot">${esc(j.reply || j.error)}</div><div class="meta">${j.latency_ms ? `replied in ${j.latency_ms} ms ` : ''}${badge(j.nebius)}</div>`;
     loadTurns();
   } catch (e) {
