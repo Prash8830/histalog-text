@@ -43,7 +43,7 @@ function weekly(entries: DiaryEntry[], today: string): string {
   const lines = [`🗓️ Your week: ${plural(meals.length, 'meal')} over ${plural(days, 'day')}, ${plural(flares.length, 'flare')}.`];
   let worst = from, wb = -1;
   for (let d = from; d <= today; d = addDays(d, 1)) { const b = bucketFor(entries, d); if (b > wb) { wb = b; worst = d; } }
-  if (wb >= 8) lines.push(`Fullest bucket: ${new Date(worst + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long' })} (${Math.min(10, Math.round(wb))}/10).`);
+  if (wb >= 8) lines.push(`Fullest bucket: ${new Date(worst + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long' })} (${Math.min(10, Math.round(wb))} of 10).`);
   const allMeals = entries.filter((e) => e.kind === 'meal').length;
   const allFlares = entries.filter((e) => e.kind === 'symptom' && (e.value ?? 0) >= 4).length;
   if (allMeals >= 20 && allFlares >= 3) {

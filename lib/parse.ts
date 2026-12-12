@@ -31,7 +31,7 @@ Return ONLY a JSON object with exactly these keys:
 Rules:
 - meals = things they say they ate or drank (past or now). Split separate dishes. For a dish, list its usual main ingredients in plain words (e.g. pizza -> tomato, aged cheese, bread; pad thai -> rice noodles, egg, prawn, peanut, fish sauce, lime, tamarind). Say "aged cheese" for cheddar/parmesan-type cheese, keep fresh cheeses by name (mozzarella, paneer). Keep words the person used (e.g. "leftover").
 - minutes_ago: minutes between the current time and when it happened, from "an hour ago", "at 8", "at lunch", "last night" etc. Default 0. Never negative.
-- severity: map words: mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint.
+- severity: map words: slightly/a bit/a little/mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint. Never default to 5.
 - ask: questions like "can I have X", "is X ok", "X safe?", "what about X". Not meals.
 - menu: when they list 2 or more dishes to choose between (a pasted menu, "which should I order", "X or Y?", "options: ..."), put EACH dish in menu (up to 12) and leave meals and ask empty.
 - today=true for "how's today", "summary", "how am I doing". triggers=true for "my triggers", "what's causing this", "weekly report", "what should I avoid".
@@ -97,6 +97,24 @@ const SYMPTOM_WORDS: [RegExp, string][] = [
   [/brain fog|foggy/i, 'Brain fog'], [/palpitat|heart racing/i, 'Palpitations'], [/anxi/i, 'Anxiety'], [/swell/i, 'Swelling'],
 ];
 
+/**
+ * Severity from plain words when no number was given ("slightly red" → 3). The words win over the
+ * model's guess, which tends to fall back to the middle. Returns the word too, to say why.
+ */
+export function severityWords(text: string): { n: number; word: string } | null {
+  const t = text.toLowerCase();
+  if (/\b(10|[1-9])\s*(?:\/\s*10|out of 10)?\b/.test(t) && !/\b\d{1,2}\s*(?:min|mins|minutes|h|hr|hrs|hours|am|pm)\b/.test(t)) return null; // a number says it better
+  const rules: [RegExp, number][] = [
+    [/\b(worst ever|worst|unbearable|excruciating)\b/, 9],
+    [/\b(really bad|very bad|so bad|awful|terrible|horrible|severe|extreme(?:ly)?)\b/, 8],
+    [/\b(slight(?:ly)?|mild(?:ly)?|a (?:little|bit|touch)|bit of|faint(?:ly)?|barely|tiny|a tad)\b/, 3],
+    [/\b(moderate(?:ly)?|quite|fairly|pretty|medium)\b/, 5],
+    [/\b(bad|strong(?:ly)?|intense)\b/, 7],
+  ];
+  for (const [re, n] of rules) { const m = t.match(re); if (m) return { n, word: m[1] }; }
+  return null;
+}
+
 /** Pattern rules used only when the model is unreachable. */
 export function fallback(text: string): Parsed {
   const t = text.trim();
@@ -109,7 +127,7 @@ export function fallback(text: string): Parsed {
   if (/trigger|what should i avoid|report|what'?s causing/i.test(t)) return { ...p, triggers: true };
   const sev = t.match(/\b(10|[1-9])\s*(?:\/\s*10)?\b/);
   for (const [re, label] of SYMPTOM_WORDS) {
-    if (re.test(t)) p.symptoms.push({ label, severity: sev ? Number(sev[1]) : null, areas: [], minutesAgo: 0 });
+    if (re.test(t)) p.symptoms.push({ label, severity: sev ? Number(sev[1]) : severityWords(t)?.n ?? null, areas: [], minutesAgo: 0 });
   }
   const meal = t.match(/(?:^|\b)(?:had|ate|eaten|eating|drank|drinking|having)\s+(?:some\s+|a\s+|an\s+)?(.+?)(?:\s+for\s+(breakfast|lunch|dinner|snack))?[.!]?$/i);
   if (meal) {

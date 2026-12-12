@@ -31,7 +31,7 @@ test('meal is logged with histamine warning and bucket', async () => {
   assert.equal(r.intent, 'meal');
   assert.match(r.reply, /Logged lunch at 2:00pm: Pizza/);
   assert.match(r.reply, /Tomato and aged cheese are high in histamine/);
-  assert.match(r.reply, /Bucket today: 7\/10/);
+  assert.match(r.reply, /Bucket today: 7 of 10/);
   const put = r.effects.find((e) => e.type === 'put');
   assert.ok(put && put.type === 'put' && put.entry.kind === 'meal' && put.entry.data.meal === 'lunch' && put.entry.date === '2026-12-12');
 });
@@ -39,7 +39,7 @@ test('meal is logged with histamine warning and bucket', async () => {
 test('symptom links back to the risky meal and personal history', async () => {
   const demo = demoDiary(now, tz);
   const r = await think({ text: 'itchy 6', now: new Date('2026-12-12T15:30:00Z'), tz, texter: me(), entries: demo.entries, parser: stub({ symptoms: [{ label: 'Itching', severity: 6, areas: [], minutesAgo: 0 }], meals: [] }) });
-  assert.match(r.reply, /Logged itching 6\/10/);
+  assert.match(r.reply, /Logged itching, 6 out of 10,/);
   assert.ok(r.effects.some((e) => e.type === 'put' && e.entry.kind === 'symptom' && e.entry.value === 6));
 });
 
@@ -154,7 +154,43 @@ test('readSession rejects junk', () => {
 test('a risky drink is flagged even when the model lists other ingredients', async () => {
   const r = await think({ text: 'red wine', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'red wine', ingredients: ['grapes'], minutesAgo: 0, type: 'drink', leftover: false }] }) });
   assert.match(r.reply, /Wine is high in histamine/);
-  assert.match(r.reply, /Bucket today: 4\/10/);
+  assert.match(r.reply, /Bucket today: 4 of 10/);
   const c = await think({ text: 'curry', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'curry', ingredients: ['chicken', 'coconut milk'], minutesAgo: 0, type: 'dinner', leftover: false }] }) });
   assert.doesNotMatch(c.reply, /Tomato/);
+});
+
+// ---------- v5: feedback from testers ----------
+
+test('severities and bucket levels never look like dates', async () => {
+  const r = await think({ text: 'flushing 5', now, tz, texter: me(), entries: [], parser: stub({ symptoms: [{ label: 'Flushing', severity: 5, areas: [], minutesAgo: 0 }], meals: [] }) });
+  assert.match(r.reply, /Logged flushing, 5 out of 10, at/);
+  assert.doesNotMatch(r.reply, /\b\d{1,2}\/10\b/);
+});
+
+test('mild words score low even when the model guesses the middle', async () => {
+  const r = await think({ text: 'face slightly red', now, tz, texter: me(), entries: [], parser: stub({ symptoms: [{ label: 'Flushing', severity: 5, areas: ['face'], minutesAgo: 0 }], meals: [] }) });
+  assert.match(r.reply, /flushing, 3 out of 10/);
+  assert.match(r.reply, /I went by “slightly”/);
+  const put = r.effects.find((e) => e.type === 'put');
+  assert.ok(put && put.type === 'put' && put.entry.value === 3);
+  const n = await think({ text: 'slightly itchy 6', now, tz, texter: me(), entries: [], parser: stub({ symptoms: [{ label: 'Itching', severity: 6, areas: [], minutesAgo: 0 }], meals: [] }) });
+  assert.match(n.reply, /itching, 6 out of 10/); // a number beats the words
+});
+
+test('two symptoms in one text get one reply', async () => {
+  const r = await think({ text: 'itchy and flushed', now, tz, texter: me(), entries: [], parser: stub({ symptoms: [{ label: 'Itching', severity: 4, areas: [], minutesAgo: 0 }, { label: 'Flushing', severity: 6, areas: [], minutesAgo: 0 }], meals: [] }) });
+  assert.match(r.reply, /Logged itching \(4 out of 10\) and flushing \(6 out of 10\) at/);
+  assert.equal((r.reply.match(/🪣 Bucket/g) ?? []).length, 1);
+  assert.equal(r.effects.filter((e) => e.type === 'put').length, 2);
+});
+
+test('the bucket is explained to new people and on request', async () => {
+  const r = await think({ text: 'pizza for lunch', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'pizza', ingredients: ['tomato', 'bread'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
+  assert.match(r.reply, /The bucket adds up/);
+  assert.match(r.reply, /how bad from 1 to 10/);
+  const q = await think({ text: 'what is the bucket?', now, tz, texter: me(), entries: [] });
+  assert.equal(q.intent, 'bucket_what');
+  const demo = demoDiary(now, tz);
+  const old = await think({ text: 'rice for lunch', now, tz, texter: me(), entries: demo.entries, parser: stub({ meals: [{ name: 'rice', ingredients: ['rice'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
+  assert.doesNotMatch(old.reply, /The bucket adds up/);
 });

@@ -5,7 +5,7 @@ const SITE = 'https://histalog-text.vercel.app';
 import { canonical } from './engine/foods.js';
 import { tablePriors } from './engine/priors.js';
 import { explain, explainIngredient, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
-import { menuList, parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
+import { menuList, parse, severityWords, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
 import type { NebiusTelemetry } from './nebius.js';
 import { addDays, clock, gap, localDate, localMinute } from './time.js';
 
@@ -64,15 +64,19 @@ const WINDOW_MS = 6 * 3600000;
 const EMERGENCY = /can'?t breathe|cannot breathe|struggling to breathe|throat (?:is )?(?:closing|swelling|tight)|tongue (?:is )?swell|lips? (?:are |is )?swell|anaphyla|fainted|passing out/i;
 const EMERGENCY_TEXT = '⚠️ Trouble breathing, or swelling of your lips, tongue or throat, can be an emergency. Use your adrenaline pen if you have one and call 999 (UK), 112 (EU) or 911 (US) now.';
 
+/** Shown the first few times someone sees the bucket, and when they ask what it is. */
+export const BUCKET_WHAT = '🪣 The bucket adds up today’s higher-histamine food, short sleep and other extras, from 0 to 10. Most people react when it’s nearly full, so a low bucket means room to spare.';
+
 export const HELP = [
   'Hi, I’m HistaLog 🌿 your histamine diary, right here in iMessage.',
   'Just text me like a friend:',
   '• “oats and blueberries for breakfast”',
-  '• “itchy skin 6/10”',
+  '• “itchy skin, about a 6”',
   '• “can I have avocado?”, or a menu: “risotto, salmon or pizza?”',
   '• “how’s today?”, “my triggers” or “my chart”',
   '• REMIND ON for a gentle check-in each evening',
-  'I score your histamine bucket as you go and spot your personal triggers over time.',
+  'I keep score of your histamine bucket as you go and spot your personal triggers over time.',
+  BUCKET_WHAT,
   'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
 ].join('\n');
 
@@ -128,7 +132,7 @@ export function bucketFor(entries: DiaryEntry[], date: string): number {
 export function bucketLine(b: number, label = 'today'): string {
   const shown = Math.min(10, Math.round(b));
   const word = b >= 10 ? 'full' : b >= 8 ? 'nearly full' : b >= 4 ? 'filling up' : 'low';
-  return `🪣 Bucket ${label}: ${shown}/10, ${word}.`;
+  return `🪣 Bucket ${label}: ${shown} of 10, ${word}.`;
 }
 const dayLabel = (date: string, ctx: BrainInput) => {
   const today = localDate(ctx.now, ctx.tz);
@@ -247,23 +251,39 @@ function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effe
   return lines.join('\n');
 }
 
-function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], effects: Effect[], justLogged: Set<string>): string {
+const sevText = (n: number) => `${n} out of 10`;
+
+function logSymptoms(syms: ParsedSymptom[], ctx: BrainInput, entries: DiaryEntry[], effects: Effect[], justLogged: Set<string>): string {
+  const s = syms[0];
   let minutesAgo = s.minutesAgo;
   // "woke up with…" / "this morning" with no time given: put it at 7am.
   const nowMin = localMinute(ctx.now, ctx.tz);
   if (!minutesAgo && /woke up|waking up|this morning|overnight/i.test(ctx.text) && nowMin > 9 * 60) minutesAgo = nowMin - 7 * 60;
   const at = new Date(ctx.now.getTime() - minutesAgo * 60000);
   const date = localDate(at, ctx.tz);
-  const severity = s.severity ?? 5;
-  const uid = `txt:${randomUUID()}`;
-  const entry = {
-    kind: 'symptom', date, ts: at.toISOString(), value: severity,
-    data: { label: s.label, severity, areas: s.areas, context: [], via: 'text', ...(s.severity == null ? { guessed: true } : {}) },
-  };
-  entries.push({ uid, ...entry });
-  effects.push({ type: 'put', uid, entry });
-
-  const lines = [`📝 Logged ${s.label.toLowerCase()} ${severity}/10 at ${clock(at, ctx.tz)}.${s.severity == null ? ' Reply with a number (1–10) to change it.' : ''}`];
+  // Plain words ("slightly", "a bit", "awful") beat the model's middle-of-the-road guess when no number was given.
+  const words = severityWords(ctx.text);
+  const logged = syms.map((x, i) => {
+    const sev = words ? words.n : x.severity;
+    const severity = sev ?? 5;
+    const xAt = i === 0 ? at : new Date(ctx.now.getTime() - (x.minutesAgo || minutesAgo) * 60000);
+    const uid = `txt:${randomUUID()}`;
+    const entry = {
+      kind: 'symptom', date: localDate(xAt, ctx.tz), ts: xAt.toISOString(), value: severity,
+      data: { label: x.label, severity, areas: x.areas, context: [], via: 'text', ...(sev == null || words ? { guessed: true } : {}) },
+    };
+    entries.push({ uid, ...entry });
+    effects.push({ type: 'put', uid, entry });
+    return { label: x.label.toLowerCase(), severity, guessed: sev == null };
+  });
+  const uids = new Set(effects.slice(-syms.length).map((e) => (e.type === 'put' ? e.uid : '')));
+  const severity = Math.max(...logged.map((l) => l.severity));
+  const what = logged.length === 1
+    ? `${logged[0].label}, ${sevText(logged[0].severity)},`
+    : `${list(logged.map((l) => `${l.label} (${sevText(l.severity)})`))}`;
+  const why = words ? ` I went by “${words.word}”: reply with a number from 1 to 10 if that’s off.`
+    : logged.some((l) => l.guessed) ? ' I’ve put 5 out of 10 for now: reply with a number from 1 to 10 to change it.' : '';
+  const lines = [`📝 Logged ${what} at ${clock(at, ctx.tz)}.${why}`];
   // Meals in the 6 h before (people often log the meal and the symptom together), riskiest and closest first.
   const t = at.getTime();
   const before = meals(entries)
@@ -284,7 +304,7 @@ function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], ef
   }
   if (top && top.bad.length) {
     lines.push(`🔎 Likely link: ${top.m.data?.name ?? 'your meal'} ${gap(top.d)} before (${list(top.bad.slice(0, 3).map((b) => say(b.word)))}).`);
-    const p = personalLine(top.bad[0].word, entries.filter((e) => e.uid !== uid));
+    const p = personalLine(top.bad[0].word, entries.filter((e) => !uids.has(e.uid)));
     if (p) lines.push(p);
   } else if (top) {
     lines.push(`🔎 Your last meal (${top.m.data?.name ?? 'meal'}, ${gap(top.d)} before) looks low-histamine, so this may be something else: sleep, stress, heat or your cycle can fill the bucket too.`);
@@ -324,10 +344,10 @@ function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, 
     if (swap) lines.push(`💡 Gentler swap: ${swap}.`);
   } else if (RISKY(cls)) {
     const swap = swapFor([a.food, ...because].join(' '));
-    lines.push(b >= 8 ? `Your bucket is already ${Math.min(10, Math.round(b))}/10 today, so I’d save it for another day.` : b >= 4 ? `Your bucket is at ${Math.round(b)}/10 today, so keep it small if you do.` : 'Your bucket is low today, so a small portion is less likely to tip it over.');
+    lines.push(b >= 8 ? `Your bucket is already at ${Math.min(10, Math.round(b))} of 10 today, so I’d save it for another day.` : b >= 4 ? `Your bucket is at ${Math.round(b)} of 10 today, so keep it small if you do.` : 'Your bucket is low today, so a small portion is less likely to tip it over.');
     if (swap) lines.push(`💡 Gentler swap: ${swap}.`);
   } else if (cls === 'medium' && b >= 8) {
-    lines.push(`Your bucket is ${Math.min(10, Math.round(b))}/10 today, so go easy.`);
+    lines.push(`Your bucket is at ${Math.min(10, Math.round(b))} of 10 today, so go easy.`);
   }
   return lines.join('\n');
 }
@@ -383,7 +403,7 @@ function today(ctx: BrainInput, entries: DiaryEntry[]): string {
   if (!day.length) return 'Nothing logged yet today. Text me your first meal, e.g. “porridge with apple”.';
   const t = (e: DiaryEntry) => clock(new Date(e.ts), ctx.tz);
   const ms = meals(day).map((m) => `${m.data?.name ?? 'Meal'} (${t(m)})`);
-  const ss = symptoms(day).map((s) => `${String(s.data?.label ?? 'symptom').toLowerCase()} ${s.value ?? s.data?.severity}/10 (${t(s)})`);
+  const ss = symptoms(day).map((s) => `${String(s.data?.label ?? 'symptom').toLowerCase()} ${s.value ?? s.data?.severity} out of 10 (${t(s)})`);
   const lines = [`📅 Today so far`, bucketLine(bucketFor(entries, date))];
   lines.push(`🍽 ${ms.length ? ms.join(', ') : 'no meals yet'}`);
   lines.push(`🩺 ${ss.length ? ss.join(', ') : 'no symptoms 🙌'}`);
@@ -464,6 +484,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     return done(`${HELP}\n\nReply START to begin. Nothing is saved until you do.`, 'intro');
   }
   if (/^(help|\?|menu|commands|info)$/.test(word)) return done(HELP, 'help');
+  if (/^(?:what(?:'s| is| does)?|whats|explain)?\s*(?:the |my |a |this )?(?:histamine )?bucket(?: mean| means)?\??$/.test(word)) return done(BUCKET_WHAT, 'bucket_what');
   const remind = word.match(/^(?:remind(?:er|ers)?|check ?ins?|nudge)(?: me)?(?: (on|off|stop|yes|no))?(?: (?:at|around) (\d{1,2})(?: ?(am|pm))?)?$/);
   if (remind) {
     if (remind[1] === 'off' || remind[1] === 'stop' || remind[1] === 'no') {
@@ -485,7 +506,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     const last = [...entries].filter((e) => e.data?.via === 'text').sort((a, b) => b.ts.localeCompare(a.ts) || 0)[0];
     if (!last) return done('Nothing from texts to undo.', 'undo');
     effects.push({ type: 'delete', uid: last.uid });
-    return done(`↩️ Removed: ${last.data?.name ?? last.data?.label ?? last.kind}${last.kind === 'symptom' ? ` ${last.value}/10` : ''}.`, 'undo');
+    return done(`↩️ Removed: ${last.data?.name ?? last.data?.label ?? last.kind}${last.kind === 'symptom' ? ` ${last.value} out of 10` : ''}.`, 'undo');
   }
   const link = text.match(/^link\s*:?\s*([a-z0-9 -]{6,12})$/i);
   if (link) {
@@ -503,7 +524,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
       const v = Number(num[1]);
       const { uid, ...rest } = lastSym;
       effects.push({ type: 'put', uid, entry: { ...rest, value: v, data: { ...rest.data, severity: v, guessed: undefined } } });
-      return done(`Updated: ${String(lastSym.data?.label ?? 'symptom').toLowerCase()} is now ${v}/10.`, 'severity');
+      return done(`Updated: ${String(lastSym.data?.label ?? 'symptom').toLowerCase()} is now ${v} out of 10.`, 'severity');
     }
   }
   if (/^(my )?(chart|charts|graph|timeline|report|food timeline)$/.test(word)) {
@@ -526,7 +547,8 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   }
   if (parsed.meals.length) { out.push(logMeals(parsed.meals, ctx, entries, effects)); intents.push('meal'); }
   const justLogged = new Set(effects.filter((e) => e.type === 'put').map((e) => e.uid));
-  for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects, justLogged)); intents.push('symptom'); }
+  if (parsed.symptoms.length) { out.push(logSymptoms(parsed.symptoms, ctx, entries, effects, justLogged)); intents.push('symptom'); }
+  const justLoggedAll = new Set(effects.filter((e) => e.type === 'put').map((e) => e.uid));
   let menu = parsed.menu ?? [];
   if (menu.length < 2 && !parsed.meals.length && !parsed.symptoms.length) {
     const names = menuList(text);
@@ -536,7 +558,10 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   else for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
   if (parsed.today) { out.push(today(ctx, entries)); intents.push('today'); }
   if (parsed.triggers) { out.push(triggerReport(entries, localDate(ctx.now, ctx.tz))); intents.push('triggers'); }
-  if (parsed.meals.length && !parsed.symptoms.length && !parsed.ask.length) out.push('Feel anything in the next few hours? Just text me, e.g. “itchy 6”.');
+  if (parsed.meals.length && !parsed.symptoms.length && !parsed.ask.length) out.push('If you notice a reaction in the next few hours (itching, flushing, a headache…), text me what it is and how bad from 1 to 10, e.g. “itchy 6”. Feel fine? No need to reply.');
+  // New here: say what the bucket is the first few times it shows up.
+  const before = entries.filter((e) => (e.kind === 'meal' || e.kind === 'symptom') && !justLoggedAll.has(e.uid)).length;
+  if (before < 4 && out.some((o) => o.includes('🪣 Bucket'))) out.push(BUCKET_WHAT);
   if (!out.length && parsed.chat) { out.push(parsed.chat); intents.push('chat'); }
   if (!out.length) {
     out.push('I didn’t catch a meal or a symptom there. Try “chicken and rice for dinner”, “headache 4” or “can I have mango?”. Text HELP for more.');
