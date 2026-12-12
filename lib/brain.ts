@@ -185,8 +185,11 @@ function mealTypeFor(minute: number): ParsedMeal['type'] {
 /** Risky words of a meal: its ingredients, or the dish itself if no ingredient explains it. */
 function mealRisks(name: string, ings: string[]): { word: string; cls: HistamineClass }[] {
   const r = risky(ings);
-  if (r.length || ings.filter((i) => i !== name.toLowerCase()).length) return r;
-  const ex = explain(name);
+  const n = name.toLowerCase();
+  const ex = explainIngredient(n);
+  // The dish name counts when it names the risky food itself ("red wine"), not when it's a guess about a dish ("curry" → tomato).
+  const named = RISKY(ex.cls) && ex.because.some((w) => n.includes(w)) ? [{ word: ex.because[0], cls: ex.cls }] : [];
+  if (r.length || ings.filter((i) => i !== n).length) return [...named.filter((x) => !r.some((y) => y.word === x.word)), ...r].sort((a, b) => RANK[b.cls] - RANK[a.cls]);
   return RISKY(ex.cls) ? [{ word: ex.because[0] ?? name, cls: ex.cls }] : [];
 }
 const up = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);

@@ -150,3 +150,10 @@ test('readSession rejects junk', () => {
   const s = readSession({ entries: [{ uid: 'a', kind: 'evil', date: '2026-12-12', ts: 'x', value: 1, data: {} }, { uid: 'b', kind: 'meal', date: '2026-12-12', ts: '2026-12-12T10:00:00Z', value: null, data: { name: 'x' } }] })!;
   assert.deepEqual(s.entries.map((e) => e.uid), ['b']);
 });
+
+test('a risky drink is flagged even when the model lists other ingredients', async () => {
+  const r = await think({ text: 'red wine', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'red wine', ingredients: ['grapes'], minutesAgo: 0, type: 'drink', leftover: false }] }) });
+  assert.match(r.reply, /Wine is high in histamine/);
+  const c = await think({ text: 'curry', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'curry', ingredients: ['chicken', 'coconut milk'], minutesAgo: 0, type: 'dinner', leftover: false }] }) });
+  assert.doesNotMatch(c.reply, /Tomato/);
+});
