@@ -371,7 +371,7 @@ export function answerMenu(dishes: { food: string; ingredients: string[] }[], ct
   if (!safe) lines.push('Nothing here is truly gentle. Pick the top one, ask for sauces and cheese on the side, and keep the portion small.');
   else {
     const green = rated.some((r) => !r.personal && r.cls === 'low');
-    lines.push(b >= 8 ? 'Your bucket is nearly full, so stick to the top pick.' : b >= 4 ? (green ? 'Your bucket is filling up, so the 🟢 ones are your best bets.' : 'Your bucket is filling up, so the top pick is your best bet.') : 'Your bucket is low, so a 🟡 one is fine in a normal portion.');
+    lines.push(b >= 8 ? 'Your bucket is nearly full, so stick to the top pick.' : b >= 4 ? (green ? 'Your bucket is filling up, so the 🟢 ones are your best bets.' : 'Your bucket is filling up, so the top pick is your best bet.') : rated.some((r) => !r.personal && r.cls === 'medium') ? 'Your bucket is low, so a 🟡 one is fine in a normal portion.' : 'Your bucket is low, so you have some room, but the top picks are still the gentlest.');
   }
   lines.push('Text me what you end up having so I can log it.');
   return lines.join('\n');
