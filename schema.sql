@@ -35,3 +35,7 @@ alter table public.text_events enable row level security;
 alter table public.texters add column if not exists remind_hour smallint check (remind_hour between 0 and 23);
 alter table public.texters add column if not exists tz text;
 alter table public.texters add column if not exists last_nudge date;
+
+-- Hourly check-in run (Vercel Hobby allows only daily crons). <CRON_SECRET> is the value in .env.local / Vercel.
+-- create extension if not exists pg_cron; create extension if not exists pg_net;
+-- select cron.schedule('histalog-checkin', '0 * * * *', $$ select net.http_get(url := 'https://histalog-text.vercel.app/api/cron/checkin', headers := jsonb_build_object('Authorization', 'Bearer <CRON_SECRET>')) $$);
