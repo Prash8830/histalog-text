@@ -9,10 +9,12 @@ import { canonical, foodById } from '../lib/engine/foods.js';
 import { tablePriors, researchPriors } from '../lib/engine/priors.js';
 import { simulate } from './simulate.js';
 
-const N = Number(process.argv[2] ?? 40);
+const N = Number(process.argv.find((a, i) => i >= 2 && /^\d+$/.test(a)) ?? 40);
 const today = '2026-12-12';
 const kPath = new URL('../knowledge/foods.json', import.meta.url).pathname;
-const priors = existsSync(kPath) ? researchPriors(JSON.parse(readFileSync(kPath, 'utf8'))) : tablePriors();
+// Default: the same hand-written table the live bot uses. `--research` tries the (unreviewed) research engine output instead.
+const useResearch = process.argv.includes('--research') && existsSync(kPath);
+const priors = useResearch ? researchPriors(JSON.parse(readFileSync(kPath, 'utf8'))) : tablePriors();
 
 type Row = { role: string; v2: boolean; old: boolean; eaten: number; caused?: number };
 const rows: Row[] = [];
@@ -56,8 +58,8 @@ const summary = roles.map((role) => {
   return { role, people: rs.length, detectable: detectable.length, v2: pct(detectable, 'v2'), old: pct(detectable, 'old') };
 });
 const fp = { innocent_food_checks: innocentSeen, v2_false_alarms: Math.round((1000 * v2Fp) / innocentSeen) / 10, old_false_alarms: Math.round((1000 * oldFp) / innocentSeen) / 10, v2_called_safe: Math.round((1000 * v2Safe) / innocentSeen) / 10, old_called_safe: Math.round((1000 * oldSafe) / innocentSeen) / 10 };
-const out = { people: N, today, avg_ms: Math.round(ms / N), summary, false_alarms: fp, priors: existsSync(kPath) ? 'research' : 'table' };
-writeFileSync(new URL('results.json', import.meta.url), JSON.stringify(out, null, 2));
+const out = { people: N, today, avg_ms: Math.round(ms / N), summary, false_alarms: fp, priors: useResearch ? 'research' : 'table' };
+writeFileSync(new URL(useResearch ? 'results-research.json' : 'results.json', import.meta.url), JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));
 
 // ---------- report.html ----------
@@ -98,4 +100,4 @@ ${lineChart(exSeries, 'Reaction rate per month')}
 <p><b>What v2 would text them:</b></p><ul class="h">${ex.a.headline.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
 <p class="note">Truth for this person: steady ${ex.truth.steady}, new ${ex.truth.fresh} from ${ex.truth.freshFrom}, faded ${ex.truth.fading} by ${ex.truth.fadedBy}, full-bucket-only ${ex.truth.threshold}.</p>
 </body></html>`;
-writeFileSync(new URL('report.html', import.meta.url), html);
+if (!useResearch) writeFileSync(new URL('report.html', import.meta.url), html);

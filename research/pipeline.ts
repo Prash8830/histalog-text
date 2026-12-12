@@ -266,7 +266,21 @@ const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); retu
  *   low       typical < 5 or "low histamine" claims and nothing pointing up
  * When the evidence points two ways, the more careful class wins and agreement drops.
  */
-export function synthesise(claims: Claim[], docs: Doc[]): FoodFact[] {
+/**
+ * Table rows from amine tables usually list several amines side by side (histamine, tyramine, putrescine…).
+ * A verified quote proves the number is in the row, not that it is the histamine column, so such amounts
+ * are held back for a human to check instead of driving the food's class.
+ */
+export function ambiguousTableRow(c: Claim): boolean {
+  if (c.type !== 'histamine_content') return false;
+  const cells = c.quote.split('|').length - 1 || c.quote.split(' / ').length - 1;
+  return cells >= 3 && !/histamin/i.test(c.quote);
+}
+
+export function synthesise(allClaims: Claim[], docs: Doc[]): FoodFact[] {
+  const held = allClaims.filter(ambiguousTableRow);
+  const claims = allClaims.filter((c) => !ambiguousTableRow(c));
+  writeJson(join(OUT, 'held-for-review.json'), held);
   const docById = new Map(docs.map((d) => [d.id, d]));
   const facts: FoodFact[] = [];
   for (const f of FOODS) {
@@ -316,6 +330,7 @@ export function synthesise(claims: Claim[], docs: Doc[]): FoodFact[] {
     '',
     `Generated ${new Date().toISOString().slice(0, 10)} from ${docs.length} sources (${docs.filter((d) => d.tier === 'A').length} tier A).`,
     `${facts.filter((x) => x.class !== 'unknown').length} of ${facts.length} foods have evidence. ${changed.length} differ from the current hand-written table.`,
+    `${held.length} amounts from multi-column amine tables are held back in held-for-review.json: the quote is real, but which column is histamine needs a human check.`,
     '',
     '| Food | Current | Research says | Typical mg/kg | Agreement | Evidence | Example source |',
     '|---|---|---|---|---|---|---|',

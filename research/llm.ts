@@ -25,7 +25,7 @@ export async function llmJson(system: string, user: string): Promise<any> {
     return JSON.parse(r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1));
   }
   // Free-tier quotas are per model, so on 429 move to the next one.
-  const models = [process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-3.5-flash'];
+  const models = [process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-3.5-flash'];
   for (let attempt = 0; attempt < models.length * 2; attempt++) {
     const model = models[(start + attempt) % models.length];
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

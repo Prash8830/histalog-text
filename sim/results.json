@@ -1,7 +1,7 @@
 {
   "people": 100,
   "today": "2026-12-12",
-  "avg_ms": 477,
+  "avg_ms": 468,
   "summary": [
     {
       "role": "Steady trigger",
@@ -14,21 +14,21 @@
       "role": "New trigger (last 2–4 weeks)",
       "people": 100,
       "detectable": 69,
-      "v2": 61,
+      "v2": 58,
       "old": 36
     },
     {
       "role": "Faded trigger",
       "people": 100,
       "detectable": 78,
-      "v2": 49,
+      "v2": 50,
       "old": 23
     },
     {
       "role": "Full-bucket-only trigger",
       "people": 100,
       "detectable": 75,
-      "v2": 65,
+      "v2": 67,
       "old": 71
     }
   ],
@@ -36,8 +36,8 @@
     "innocent_food_checks": 1499,
     "v2_false_alarms": 0.1,
     "old_false_alarms": 22.5,
-    "v2_called_safe": 95.5,
+    "v2_called_safe": 95.4,
     "old_called_safe": 18.1
   },
-  "priors": "research"
+  "priors": "table"
 }

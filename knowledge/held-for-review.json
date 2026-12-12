@@ -1,0 +1,2182 @@
+[
+  {
+    "doc": "PMC6306728",
+    "food_text": "Asparagus (wheat)",
+    "food": [
+      "wheat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 1.42,
+    "note": "Histamine content in asparagus ranges from nd to 1.42 mg/kg.",
+    "quote": "Asparagus (wheat) | 5 | 0.34 (0.62) | nd–1.42 | 0.69 (0.88) | nd–2.1 | 13.08 (2.81) | 8.58–16.27 | 0.12 (0.19) | nd–0.43 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Beans (green)",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Beans (green) | 12 | nd | - | 2.46 (3.24) | nd–9.86 | 10.30 (8.61) | 2.98–28.81 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Beans (purple)",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Beans (purple) | - | nd | - | nd | - | 77.8 (7.7) | - | nd | - | [ 46 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Beans (yellow)",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Beans (yellow) | - | nd | - | nd | - | 14.8 (1.4) | - | nd | - | [ 46 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Cauliflower",
+    "food": [
+      "cauliflower"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Cauliflower | 3 | nd | - | 1.05 (0.91) | nd–1.71 | 3 (1.49) | 1.61–4.58 | 0.16 (0.27) | nd–0.48 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Carrot",
+    "food": [
+      "carrot"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Carrot | 13 | nd | - | nd | - | 2.27 (2.20) | 0.35–8.92 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Courgette",
+    "food": [
+      "courgette"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Courgette | 41 | nd | - | nd | - | 7.94 (4.12) | 2.74–24.81 | 0.32 (0.7) | nd–2.07 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Cucumber",
+    "food": [
+      "cucumber"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Cucumber | 10 | nd | - | 0.61 (0.89) | nd–2.33 | 5.42 (3.13) | 1.32–10.62 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Eggplant",
+    "food": [
+      "aubergine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 4.17,
+    "max_mg_kg": 100.6,
+    "note": "Histamine content in eggplant ranges from 4.17 to 100.6 mg/kg.",
+    "quote": "Eggplant | 23 | 39.42 (30.66) | 4.17–100.6 | 0.60 (0.90) | nd–2.27 | 34.30 (6.98) | 24.10–48.63 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Lettuce",
+    "food": [
+      "lettuce"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content reported as nd.",
+    "quote": "Lettuce | 4 | nd | - | nd | - | 2.85 (0.75) | 2.20–3.90 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Mushroom",
+    "food": [
+      "mushroom"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.02,
+    "max_mg_kg": 3.65,
+    "note": "Mushroom histamine content range",
+    "quote": "Mushroom | 11 | nd | - | nd | - | 1.29 (1.20) | 0.02–3.65 | 0.10 (0.4) | nd–1.59 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Mushroom",
+    "food": [
+      "mushroom"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 156,
+    "note": "Mushroom histamine max range",
+    "quote": " | 213 | - | - | - | - | - | nd–156 | - | - | [ 53 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Onion",
+    "food": [
+      "onion"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 5.5,
+    "max_mg_kg": 7.2,
+    "note": "Onion histamine range",
+    "quote": " | 3 | - | - | - | - |  | 5.5–7.2 | - | - | [ 50 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Onion",
+    "food": [
+      "onion"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.2,
+    "max_mg_kg": 1,
+    "note": "Onion histamine range",
+    "quote": " | 6 | - | - | - | - | 0.6 | 0.2–1 | - | - | [ 49 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pepper (green)",
+    "food": [
+      "pepper"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 11.7,
+    "max_mg_kg": 148.9,
+    "note": "Pepper green histamine range",
+    "quote": "Pepper (green) | 9 | nd | - | nd | - | 90.04 (41.65) | 11.7–148.9 | 0.05 (0.14) | nd–0.41 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pepper (green)",
+    "food": [
+      "pepper"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 104,
+    "max_mg_kg": 237,
+    "note": "Pepper green histamine range",
+    "quote": " | 2 | - | - | - | - | - | 104–237 | 5.62 | - | [ 40 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pepper (green)",
+    "food": [
+      "pepper"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 13.2,
+    "max_mg_kg": 96.9,
+    "note": "Pepper green histamine range",
+    "quote": " | 5 | - | - | - | - | 70 (31) | 13.2–96.9 | - | - | [ 52 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pepper (red)",
+    "food": [
+      "pepper"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.59,
+    "max_mg_kg": 5.35,
+    "note": "Pepper red histamine range",
+    "quote": "Pepper (red) | 8 | nd | - | nd | - | 2.42 (2.21) | 0.59–5.35 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Potato",
+    "food": [
+      "potato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.05,
+    "max_mg_kg": 11.68,
+    "note": "Potato histamine range",
+    "quote": "Potato | 10 | nd | - | 0.58 (0.64) | nd–2.2 | 4.14 (3.06) | 1.05–11.68 | 0.22 (0.54) | nd–1.75 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Potato",
+    "food": [
+      "potato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 5.8,
+    "max_mg_kg": 12.8,
+    "note": "Potato histamine range",
+    "quote": " | 6 | - | - | - | - | 9.7 (2.1) | 5.8–12.8 | - | - | [ 42 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Potato",
+    "food": [
+      "potato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.1,
+    "max_mg_kg": 22.4,
+    "note": "Potato histamine range",
+    "quote": " | 2 | - | - | - | - | - | 0.1–22.4 | - | - | [ 40 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Potato",
+    "food": [
+      "potato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.1,
+    "max_mg_kg": 10.5,
+    "note": "Potato histamine range",
+    "quote": " | 6 | - | - | - | - | 7.2 | 1.1–10.5 | - | - | [ 49 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.14,
+    "max_mg_kg": 9.19,
+    "note": "Spinach histamine range",
+    "quote": "Spinach | 18 | 31.77 (17.02) | 9.46–69.71 | 2.05 (0.83) | 0.785–4.28 | 4.48 (2.46) | 0.14–9.19 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.8,
+    "max_mg_kg": 13.5,
+    "note": "Spinach histamine range",
+    "quote": " | 5 | - | - | - | - | 4.8 | 1.8–13.5 | - | - | [ 49 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 30,
+    "max_mg_kg": 60,
+    "note": "Spinach histamine range",
+    "quote": " | - | - | 30–60 | - | - | - | - | - | - | [ 12 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 119,
+    "note": "Spinach max histamine",
+    "quote": " | 32 | - | - | - | - | 12.9 | nd–119 | - | - | [ 52 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 6.29,
+    "max_mg_kg": 35.55,
+    "note": "Tomato histamine range",
+    "quote": "Tomato | 53 | 2.51 (4.08) | nd–17.07 | 0.49 (0.92) | nd–6.38 | 16.48 (6.93) | 6.29–35.55 | 0.50 (0.48) | nd–2.33 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 9.3,
+    "max_mg_kg": 122,
+    "note": "Tomato histamine range",
+    "quote": " | 3 | - | - | - | - | - | 9.3–122 | - | - | [ 50 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 5.3,
+    "max_mg_kg": 20.7,
+    "note": "Tomato histamine range",
+    "quote": " | 5 | - | - | - | - | 10 | 5.3–20.7 | - | - | [ 49 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato (concentrated)",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 7.9,
+    "max_mg_kg": 41.1,
+    "note": "Tomato concentrated histamine range",
+    "quote": "Tomato (concentrated) | 19 | - | - | - | - | 25.9 (8.2) | 7.9–41.1 | - | - | [ 38 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato (crushed)",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 4.5,
+    "max_mg_kg": 19.8,
+    "note": "Tomato crushed histamine range",
+    "quote": "Tomato (crushed) | 3 | 1.22 (1.69) | 0.24–3.17 | 0.14 (0.02) | 0.12–0.16 | 9.66 (8.78) | 4.5–19.80 | 0.18 (0.06) | 0.12–0.23 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato (ketchup)",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1,
+    "max_mg_kg": 1.15,
+    "note": "Tomato ketchup histamine range",
+    "quote": "Tomato (ketchup) | 3 | 0.37 (0.64) | nd–1.11 | nd | - | 1.07 (0.08) | 1–1.15 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato (ketchup)",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 165,
+    "note": "Tomato ketchup max histamine",
+    "quote": " | 24 | - | - | - | - | 52.5 (54.1) | nd–165 | - | - | [ 38 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Beans (white)",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Beans (white) | 6 | nd | - | nd | - | 0.66 (0.64) | 0.35–1.96 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Beans (red kidney)",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Beans (red kidney) | 3 | - | - | - | - | - | 0.3–0.4 | - | - | [ 50 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Chickpeas",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Chickpeas | 4 | nd | - | nd | - | 3.63 (2.49) | 0.90–6.39 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Lentils",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Lentils | 7 | nd | - | nd | - | 8.19 (8.36) | 1.96–21.81 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Peanuts",
+    "food": [
+      "peanut"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Peanuts | 7 | nd | - | nd | - | 0.87 (1.01) | nd–2.56 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Peas",
+    "food": [
+      "peas"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content data reported in vegetables and legumes table.",
+    "quote": "Peas | 9 | nd | - | nd | - | 34.28 (13.50) | 8.74–54.44 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Peas (frozen)",
+    "food": [
+      "peas"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 11.7,
+    "max_mg_kg": 107,
+    "note": "Histamine content range reported in table.",
+    "quote": "Peas (frozen) | 14 | - | - | - | - | 46.3 (27) | 11.7–107 | - | - | [ 38 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Soybean milk",
+    "food": [
+      "milk"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.39,
+    "max_mg_kg": 1.81,
+    "note": "Histamine content range reported in table.",
+    "quote": "Soybean milk | 3 | nd | - | nd | - | 1.02 (0.73) | 0.39–1.81 | 0.28 (0.24) | nd–0.42 | [ 39 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tofu",
+    "food": [
+      "soy"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 1.49,
+    "note": "Histamine content range reported in table.",
+    "quote": "Tofu | 6 | nd | - | nd | - | 0.76 (0.55) | nd–1.49 | 0.67 (0.49) | nd–1.42 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Apple juice",
+    "food": [
+      "apple"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Apple juice | 10 | nd | - | 0.67 (0.50) | nd–1.6 | 1.02 (0.35) | 0.59–1.68 | 2.30 (1.53) | 0.55–4.27 | [ 41 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Avocado",
+    "food": [
+      "avocado"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Avocado | 5 | nd | - | 1.81 (2.06) | 0.58–5.44 | nd | - | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Banana",
+    "food": [
+      "banana"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Banana | 8 | nd | - | 0.53 (0.79) | nd–1.85 | 37.94 (8.32) | 25.50–49.49 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Cherry",
+    "food": [
+      "cherry"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Cherry | 5 | nd | - | nd | - | 3.08 (0.51) | 2.35–3.46 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Grapefruit",
+    "food": [
+      "citrus"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Grapefruit | 2 | nd | - | nd | - | 55.55 (12.8) | 46.52–64.57 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Grapefruit Juice",
+    "food": [
+      "citrus"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 1.74,
+    "note": "Histamine content reported as nd-1.74 mg/kg",
+    "quote": "10 | 0.31 (0.58) | nd–1.74 | nd | - | 10.08 (4.11) | 7.17–20.8 | 1 (0.64) | 0.38–2.28 | [ 41 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Kiwi",
+    "food": [
+      "kiwi"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Kiwi | 13 | nd | - | nd | - | 2.49 (3.96) | 0.5–15.57 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Lemon",
+    "food": [
+      "citrus"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected (nd)",
+    "quote": "Lemon | 3 | nd | - | nd | - | 2.33 (2.02) | nd–3.67 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pineapple juice",
+    "food": [
+      "pineapple"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 4.61,
+    "note": "Histamine content in pineapple juice reported up to 4.61 mg/kg.",
+    "quote": "Pineapple juice | 12 | 2.44 (1.59) | nd–4.61 | 0.87 (0.86) | nd–1.93 | 1.79 (0.16) | 1.53–1.98 | 1.21 (1.22) | nd–3.14 | [ 41 ]"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Bread, white",
+    "food": [
+      "wheat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Bread, white | 2 | nd | - | nd | - | nd | - | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Bread, wholemeal",
+    "food": [
+      "wheat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Bread, wholemeal | 6 | nd | - | nd | - | 1.96 (1.45) | nd–4.32 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Cereal (corn, chocolate)",
+    "food": [
+      "chocolate"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Cereal (corn, chocolate) | 8 | nd | - | nd | - | 0.32 (0.44) | nd–0.93 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Oats",
+    "food": [
+      "oats"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Oats | 2 | nd | - | nd | - | 0.67 (0.32) | 0.44–0.89 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pasta (wheat)",
+    "food": [
+      "wheat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Pasta (wheat) | 7 | nd | - | nd | - | 1.56 (1.65) | 0.81–4.52 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Rice",
+    "food": [
+      "rice"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Rice | 2 | nd | - | nd | - | 2.4 (0.03) | 2.38–2.42 | nd | - | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Wheat germ",
+    "food": [
+      "wheat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Wheat germ | 2 | nd | - | nd | - | 31.64 (0.35) | 31.39–31.9 | 0.63 (0.08) | 0.57–0.69 | #"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 9,
+    "max_mg_kg": 70,
+    "note": "Histamine content range 9-70 mg/kg",
+    "quote": "Spinach a | 9–70 | nd–119 | nd–9 | 1–10 | 14–53 | nd–9"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Eggplant",
+    "food": [
+      "aubergine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 4,
+    "max_mg_kg": 101,
+    "note": "Histamine content range 4-101 mg/kg",
+    "quote": "Eggplant a | 4–101 | 24–49 | nd–5 | nd–2 | 2–12 | nd–6"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Tomato",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 17,
+    "note": "Histamine content range nd-17 mg/kg",
+    "quote": "Tomato a | nd–17 | 5–122 | nd–2 | nd–6 | 2–16 | nd–2"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Ketchup",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 22,
+    "note": "Histamine content range nd-22 mg/kg",
+    "quote": "Ketchup a | nd–22 | nd–165 | nd | nd | nd–33 | nd–12"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Avocado",
+    "food": [
+      "avocado"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 23,
+    "note": "Histamine content range nd-23 mg/kg",
+    "quote": "Avocado a | nd–23 | nd | nd | 0.5–5 | nd–7 | 2–8"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Citrus (fresh and juices)",
+    "food": [
+      "citrus"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 2,
+    "note": "Histamine content range nd-2 mg/kg",
+    "quote": "Citrus (fresh and juices) b | nd–2 | 7–200 | nd–2 | nd–5 | nd–12 | nd–5"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Banana",
+    "food": [
+      "banana"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Banana b | nd | 15–50 | nd–10 | nd–2 | 8–16 | nd–3"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Lentils",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Lentils b | nd | nd–21 | nd | nd | 15–107 | 5–18"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Chickpeas",
+    "food": [
+      "pulses"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Chickpeas b | nd | 1–6 | nd–0.5 | nd–0.5 | 15–85 | 4–32"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Peanuts",
+    "food": [
+      "peanut"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Peanuts c | nd | nd–3 | nd | nd | 23–48 | 5–13"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Kiwi",
+    "food": [
+      "kiwi"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 2,
+    "note": "Histamine content range nd-2 mg/kg",
+    "quote": "Kiwi c | nd–2 | nd–15 | nd | nd | 3–6 | nd–2"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Strawberry",
+    "food": [
+      "strawberry"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Strawberry c | nd | 2–6 | nd–4 | nd | 5–10 | nd–2"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Pineapple",
+    "food": [
+      "pineapple"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Pineapple c | nd | nd–8 | nd–3 | nd | nd–3 | nd–1"
+  },
+  {
+    "doc": "PMC6306728",
+    "food_text": "Plum",
+    "food": [
+      "plum"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine not detected (nd)",
+    "quote": "Plum c | nd | nd | nd | 1–7 | 2–3 | nd–4"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Chocolate",
+    "food": [
+      "chocolate"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 0.56,
+    "note": "Maximum histamine content in chocolate",
+    "quote": "Chocolate | 25 | 0.58 (0.44) | 0.17 | 0.16 | 0.56"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Spices",
+    "food": [
+      "spices"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content in spices",
+    "quote": "Spices | 12 | ND | ND | ND | ND"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Beer",
+    "food": [
+      "beer"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 21.6,
+    "note": "Maximum histamine content in beer",
+    "quote": "Beer | 176 | 1.23 (2.47) | 0.70 | ND | 21.60"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "White wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 13,
+    "note": "Maximum histamine content in white wine",
+    "quote": "White wine | 83 | 1.24 (1.69) | 0.45 | 0.10 | 13.00"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Red wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 55,
+    "note": "Maximum histamine content in red wine",
+    "quote": "Red wine | 260 | 3.81 (3.51) | 1.90 | 0.09 | 55.00"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Fresh fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 36.55,
+    "note": "Maximum histamine content in fresh fish",
+    "quote": "Fresh fish | 136 | 0.79 (0.71) | ND | ND | 36.55"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Canned fish",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 657.05,
+    "note": "Maximum histamine content in canned fish",
+    "quote": "Canned fish | 96 | 14.42 (16.03) | 5.93 | ND | 657.05"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Semipreserved fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 34.9,
+    "note": "Maximum histamine content in semipreserved fish",
+    "quote": "Semipreserved fish | 49 | 3.48 (3.37) | 2.18 | ND | 34.90"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Fresh meat",
+    "food": [
+      "fresh_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content in fresh meat",
+    "quote": "Fresh meat | 6 | ND | ND | ND | ND"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Cured meat",
+    "food": [
+      "cured_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 150,
+    "note": "Maximum histamine content in cured meat",
+    "quote": "Cured meat | 23 | 12.98 (37.64) | 0.80 | ND | 150.00"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Dry-fermented sausages",
+    "food": [
+      "cured_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 357.7,
+    "note": "Maximum histamine content in dry-fermented sausages",
+    "quote": "Dry-fermented sausages | 209 | 32.15 (14.22) | 8.03 | ND | 357.70"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Unripened cheese",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content in unripened cheese",
+    "quote": "Unripened cheese | 20 | ND | ND | ND | ND"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Raw milk cheese",
+    "food": [
+      "aged_cheese",
+      "milk"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 389.86,
+    "note": "Maximum histamine content in raw milk cheese",
+    "quote": "Raw milk cheese | 20 | 59.37 (106.74) | 18.38 | ND | 389.86"
+  },
+  {
+    "doc": "PMC7463562",
+    "food_text": "Pasteurized milk cheese",
+    "food": [
+      "aged_cheese",
+      "milk"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 162.03,
+    "note": "Maximum histamine content in pasteurized milk cheese",
+    "quote": "Pasteurized milk cheese | 20 | 18.05 (38.23) | 4.59 | ND | 162.03"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Herring",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Clupeidae | Clupea | harengus | Herring | Ag, Cad, His, Put, Sperd, Sperm, Tyr | Fernández‐Salguero and Mackie 1987 ; Özogul et al. 2002 ; Prester 2011"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "European anchovy",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Clupeidae | Engraulis | encrasicolus | European anchovy | Ag, Cad, Dop, His, Oca, Phe, Put, Ser, Sperd, Sperm, Try, Tyr | Veciana‐Nogues et al. 1996 ; Pons‐Sánchez‐Cascado et al. 2006 ; Rossano et al. 2006"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "European sardine",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Clupeidae | Sardina | pilchardus | European sardine | Ag, Cad, His, Phe, Put, Sperm, Sperd, Try, Tyr | Ababouch et al. 1991 ; Aubourg et al. 1998 ; Özogul et al. 2006 ; Visciano et al. 2007 ; Prester et al. 2009"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Atlantic cod",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Gadidae | Gadus | morhua | Atlantic cod | Cad, His, Phe, Put, Sperd, Sperm, Try, Tyr | Hernández‐Herrero et al. 2002 ; Zhai et al. 2012 ; Pawul‐Gruba et al. 2014"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Haddock",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Gadidae | Melanogrammus | aeglefinus | Haddock | Cad, His, Put, Sperd, Sperm, Try, Tyr | Fernández‐Salguero and Mackie 1987 ; Rawles et al. 1996 ; Pawul‐Gruba et al. 2014"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Rainbow trout",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Salmonidae | Oncorhynchus | mykiss | Rainbow trout | Ag, Cad, His, Phe, Put, Sperd, Sperm, Try, Tyr | Yamanaka et al. 1989 ; Rodríguez et al. 1999 ; Chytiri et al. 2004 ; Al Bulushi et al. 2009 ; Prester 2011"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Atlantic salmon",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Salmonidae | Salmo | salar | Atlantic salmon | His, Put, Tyr | Emborg et al. 2002 ; Lange and Wittmann 2002 ; Pawul‐Gruba et al. 2014"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Skipjack tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Scombridae | Katsuwonus | pelamis | Skipjack tuna | Cad, His, Put, Sperm, Tyr | Rossi et al. 2002 ; Al Bulushi et al. 2009 ; Prester 2011"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Atlantic mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Scombridae | Scomber | scombrus | Atlantic mackerel | Ag, Cad, Dop, His, Nor, Phe, Put, Ser, Sperd, Sperm, Try, Tyr | Fernández‐Salguero and Mackie 1979 ; Mendes 1999 ; Prester et al. 2009 ; M.‐K. Kim et al. 2009"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Chub mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Scombridae | Scomber | japonicus | Chub mackerel | Cad, His, Put, Tyr | Wendakoon et al. 1990 ; Mendes 1999 ; Prester 2011"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Albacore tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Scombridae | Thunnus | alalunga | Albacore tuna | Cad, His, Put, Sperd, Sperm, Try, Tyr | Rawles et al. 1996 ; Lopez‐Galvez et al. 1995 ; Visciano et al. 2012"
+  },
+  {
+    "doc": "PMC13127245",
+    "food_text": "Yellowfin tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Studied for histamine content among other target amines.",
+    "quote": "Scombridae | Thunnus | albacares | Yellowfin tuna | Cad, His, Put, Tyr | Guizani et al. 2005 ; Emborg et al. 2005 ; Du et al. 2002 ; Prester 2011 ; Silbande et al. 2016 ; Trevisani et al. 2019"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Dry-fermented sausages",
+    "food": [
+      "cured_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 474.82,
+    "note": "Histamine content in dry-fermented sausages ranges from ND to 474.82 mg/kg.",
+    "quote": "Dry-fermented | 424 | 21.57 (52.10) | 68.23 (101.40) | 32.45 (72.96) | 140.9 (119.59) | 5.39 (5.94) | 25.12 (23.85)\nsausages |  | 129.95 | 280.3 | 172.10 | 378.51 | 18.80 | 59.94\n |  | ND-474.82 | ND-537.05 | ND-658.05 | ND-742.60 | 3.04–32.65 | 0.34–224.15"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Cured, semi-cured and grated cheese",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 389.86,
+    "note": "Histamine content in cured, semi-cured and grated cheese ranges from ND to 389.86 mg/kg.",
+    "quote": "Cured, semi-cured | 80 | 33.10 (77.10) | 68.90 (141.30) | 87.25 (283.55) | 128 (264.41) | 8.49 (12.40) | 1.84 (4.46)\nand |  | 203.30 | 423.00 | 356.52 | 613.46 | 36.38 | 12.58\ngrated cheese |  | ND-389.86 | ND-666.92 | ND-2036.90 | ND-1567.50 | ND-68.92 | ND-21.03"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Soy-fermented products",
+    "food": [
+      "soy"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 730.06,
+    "note": "Histamine content in soy-fermented products ranges from ND to 730.06 mg/kg.",
+    "quote": "Soy-fermented | 21 | 73.95 (184.51) | 13.48 (6.71) | 6.88 (11.97) | 187.24 (446.59) | 34.84 (38.23) | 4.81 (5.24)\nproducts |  | 486.31 | 22.2 | 35.08 | 930 | 105.47 | 11.15\n |  | ND-730.06 | 2.73–31.06 | ND-36.95 | ND-1730.17 | ND-124.03 | ND-21.89"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Sauerkraut",
+    "food": [
+      "sauerkraut"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 7.36,
+    "max_mg_kg": 80.12,
+    "note": "Histamine content in sauerkraut ranges from 7.36 to 80.12 mg/kg.",
+    "quote": "Sauerkraut | 5 | 43.74 (51.45) | 232.66 (148.53) | 76.49 (73.85) | 43.47 (28.05) | 5.29 (3.86) | 0.85 (0.40)\n |  | 76.48 | 327.18 | 123.49 | 61.32 | 7.75 | 1.10\n |  | 7.36–80.12 | 127.63–337.68 | 24.27–128.71 | 23.63–63.3 | 2.56–8.02 | 0.56–1.13"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Beer",
+    "food": [
+      "beer"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 21.6,
+    "note": "Histamine content in beer ranges from ND to 21.60 mg/L.",
+    "quote": "Beer | 176 | 1.23 (2.47) | 3.16 (2.89) | 1.28 (3.94) | 6.31 (8.04) | 0.48 (0.81) | 0.19 (0.61)\n |  | 3.28 | 7.61 | 4.66 | 25.44 | 1.7 | 1.14\n |  | ND-21.60 | ND-14.50 | ND-31.40 | 0.55–46.80 | ND-6.30 | ND-3.90"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.09,
+    "max_mg_kg": 34.25,
+    "note": "Histamine content in wine ranges from 0.09 to 34.25 mg/L.",
+    "quote": "Wine | 299 | 3.63 (5.86) | ND | ND | 2.42 (2.47) | ND | ND\n |  | 12.3 |  |  | 7.5 |  | \n |  | 0.09–34.25 |  |  | ND-15.85 |  | "
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Fresh white fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 36.55,
+    "note": "Histamine content in fresh white fish ranges from ND to 36.55 mg/kg.",
+    "quote": "Fresh white fish | 31 | 1.14 (6.46) | 1.33 (2.67) | 1.61 (6.01) | 1.03 (3.39) | 2.25 (1.91) | 6.78 (2.65)\n |  | ND | 7.43 | 4.8 | 6.51 | 5.32 | 11.27\n |  | ND-36.55 | ND-10.50 | ND-33.65 | ND-17.10 | ND-7.85 | 2.05–13.50"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Fresh oily fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine content in fresh oily fish is reported as 3.27 (15.71) average.",
+    "quote": "Fresh oily fish | 49 | 3.27 (15.71) | 2.37 (6.71) | 13.22 (67.40) | 1.18 (5.43) | 6.69 (3.09) | 14.47 (9.75)\n |  | 6.66 | 5.02 | 10.45 | 2.19 | 11.39 | 31.67"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Fresh meat",
+    "food": [
+      "fresh_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in fresh meat samples.",
+    "quote": "Fresh meat | 199 | ND | 1.35 (2.66) | 5.02 (14.55) | 4.32 (8.62) | 1.16 (4.59) | 17.08 (4.59)"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Cured meat",
+    "food": [
+      "cured_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 150,
+    "note": "Range of histamine content in cured meat.",
+    "quote": "Cured meat | 23 | 4.89 (22.70) | 4.65 (5.18) | 38.03 (92.82) | 3.43 (10.56) | 6.05 (0.92) | 37.82 (10.46) |  | 3.54 | 9.24 | 49.64 | 42.58 | 6.88 | 42.58 |  | ND-150 | ND-17.40 | ND-305 | ND-46.50 | 4.5–7.30 | 24.9–62.10"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Milk",
+    "food": [
+      "milk"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in milk samples.",
+    "quote": "Milk | 5 | ND | ND | ND | ND | ND | ND"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Yogurt",
+    "food": [
+      "yogurt"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 4.05,
+    "note": "Range of histamine content in yogurt.",
+    "quote": "Yogurt | 5 | ND | 2.04 (2.01) | ND | ND | 1.07 (0.75) | 0.28 (0.39) |  |  | 2.23 |  |  | 0.69 | 0.3 |  |  | ND-4.05 |  |  | 0.50–1.75 | ND-0.50"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Eggs",
+    "food": [
+      "egg"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 4.47,
+    "note": "Range of histamine content in eggs.",
+    "quote": "Eggs | 14 | ND | ND | ND | ND | 3.61 (1.54) | 4.48 (1.72) |  |  |  |  |  | 4.43 | 5.27 |  |  |  |  |  | ND-4.47 | 0.32–5.31"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Spinach",
+    "food": [
+      "spinach"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 9.46,
+    "max_mg_kg": 69.72,
+    "note": "Range of histamine content in spinach.",
+    "quote": "Spinach | 18 | 31.77 (17.02) | 4.48 (2.46) | ND (0.02) | 2.05 (0.83) | 28.22 (9.72) | 3.33 (1.89) |  | 63.37 | 7.70 | 0.01 | 3.10 | 44.53 | 6.13 |  | 9.46–69.72 | 0.14–9.20 | ND-0.08 | 0.79–4.28 | 15.63–52.98 | ND-8.85"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Tomato",
+    "food": [
+      "tomato"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 17.07,
+    "note": "Range of histamine content in tomato.",
+    "quote": "Tomato | 53 | 2.51 (4.08) | 16.48 (6.93) | 0.50 (0.48) | 0.49 (0.92) | 3.04 (1.41) | 0.08 (0.16) |  | 13.83 | 30.16 | 1.42 | 1.21 | 5.69 | 0.36 |  | ND-17.07 | 6.29–35.55 | ND-2.33 | ND-6.38 | 2.91–7.90 | ND-0.73"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Avocado",
+    "food": [
+      "avocado"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in avocado samples.",
+    "quote": "Avocado | 5 | ND | ND | ND | 1.81 (2.06) | 3.15 (3.27) | 4.50 (2.52)"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Banana",
+    "food": [
+      "banana"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in banana samples.",
+    "quote": "Banana | 8 | ND | 37.94 (8.32) | ND | 0.53 (0.79) | 11.91 (2.90) | 1.33 (0.97)"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Citrus fruits",
+    "food": [
+      "citrus"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in citrus fruit samples.",
+    "quote": "Citrus fruits | 38 | ND | 79.75 (44.36) | ND | ND | 2.57 (1.28) | 0.12 (0.36)"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Cherry",
+    "food": [
+      "cherry"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Histamine was not detected in cherry samples.",
+    "quote": "Cherry | 5 | ND | 3.42 (0.06) | ND | ND | 2.37 (0.16) | ND"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Grapes",
+    "food": [
+      "grape"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1,
+    "max_mg_kg": 4.3,
+    "note": "Histamine levels in grapes from the Spanish market.",
+    "quote": "Grapes | 10 | ND | 2.69 (0.34) | ND | ND | 5.25 (2.61) | 2.59 (0.11)\n |  |  | 4.05 |  |  | 8.6 | 2.56\n |  |  | 1–4.30 |  |  | ND-9.70 | 2.35–2.68"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Kiwi",
+    "food": [
+      "kiwi"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.48,
+    "max_mg_kg": 2.17,
+    "note": "Histamine levels in kiwi from the Spanish market.",
+    "quote": "Kiwi | 13 | ND | 1.47 (0.47) | ND | ND | 5.35 (1.06) | 0.73 (0.56)\n |  |  | 2.07 |  |  | 6.39 | 1.41\n |  |  | 0.48–2.17 |  |  | 2.72–6.39 | ND-1.50"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Papaya",
+    "food": [
+      "papaya"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 12.48,
+    "note": "Histamine levels in papaya from the Spanish market.",
+    "quote": "Papaya | 6 | ND | 7.25 (5.80) | ND | ND | 14.35 (4.32) | 1.16 (1.59)\n |  |  | 11.86 |  |  | 15.45 | 2.06\n |  |  | ND-12.48 |  |  | 10.32–19.07 | ND-2.99"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Pineapple",
+    "food": [
+      "pineapple"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.56,
+    "max_mg_kg": 3.97,
+    "note": "Histamine levels in pineapple from the Spanish market.",
+    "quote": "Pineapple | 5 | ND | 2.69 (1.42) | ND | ND | 1.92 (1.26) | 0.48 (0.21)\n |  |  | 3.89 |  |  | 3.15 | 0.75\n |  |  | 0.56–3.97 |  |  | 0.27–3.18 | 0.32–0.77"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Strawberries",
+    "food": [
+      "strawberry"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2.04,
+    "max_mg_kg": 6.41,
+    "note": "Histamine levels in strawberries from the Spanish market.",
+    "quote": "Strawberries | 9 | ND | 3.77 (1.52) | ND | ND | 6.00 (1.56) | 0.46 (0.69)\n |  |  | 6.09 |  |  | 8.52 | 1.5\n |  |  | 2.04–6.41 |  |  | 4.62–9.86 | ND-1.62"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Olives",
+    "food": [
+      "olives"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.54,
+    "max_mg_kg": 4.45,
+    "note": "Histamine levels in olives from the Spanish market.",
+    "quote": "Olives | 5 | ND | 2.64 (1.58) | ND | 1.95 (1.85) | ND | ND\n |  |  | 4.2 |  | 3.7 |  | \n |  |  | 1.54–4.45 |  | 0.28–3.94 |  | "
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Chocolate",
+    "food": [
+      "chocolate"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 1.98,
+    "note": "Histamine levels in chocolate from the Spanish market.",
+    "quote": "Chocolate | 15 | ND | 0.41 (0.65) | 0.42 (0.96) | 3.70 (1.24) | 3.11 (0.70) | 2.00 (0.90)\n |  |  | 1.89 | ND | 5.69 | 4.23 | 2.65\n |  |  | ND- 1.98 | ND-2.78 | 2.27–5.81 | 2.17–4.65 | ND-2.72"
+  },
+  {
+    "doc": "PMC8143338",
+    "food_text": "Tea",
+    "food": [
+      "black_tea"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2.66,
+    "max_mg_kg": 3.37,
+    "note": "Histamine levels in tea from the Spanish market.",
+    "quote": "Tea | 9 | ND | 2.61 (0.49) | ND | 5.07 (3.80) | 5.86 (1.18) | 18.32 (5.31)\n |  |  | 3.12 |  | 8.34 | 6.59 | 22.84\n |  |  | 2.66–3.37 |  | ND-10.08 | 3.66–7.64 | 8.23–23.94"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Red wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 50,
+    "max_mg_kg": 200,
+    "note": "Measured histamine range in red wine and fish samples.",
+    "quote": "HPLC-UV | Red wine and fish | DNS-Cl | dLLME | - | Intraday: 50 (3.1)–200 (3.8) mg/kg Interday: 50 (3.7)–200 (3.1) mg/kg | 0.010–1 mg/kg | 0.995 | Intraday: 50 mg/kg: 93.3–200 mg/kg: 96.1 Interday: 50 mg/kg: 94.5–200 mg/kg: 98.9 | 0.0028 mg/kg | 0.0096 mg/kg | [ 24 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Chinese mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 16.1,
+    "max_mg_kg": 56.1,
+    "note": "Histamine range in fresh and canned Chinese mackerel.",
+    "quote": "HPLC-UV | Chinese mackerel fresh and canned products | DNS-Cl | Magnetic SPE (CoFe 2 O 4 /MEG) | 16.1–56.1 mg/kg | 2.76 | 1–50 mg/L | 0.9999 | 99.1 | 0.0036 mg/kg | 0.012 mg/kg | [ 25 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Chub mackerel fillets",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 25.3,
+    "max_mg_kg": 135,
+    "note": "Histamine range in chub mackerel fillets.",
+    "quote": "HPLC-UV | Chub mackerel fillets | Derivatisation was not required | - | 25.3–135 mg/kg | Intraday: 1.49–3.49 Interday: 1.63 | 0.15–12 mg/L | 0.9998 | 42.5 mg/kg: 91.8; 82.5 mg/kg: 87.5 65 mg/kg: 8.43 | 1.300 mg/kg | 4 mg/kg | [ 45 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish sauce",
+    "food": [
+      "fish_sauce"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 18.8,
+    "max_mg_kg": 244,
+    "note": "Histamine range in fish sauce.",
+    "quote": "HPLC-UV | Fish sauce | DNS-Cl | - | 18.8–244 mg/kg | Intraday:1 (9.1)–5.2 (4.7)–26 (0.7) mg/100 g | 0.12–120 mg/L | 0.9997 | 10 mg/kg: 85.8; 52 mg/kg: 88.5; 260 mg/kg: 87.6 | 4 mg/kg | 14 mg/kg | [ 29 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Raw and canned tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.86,
+    "max_mg_kg": 1279,
+    "note": "Histamine range in raw and canned tuna.",
+    "quote": "HPLC-UV | Raw and canned tuna | DNS-Cl | - | 0.86–1279 mg/kg | - | 5–1500 mg/L | 0.9936 | - | 0.003 mg/kg | 0.010 mg/kg | [ 48 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Canned fish",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 12,
+    "max_mg_kg": 282.5,
+    "note": "Histamine range in canned fish.",
+    "quote": "HPLC-UV | Canned fish | DNS-Cl | Carbon Spheres QuEChERS | 12–282.5 mg/kg | Intraday: 2.3 | 1–50 mg/L | 0.9999 | 97.7% | 0.0072 mg/kg | 0.0977 mg/kg | [ 21 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish flesh",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 24.01,
+    "max_mg_kg": 200.3,
+    "note": "Histamine range in fish flesh.",
+    "quote": "HPLC-UV | Fish flesh | DNS-Cl | Toluene | 24.01–200.30 mg/kg | Intraday: 25 (18.2)–100 (6.11)–220 mg/kg (3.20) Interday: 25 (32.23)–100 (93.10)–220 (91.05) mg/kg | 25–100–220 mg/kg | - | 25 mg/kg: 96.03; 100 mg/kg: 93.10; 220 mg/kg: 91.05 | - | - | [ 50 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Sausages",
+    "food": [
+      "cured_meat"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2.61,
+    "max_mg_kg": 36.7,
+    "note": "Histamine range in sausages.",
+    "quote": "HPLC-UV | Canned fish, sausages, beef, and meat-based and tuna-based pet food | DNS-Cl | Salting-out-assisted liquid–liquid extraction | 2.61–36.7 mg/kg | Intraday: (2.3); Interday: (9.4) | 1–10 mg/L | 0.998; | 93.6% | 0.17 mg/kg | 0.5 mg/kg | [ 16 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Tuna, sardine, kilka and mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 9.66,
+    "max_mg_kg": 71.66,
+    "note": "Histamine range in tuna, sardine, kilka and mackerel.",
+    "quote": "HPLC-UV | Tuna, sardine, kilka and mackerel | - | - | 9.66–71.66 mg/kg | Intraday: 1.3 | 5–50 mg/L | 0.9909 | 82 | 1.5 mg/kg | 5 mg/kg | [ 40 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Soya sauces",
+    "food": [
+      "soy"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1,
+    "max_mg_kg": 368.8,
+    "note": "Histamine range in soya sauces, fish sauces, and dark malt beverages.",
+    "quote": "Narrow-bore HPLC-UV | Soya sauces, fish sauces, and dark malt beverages | Coumarin-3-carboxylic acid | n -hexane | 1–368.8 mg/kg | Intraday: 1.1125 (3.8)–16.6875 (3) 38.9375 (5.3) mg/L Interday: 1.1125 (5.2)–16.6875 (2.5)–38.9375 (1.6) mg/L | 0.333–44.46 mg/L | 0.992 | 1.1125 mg/L: 2.8; 16.6875 mg/L: 2.1; 38.9375 mg/L: 2.2 | 0.111 mg/L | 0.333 mg/L | [ 23 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Vinegar, baijiu, and chub mackerel",
+    "food": [
+      "tinned_fish",
+      "vinegar"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 103,
+    "max_mg_kg": 487,
+    "note": "Histamine range in vinegar, baijiu, and chub mackerel.",
+    "quote": "HPLC-UV | Vinegar, baijiu, and chub mackerel | - | - | 103–487 mg/kg | Intraday: 2 (4.9)–5 (4) mg/L | 0.1–10 mg/L | 0.9999 | 2 mg/L: 98.2; 5 mg/L: 99.1 | 10 mg/kg | 33 mg/kg | [ 51 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Yellowfin tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 9800,
+    "max_mg_kg": 54114.8,
+    "note": "Histamine content measured in Yellowfin tuna.",
+    "quote": "UHPLC-FL | Yellowfin tuna | OPA | - | 9800–54,114.8 mg/kg | Intraday: (6.5); Interday: (6.94) | 10–60 mg/L | 0.9999 | 10 mg/L: 97.52; 30 mg/L: 89.68; 60 mg/L: 89.75 | 2.4 mg/kg | 8 mg/kg | [ 54 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 150,
+    "max_mg_kg": 625,
+    "note": "Histamine content measured in Tuna.",
+    "quote": "UHPLC-FL | Tuna | DNS-Cl | - | 150–625 mg/kg | Intraday: 25 (11.6); 250 (5.4); 750 (9.1) mg/kg Interday: 25 (14.2); 250 (7.9); 750 (8.8) mg/kg | 25–750 mg/L | 0.9887 | 25 mg/kg: 80; 250 mg/kg: 95; 750 mg/kg: 103 | 2.71 mg/kg | 8.31 mg/kg | [ 41 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.08,
+    "max_mg_kg": 0.09,
+    "note": "Histamine content measured in Wine.",
+    "quote": "HPLC-NDA-FL | Wine | OPA, NDA, DBS-Cl | - | 0.08–0.09 mg/kg | - | LOQs–1.2 mg/L | 0.985–0.997 | 93–112 | 0.027 mg/kg | 0.081 mg/kg | [ 33 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Cheese, fish and fishery products, and meat and meat products",
+    "food": [
+      "aged_cheese",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.1,
+    "max_mg_kg": 98.8,
+    "note": "Histamine content measured in various food products.",
+    "quote": "HPLC-DAD | Cheese, fish and fishery products, and meat and meat products | DNS-Cl | - | 0.1–98.8 mg/kg | Intraday: (2.6) | 2.5–500 mg/L | 1 | Intraday: 100/250/500 mg/kg: 99 | 0.1 mg/kg | 0.3 mg/kg | [ 5 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.36,
+    "max_mg_kg": 52.62,
+    "note": "Histamine content measured in fish.",
+    "quote": "HPLC-DAD | Fish | DNS-Cl | - | 0.36–52.62 mg/kg | - | 0.05–20 mg/L | 0.9999 | - | 0.30 mg/L | 0.91 mg/L | [ 39 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish and fish products",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2,
+    "max_mg_kg": 367,
+    "note": "Histamine content measured in fish and fish products.",
+    "quote": "HPLC-MS/MS | Fish and fish products | Py-Tag | - | 2–367 mg/kg | Intraday: LOQ (3.22); 50 (2.8)–100 (2.34) mg/kg | 0.0001–0.040 mg/L | >0.999 | LOQ: 94.2; 50 mg/kg: 96.2 100 mg/kg: 962% | 0.61 mg/kg | 2 mg/kg | [ 35 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Canned and fresh tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.45,
+    "max_mg_kg": 2.85,
+    "note": "Histamine content measured in canned and fresh tuna.",
+    "quote": "HPLC-MS/MS | Canned and fresh tuna | Derivatisation was not required | - | 0.45–2.85 mg/kg | Intraday: 1 (2.0)–50 (1.1)–100 (3.3) mg/kg Interday: 1 (1.0)–50 (1.2)–100 (3.5) mg/kg | 0.0625–150 mg/kg | 0.9948 | 1 mg/kg: 93.5 50 mg/kg: 113 100 mg/kg: 103 | 0.019 mg/kg | 0.0625 mg/kg | [ 55 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2.3,
+    "max_mg_kg": 15.4,
+    "note": "Histamine content measured in fish.",
+    "quote": "UPLC-MS/MS | Fish | - | - | 2.3–15.4 mg/kg | Intraday: (0.12) Interday: (1.17) | 0.4–3 mg/L | 0.9979 | 50 mg/kg: 82.88; 75 mg/kg: 92.96; 100 mg/kg: 101.19 | 64 mg/kg | 500 mg/kg | [ 19 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Yellowfin tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.3,
+    "max_mg_kg": 332.24,
+    "note": "Histamine content measured in Yellowfin tuna.",
+    "quote": "UPLC-MS/MS | Yellowfin tuna | - | - | 0.3–332.24 mg/kg | Intra-day: (0.7–3); Inter-day: (3–4) | 5–400 mg/L | >0.9995 | 98–103 | 0.30 mg/kg | 1 mg/kg | [ 9 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fresh fish and processed fish products",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.3,
+    "max_mg_kg": 226.9,
+    "note": "Histamine content measured in fresh and processed fish.",
+    "quote": "IC-MS/MS | Fresh fish and processed fish products | - | - | 0.3–226.9 mg/kg | Intraday: 500 (10) ppb; 5000 (5) ppb | 0.03–10 mg/L | 0.9982 | 100 | 0.00002 mg/kg | 0.00006 mg/kg | [ 47 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fresh and fruit juices, meat products, and smoked fish",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.45,
+    "max_mg_kg": 335,
+    "note": "Histamine content measured in various food products.",
+    "quote": "IC-CD | Fresh and fruit juices, meat products, and smoked fish | - | Carrez solutions | 1.45–335 mg/kg | Intraday: (0.56–1.97) Interday: (3.6) | 0.5–5; 5–100 mg/L | 0.9991; 0.9994 | 98 | 0.071 mg/kg | 1.63 mg/kg | [ 26 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 31.27,
+    "max_mg_kg": 4212.53,
+    "note": "Histamine content range reported in mackerel samples.",
+    "quote": "TLC-image analysis | Mackerel | - | - | 31.27–4212.53 mg/kg | Intraday: 200 (2.76); 400 (1.55); 800 (1.07) mg/L | 10–1 20 mg/L | 0.9987 | 200 mg/L: 93.78 400 mg/L: 96.32 800 mg/L: 98.24 | Column/Stationary phase: TLC plate precoated with silica gel G (10 × 20 cm, 0.25 mm layer). Conditions: Spray TLC plates with NaOH/ethanol, develop, and spray with diazonium reagent. Detection: TLC plate is photographed and coloured spots are digitised into optical density. | 14.03 mg/kg | 42.09 mg/kg | [ 62 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "River perch, turbot, genuine porgy and salmon",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 164.86,
+    "max_mg_kg": 463.34,
+    "note": "Histamine content range reported in these fish species.",
+    "quote": "TLC-MS | River perch, turbot, genuine porgy and salmon | Derivatisation was not required | - | 164.86–463.34 mg/kg | Intraday: 100 mg/L (7.10–9.65) Interday: 100 mg/L (4.30) | 1–1000 mg/L | 0.9956 | 50 mg/L: 101.34 150 mg/L: 94.12 500 mg/L: 102.87 | Stationary phase: Silica gel TLC plates (commercial precoated plates). Mobile phase: ethanol and ammonium hydroxide in a volumetric ratio of 3:1 Detector: MS: Direct laser ablation of separated spots from the TLC plate, followed by dielectric barrier discharge ambient ionisation | 0.28 mg/L | 0.924 mg/L | [ 61 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Shrimp",
+    "food": [
+      "shellfish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 838.1,
+    "max_mg_kg": 2412,
+    "note": "Histamine content range in shrimp.",
+    "quote": "NIR | Shrimp | Carrez solution | 838.1–2412.0 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Raw and processed Tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 10,
+    "max_mg_kg": 1694,
+    "note": "Histamine content range in raw and processed tuna.",
+    "quote": "NIR | Raw and processed Tuna |  | 10–1694 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Frozen-thawed tuna",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0,
+    "max_mg_kg": 200,
+    "note": "Histamine content range in frozen-thawed tuna.",
+    "quote": "NIR | Frozen-thawed tuna |  | 0–≥200 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Tuna and yellowtail fillets",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.6,
+    "max_mg_kg": 40.7,
+    "note": "Histamine content range in tuna and yellowtail fillets.",
+    "quote": "DART-MS | Tuna and yellowtail fillets |  | 1.6–40.7 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Canned fish products",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 62.8,
+    "max_mg_kg": 390,
+    "note": "Histamine content range in canned fish products.",
+    "quote": "Spectrophotometry | Canned fish products | TC-IL-ME | 62.8–390 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fresh yellowfin tuna, mahi-mahi, fresh Spanish mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 23.3,
+    "max_mg_kg": 103.2,
+    "note": "Histamine content range in fresh yellowfin tuna, mahi-mahi, and fresh Spanish mackerel.",
+    "quote": "Fluorometry | Fresh yellowfin tuna, mahi-mahi, fresh Spanish mackerel | Ion-exchange column, eluted with deionised water. OPA derivatisation | 23.3–103.2 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish and anchovies",
+    "food": [
+      "tinned_fish",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 8.29,
+    "max_mg_kg": 67.63,
+    "note": "Histamine content range in fish and anchovies.",
+    "quote": "Fluorimetry | Fish and anchovies | Elution of sample filtrates | 8.29–67.63 mg/kg"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Wine",
+    "food": [
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.51,
+    "max_mg_kg": 3.7,
+    "note": "Histamine content range in wine.",
+    "quote": "Fluorimetry | Wine | - | 0.51–3.70 mg/L"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish, prawn & crab",
+    "food": [
+      "shellfish",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 2.23,
+    "max_mg_kg": 23.1,
+    "note": "Range in sample tested by Sandwich ELISA",
+    "quote": "Sandwich ELISA | Fish, prawn & crab | 2.23–23.1 mg/L | (1.43 -11.7) | 0.0117–1.50 mg/L | 0.9942 | 80.19–108.3% | - | 5.86 × 10 −3 mg/L | 1.934 × 10 −2 mg/L | [ 80 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish products",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": 7331,
+    "note": "Range in sample tested by ELISA",
+    "quote": "ELISA | Fish products | - | - | <1–7331 mg/kg | - | - | ELISA plates recorded at 490 nm. | 0.30 mg/kg | 1 mg/kg | [ 84 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish products and soya sauce",
+    "food": [
+      "soy",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 8.4,
+    "max_mg_kg": 112.5,
+    "note": "Range in sample tested by ELISA",
+    "quote": "ELISA | Fish products and soya sauce | 8.4–112.5 mg/kg | 10, 50, 100 mg/kg (0.4–18.5) | 0.1–10 mg/L | 0.987 | 10, 50, 100 mg/kg 74.2–131% | - | 0.089 mg/L | 0.2937 mg/L | [ 82 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Chilled and fermented fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 22.76,
+    "max_mg_kg": 116.5,
+    "note": "Range in sample tested by ic-ELISA",
+    "quote": "ic-ELISA | Chilled and fermented fish | 22.76–116.5 mg/kg | Intraday: 25 (0.17)–50 (0.28)–100 (0.11) mg/kg; Interday: 25 (0.12)–50 (0.33)–100 (0.2) mg/kg | 2.5–150 mg/L | 0.994 | 25 mg/kg: 91.07%; 50 mg/kg: 102.5%; 100 mg/kg: 116.5% | The mimic enzyme of Fe&Co co-doped CDs synthesised and labelled with HIS-Ab. | 0.50 mg/kg | 1.67 mg/kg | [ 81 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1,
+    "max_mg_kg": 320,
+    "note": "Range in sample tested by ELISA",
+    "quote": "ELISA (FOOD ELISA, HistaSURE, Histagold) | Fish | 1–320 mg/kg | - | 5–200 mg/L | 0.9074 & 0.9355 | - | - | 0.23 mg/kg | 0.75 mg/kg | [ 79 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 0.27,
+    "max_mg_kg": 267.3,
+    "note": "Range in sample tested by HistaSure ELISA",
+    "quote": "ELISA (HistaSure ELISA) | Fish | 0.27–267.3 mg/kg | 1.80–13.9 | 3–300 mg/L | 0.9976–0.9996 | 86–99.8% | Substrate TMB/peroxidase reaction monitored at 450 nm. | 0.44 mg/kg | 1.31 mg/kg | [ 85 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish, cheese & wine",
+    "food": [
+      "aged_cheese",
+      "fresh_fish",
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 1.46,
+    "max_mg_kg": 69.4,
+    "note": "Range in sample tested by enzymatic method",
+    "quote": "Enzymatic (R-Biopharm AG RIDASCREEN ® ) | Fish, cheese & wine | 1.46–69.4 mg/kg | 1.5–11.1 | 1–20 mg/L | - | 96–130% | ELISA plates recorded at 450 nm. | 0.15 mg/L | 0.39 mg/L | [ 83 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish products and soya sauce",
+    "food": [
+      "soy",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 8,
+    "max_mg_kg": 106.9,
+    "note": "Range in sample tested by CLEIA",
+    "quote": "CLEIA | Fish products and soya sauce | 8 -106.9 mg/kg | 10, 50, 100 mg/kg (0.8–19.3) | 0.1–10 mg/L | 0.991 | 10, 50, 100 mg/kg 79.9–119% | - | 0.0734 mg/L | 0.2422 mg/L | [ 87 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Mackerel",
+    "food": [
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrix used for fluorescence biosensor testing.",
+    "quote": "Fluorescence | Biosensor based on specific binding bioreceptors (peptides) and CQD | Mackerel | TCA extraction | 1.64–573.91 mg/kg | 0.71–11.15 | 1–100 mg/L | 0.974 | 88.17–109.72% | NAC-CQDs/Pep (biosensor) | 0.013 mg/kg | 0.039 mg/kg | [ 91 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "White shrimp",
+    "food": [
+      "shellfish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrix used for sensor performance testing.",
+    "quote": "Fluorescence | Sensor based on UiO-66 ZrOFs functionalised with hydroxyl groups and partial replacement of Zr(IV) with Terbium (III) | White shrimp | No extraction needed | 4.85–40.51 mg/kg | 5 (1.3–3.3)–10 (2.1–2.7)–20 (1.5–3.2)–40 (1.8–2.1) mg/L | 0–53.3 mg/L | 0.991 | 5 mg/L: 97–107%; 10 mg/L: 99.40%; 20 mg/L: 90.55–107.45%; 40 mg/L: 90–101.28% | ZrOFs, and partial replacement with Terbium(III) ions | 0.46 mg/L | 1.38 mg/L | [ 88 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Meat and fish products, cheese, soya sauce, rice vinegar & rice wine",
+    "food": [
+      "vinegar",
+      "aged_cheese",
+      "soy",
+      "fresh_fish",
+      "rice",
+      "wine"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrices tested with biosensor combined with magnetic separation.",
+    "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP | 1 × 10 −5 mg/L | 3 × 10 −5 mg/L | [ 90 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Salmon and Tuna",
+    "food": [
+      "fresh_fish",
+      "tinned_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrices tested for fluorescence sensor.",
+    "quote": "Fluorescence | Sensor based on HB doped in NPS and surface modification with FC to provide the FRET On-Off process | Salmon and Tuna | PBS 0.05 M | 27.01–62.13 mg/kg | 0.24–5.92 | 3.24–18.53 mg/L | 0.99 | 26.5 mg/L: 101.9–110.3%; 50.5 mg/L: 98.7–104.6%; 59.5 mg/L: 96.4–104.4% | Organic small molecules and organic polymers (HB@NPS@FC) | 0.188 mg/kg | 0.564 mg/kg | [ 117 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Raw fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrix for nanoclay-based sensor.",
+    "quote": "Fluorescence | Nanoclay-based turn on mode of the Eu 3+ complex nanocomposite with HIS response | Raw fish | Direct | 0–30 mg/kg | - | 2–14 mg/L | 0.99317 | - | Eu(DBM)@nanoclay | 0.935 mg/L | 2.805 mg/L | [ 118 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish, pork, red wine",
+    "food": [
+      "wine",
+      "fresh_meat",
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrix for AIE-effect sensor.",
+    "quote": "Fluorescence | Sensor based on AIE (aggregation-induced emission) effect of DPA-CuNPs synthesised by a one-pot method | Fish, pork, red wine | TCA extraction Purification with n-hexane and dried | 2.22 × 10 −3 –0.440 mg/L | 0 (0.01)–0.445 (0.10–0.13) mg/L | 5.56 × 10 −3 –0.556 mg/L | 0.9963 | 0.445 mg/L: 91.3–99.1% | DPA-CuNPs | 3.33 × 10 −3 mg/L | 0.01 mg/L | [ 119 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fresh shrimp & mushroom",
+    "food": [
+      "mushroom",
+      "shellfish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": null,
+    "max_mg_kg": null,
+    "note": "Matrix for dual-emission ratiometric fluorescent sensor.",
+    "quote": "Fluorescence | Dual-emission ratiometric fluorescent sensor using filter paper with pH-responsive carbon dots | Fresh shrimp & mushroom | Direct | Qualitative | 1.4–6 | 0–8.34 mg/L | >0.9944 | - | Nitrogen and sulphur-doped carbon dots (N,S-CDs) & Rhodamine B | 0.119 mg/L | 0.357 mg/L | [ 92 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fish and seafood",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 23,
+    "max_mg_kg": 208,
+    "note": "Determined by amperometric bienzymatic sensor",
+    "quote": "Amperometric | Bienzymatic sensor using DAO and HRP immobilised into PS/carbon nanotubes/ferrocene membrane | Fish and seafood | Water extraction | 23–208 mg/kg | Intraday : (5.6) Interday : (6.5) | 0.0333–22.23 mg/L | 0.9994 | - | DAO & HRP co-immobilised into polysulfone/carbon nanotubes/ferrocene membrane | 1.889 mg/L | 5.668 mg/L | [ 108 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Saury fish",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 7.56,
+    "max_mg_kg": 7.56,
+    "note": "Determined by amperometric sensor",
+    "quote": "Amperometric | Chelating property between HIS and cupric (II) ions | Saury fish | Water extraction | 7.56 mg/kg | 0.6 | 0.111–83.36 mg/L | 0.999 | - | Copper electrode | 0.0367 mg/L | 0.110 mg/L | [ 126 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Fresh fish & shrimp",
+    "food": [
+      "fresh_fish",
+      "shellfish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 54.2,
+    "max_mg_kg": 168.3,
+    "note": "Determined by electrochemical biosensor",
+    "quote": "Voltametric, Impedimetric & Amperometric | Electrochemical biosensor based on the SPC electrode modified with a CS-Au nanoparticles composite cryogel on PB-coated multiwalled carbon nanotubes | Fresh fish & shrimp | PBS 0.1 M pH 7.50 | 54.2–168.3 mg/kg | 2.78 (0.4)–5.56 (1.2)–8.34 (0.9)–11.12 (1–2)–13.89 (0.5) mg/L | 0.278–13.89 mg/L & 13.89–44.46 mg/L | 0.999 & 0.992 | 2.78 mg/L: 209.6%; 5.56 mg/L: 199.6%; 8.34 mg/L: 185.9%; 11.12 mg/L: 176.2%; 13.89 mg/L: 163.7% | DAO-CS-AuNPs/PB/MWCNTs/SPCE: the electrode in the system is a screenprinted carbon electrode modified with PB-coated MWCNTs capped with a CS-AuNPs Cry layer entrapping DAO | 0.201 mg/L | 0.603 mg/L | [ 114 ]"
+  },
+  {
+    "doc": "PMC13465368",
+    "food_text": "Spiked fish products",
+    "food": [
+      "fresh_fish"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 79.8,
+    "max_mg_kg": 494.6,
+    "note": "Determined by piezoelectric biosensor",
+    "quote": "Piezoelectric | Electrochemical quartz crystal microbalance biosensor based on Sol–Gel MIP | Spiked fish products | Soxhlet | 79.8–494.6 mg/kg | 0.3–4.4 | 0.11 × 10 −2 –4.45 × 10 −2 mg/L | 0.9965 | 93.2–100.4% | MIP | 7.49 × 10 −4 mg/kg | 2.47 × 10 −3 mg/kg | [ 112 ]"
+  },
+  {
+    "doc": "PMC12294292",
+    "food_text": "Camembert",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 21.9,
+    "max_mg_kg": 21.9,
+    "note": "Histamine concentration range for Camembert cheese.",
+    "quote": "Camembert | 12 | - | - | 7.76–441 | 8.23–2871 | 21.9 | 156 | 6.64–10.3 | - | - Hafnia alvei - Enterococcus faecalis - Lactococcus lactis - Leuconostoc pseudomesenteroides - Lactobacillus plantarum"
+  },
+  {
+    "doc": "PMC12294292",
+    "food_text": "Other ** (mould-ripened soft cheeses)",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 10.7,
+    "max_mg_kg": 10.7,
+    "note": "Histamine concentration for other mould-ripened soft cheeses.",
+    "quote": "Other ** | 12 | - | - | 19.0–110 | 14.8–828 | 10.7 | - | 8.96–11.9 | 6.52 | - Hafnia alvei - Enterococcus faecalis - Enterococcus faecium - Lactococcus lactis - Leuconostoc mesenteroides - Leuconostoc pseudomesenteroides"
+  },
+  {
+    "doc": "PMC12294292",
+    "food_text": "Parmigiano Reggiano",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 53,
+    "max_mg_kg": 163,
+    "note": "Histamine concentrations in Parmigiano Reggiano ranged from 53.0 to 163 mg/kg.",
+    "quote": "Parmigiano Reggiano | 7 | - | - | - | - | 53.0–163 | 6.99–11.4 | - | - | - Lacticaseibacillus paracasei - Pediococcus acidilactici"
+  },
+  {
+    "doc": "PMC12294292",
+    "food_text": "Grated dehydrated cheese",
+    "food": [
+      "aged_cheese"
+    ],
+    "type": "histamine_content",
+    "min_mg_kg": 87.1,
+    "max_mg_kg": 91.8,
+    "note": "Histamine concentrations in grated dehydrated cheese ranged from 87.1 to 91.8 mg/kg.",
+    "quote": "Grated dehydrated cheese | 2 | - | - | 22.3–117 | 138–180 | 87.1–91.8 | 29.9–262 | - | - | - Enterococcus faecium - Lacticaseibacillus paracasei - Pediococcus acidilactici"
+  }
+]
