@@ -207,6 +207,8 @@ function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effe
     const ingredients = Array.from(new Set([...(m.ingredients.length ? m.ingredients : splitIngredients(m.name)), ...(m.leftover ? ['leftover'] : [])]));
     const name = m.name.charAt(0).toUpperCase() + m.name.slice(1);
     const bad = mealRisks(m.name, ingredients);
+    // Keep the risky food the name itself names ("wine") in the ingredients, so the bucket (here and in the app) counts it.
+    for (const x of bad) if (!ingredients.includes(x.word) && m.name.toLowerCase().includes(x.word)) ingredients.push(x.word);
     allBad.push(...bad);
     allWords.push(m.name, ...ingredients);
     const uid = `txt:${randomUUID()}`;

@@ -154,6 +154,7 @@ test('readSession rejects junk', () => {
 test('a risky drink is flagged even when the model lists other ingredients', async () => {
   const r = await think({ text: 'red wine', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'red wine', ingredients: ['grapes'], minutesAgo: 0, type: 'drink', leftover: false }] }) });
   assert.match(r.reply, /Wine is high in histamine/);
+  assert.match(r.reply, /Bucket today: 4\/10/);
   const c = await think({ text: 'curry', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'curry', ingredients: ['chicken', 'coconut milk'], minutesAgo: 0, type: 'dinner', leftover: false }] }) });
   assert.doesNotMatch(c.reply, /Tomato/);
 });
