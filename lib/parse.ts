@@ -1,0 +1,107 @@
+import { complete, type NebiusTelemetry } from './nebius.js';
+import { splitIngredients } from './histamine.js';
+
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack' | 'drink';
+export interface ParsedMeal { name: string; ingredients: string[]; minutesAgo: number; type: MealType | null; leftover: boolean }
+export interface ParsedSymptom { label: string; severity: number | null; areas: string[]; minutesAgo: number }
+export interface Parsed {
+  meals: ParsedMeal[];
+  symptoms: ParsedSymptom[];
+  ask: { food: string; ingredients: string[] }[];
+  today: boolean;
+  triggers: boolean;
+  avoid: string[];
+  chat: string | null;
+}
+
+export const EMPTY: Parsed = { meals: [], symptoms: [], ask: [], today: false, triggers: false, avoid: [], chat: null };
+
+const SYSTEM = `You turn one text message from a person with histamine intolerance into JSON for their food & symptom diary.
+Return ONLY a JSON object with exactly these keys:
+{"meals":[{"name":"short dish name","ingredients":["plain ingredient words"],"minutes_ago":0,"type":"breakfast|lunch|dinner|snack|drink|null","leftover":false}],
+ "symptoms":[{"label":"Itching|Hives|Flushing|Headache|Migraine|Stomach pain|Bloating|Nausea|Diarrhoea|Blocked nose|Sneezing|Fatigue|Brain fog|Palpitations|Anxiety|Swelling|other short label","severity":1-10 or null,"areas":["skin","face"...],"minutes_ago":0}],
+ "ask":[{"food":"food or dish they ask whether they can eat/drink","ingredients":["its usual main ingredients, same style as meals"]}],
+ "today":false,
+ "triggers":false,
+ "avoid":["food the person says they react to or are allergic to"],
+ "chat":null}
+Rules:
+- meals = things they say they ate or drank (past or now). Split separate dishes. For a dish, list its usual main ingredients in plain words (e.g. pizza -> tomato, aged cheese, bread; pad thai -> rice noodles, egg, prawn, peanut, fish sauce, lime, tamarind). Say "aged cheese" for cheddar/parmesan-type cheese, keep fresh cheeses by name (mozzarella, paneer). Keep words the person used (e.g. "leftover").
+- minutes_ago: estimate from "an hour ago", "at lunch", "last night" etc. Default 0.
+- severity: map words: mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint.
+- ask: questions like "can I have X", "is X ok", "X safe?", "what about X". Not meals.
+- today=true for "how's today", "summary", "how am I doing". triggers=true for "my triggers", "what's causing this", "weekly report", "what should I avoid".
+- chat: ONLY if the message is a general question or chit-chat that none of the above covers, write a warm, accurate reply under 280 characters about histamine intolerance in plain words. Never diagnose; for severe reactions say to seek urgent care. Otherwise null.
+- Use empty arrays when nothing applies. Never invent meals or symptoms that are not in the message.`;
+
+const MEAL_TYPES = new Set(['breakfast', 'lunch', 'dinner', 'snack', 'drink']);
+const clampMin = (n: unknown) => (typeof n === 'number' && isFinite(n) ? Math.min(48 * 60, Math.max(0, Math.round(n))) : 0);
+const strs = (a: unknown, max = 12) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).map((x: string) => x.trim().toLowerCase().slice(0, 60)).slice(0, max) : []);
+
+export function normalise(raw: any): Parsed {
+  const o = raw && typeof raw === 'object' ? raw : {};
+  return {
+    meals: (Array.isArray(o.meals) ? o.meals : []).slice(0, 5).map((m: any) => ({
+      name: String(m?.name ?? '').trim().slice(0, 60) || 'Meal',
+      ingredients: strs(m?.ingredients),
+      minutesAgo: clampMin(m?.minutes_ago),
+      type: MEAL_TYPES.has(m?.type) ? m.type : null,
+      leftover: !!m?.leftover,
+    })).filter((m: ParsedMeal) => m.name !== 'Meal' || m.ingredients.length),
+    symptoms: (Array.isArray(o.symptoms) ? o.symptoms : []).slice(0, 5).map((s: any) => ({
+      label: cap(String(s?.label ?? 'Symptom').trim().slice(0, 40)),
+      severity: typeof s?.severity === 'number' && s.severity >= 1 ? Math.min(10, Math.round(s.severity)) : null,
+      areas: strs(s?.areas, 5),
+      minutesAgo: clampMin(s?.minutes_ago),
+    })),
+    ask: (Array.isArray(o.ask) ? o.ask : []).slice(0, 4).map((a: any) =>
+      typeof a === 'string' ? { food: a.trim().toLowerCase(), ingredients: [] } : { food: String(a?.food ?? '').trim().toLowerCase().slice(0, 60), ingredients: strs(a?.ingredients) },
+    ).filter((a: { food: string }) => a.food),
+    today: !!o.today,
+    triggers: !!o.triggers,
+    avoid: strs(o.avoid, 5),
+    chat: typeof o.chat === 'string' && o.chat.trim() ? o.chat.trim().slice(0, 400) : null,
+  };
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Ask the model; on any failure fall back to simple pattern rules so a text is never dropped. */
+export async function parse(text: string): Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }> {
+  try {
+    const r = await complete([{ role: 'system', content: SYSTEM }, { role: 'user', content: text }], { maxTokens: 900 });
+    // JSON mode is unreliable on some models, so ask in the prompt and cut out the object.
+    const json = r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1);
+    return { parsed: normalise(JSON.parse(json)), telemetry: r.telemetry };
+  } catch (e) {
+    console.warn('parse fallback:', (e as Error).message);
+    return { parsed: fallback(text), telemetry: null };
+  }
+}
+
+const SYMPTOM_WORDS: [RegExp, string][] = [
+  [/itch/i, 'Itching'], [/hive|rash|welt/i, 'Hives'], [/flush|red face|hot face/i, 'Flushing'], [/migraine/i, 'Migraine'],
+  [/headache|head ache/i, 'Headache'], [/bloat/i, 'Bloating'], [/nause|sick/i, 'Nausea'], [/stomach|tummy|cramp/i, 'Stomach pain'],
+  [/diarr/i, 'Diarrhoea'], [/blocked nose|stuffy|congest/i, 'Blocked nose'], [/sneez/i, 'Sneezing'], [/tired|fatigue|exhaust/i, 'Fatigue'],
+  [/brain fog|foggy/i, 'Brain fog'], [/palpitat|heart racing/i, 'Palpitations'], [/anxi/i, 'Anxiety'], [/swell/i, 'Swelling'],
+];
+
+/** Pattern rules used only when the model is unreachable. */
+export function fallback(text: string): Parsed {
+  const t = text.trim();
+  const p: Parsed = { ...EMPTY, meals: [], symptoms: [], ask: [], avoid: [] };
+  const ask = t.match(/^(?:can|could|may|should)\s+i\s+(?:have|eat|drink|try)\s+(?:some\s+|a\s+|an\s+)?(.+?)\??$/i) || t.match(/^(?:is|are)\s+(.+?)\s+(?:ok|okay|safe|fine|high|low).*$/i);
+  if (ask) return { ...p, ask: [{ food: ask[1].toLowerCase(), ingredients: [] }] };
+  if (/how'?s today|how is today|summary|how am i/i.test(t)) return { ...p, today: true };
+  if (/trigger|what should i avoid|report|what'?s causing/i.test(t)) return { ...p, triggers: true };
+  const sev = t.match(/\b(10|[1-9])\s*(?:\/\s*10)?\b/);
+  for (const [re, label] of SYMPTOM_WORDS) {
+    if (re.test(t)) p.symptoms.push({ label, severity: sev ? Number(sev[1]) : null, areas: [], minutesAgo: 0 });
+  }
+  const meal = t.match(/(?:^|\b)(?:had|ate|eaten|eating|drank|drinking|having)\s+(?:some\s+|a\s+|an\s+)?(.+?)(?:\s+for\s+(breakfast|lunch|dinner|snack))?[.!]?$/i);
+  if (meal) {
+    const name = meal[1].replace(/\b(and now|now|and i'?m|i'?m)\b.*$/i, '').trim();
+    p.meals.push({ name, ingredients: splitIngredients(name), minutesAgo: 0, type: (meal[2]?.toLowerCase() as MealType) ?? null, leftover: /leftover/i.test(t) });
+  }
+  return p;
+}

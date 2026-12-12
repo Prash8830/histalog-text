@@ -1,0 +1,399 @@
+import { randomUUID } from 'node:crypto';
+import { explain, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
+import { parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
+import type { NebiusTelemetry } from './nebius.js';
+import { addDays, clock, gap, localDate, localMinute } from './time.js';
+
+/** One diary row, in the same shape the HistaLog app syncs (sync_rows.data for kind 'entry'). */
+export interface DiaryEntry {
+  uid: string;
+  kind: string;
+  date: string;
+  ts: string;
+  value: number | null;
+  data: any;
+}
+
+export interface Texter {
+  senderHash: string;
+  chatId: string | null;
+  diaryId: string;
+  linked: boolean;
+  consentAt: string | null;
+  stoppedAt: string | null;
+  triggers: string[];
+}
+
+export type Effect =
+  | { type: 'put'; uid: string; entry: Omit<DiaryEntry, 'uid'> }
+  | { type: 'delete'; uid: string }
+  | { type: 'texter'; patch: Partial<Texter> }
+  | { type: 'erase' }
+  | { type: 'link'; diaryId: string };
+
+export interface BrainInput {
+  text: string;
+  now: Date;
+  tz: string;
+  texter: Texter | null;
+  /** The last ~30 days of this diary. */
+  entries: DiaryEntry[];
+  /** Looks up an app invite code; returns the diary id, or null. */
+  linkDiary?: (code: string) => Promise<string | null>;
+  /** Swap the model call (tests and the offline demo). */
+  parser?: (text: string) => Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }>;
+}
+
+export interface BrainResult {
+  reply: string;
+  intent: string;
+  effects: Effect[];
+  telemetry: NebiusTelemetry | null;
+}
+
+const FLARE = 4;
+/** How long after a meal a flare still counts as "after it". */
+const WINDOW_MS = 6 * 3600000;
+const EMERGENCY = /can'?t breathe|cannot breathe|struggling to breathe|throat (?:is )?(?:closing|swelling|tight)|tongue (?:is )?swell|lips? (?:are |is )?swell|anaphyla|fainted|passing out/i;
+const EMERGENCY_TEXT = '⚠️ Trouble breathing, or swelling of your lips, tongue or throat, can be an emergency. Use your adrenaline pen if you have one and call 999 (UK), 112 (EU) or 911 (US) now.';
+
+export const HELP = [
+  'Hi, I’m HistaLog 🌿 your histamine diary, right here in iMessage.',
+  'Just text me like a friend:',
+  '• “oats and blueberries for breakfast”',
+  '• “itchy skin 6/10”',
+  '• “can I have avocado?”',
+  '• “how’s today?” or “my triggers”',
+  'I score your histamine bucket as you go and spot your personal triggers over time.',
+  'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
+].join('\n');
+
+const ICON: Record<HistamineClass, string> = { high: '🔴', liberator: '🟠', dao_blocker: '🟠', medium: '🟡', low: '🟢' };
+const VERDICT: Record<HistamineClass, string> = {
+  high: 'high in histamine',
+  liberator: 'a histamine liberator (it can make your body release histamine)',
+  dao_blocker: 'a DAO blocker (it slows the enzyme that clears histamine)',
+  medium: 'moderate, so fine for many people in a small portion',
+  low: 'low in histamine, usually a gentle choice',
+};
+const RANK: Record<HistamineClass, number> = { high: 4, liberator: 3, dao_blocker: 3, medium: 1, low: 0 };
+const RISKY = (c: HistamineClass) => c === 'high' || c === 'liberator' || c === 'dao_blocker';
+
+const SWAPS: [RegExp, string][] = [
+  [/pizza/, 'a white pizza with fresh mozzarella and no tomato'],
+  [/cheddar|parmesan|aged cheese|brie|gouda|cheese/, 'fresh mozzarella, ricotta or cream cheese'],
+  [/tomato|bolognese|marinara|pasta sauce/, 'an olive oil, garlic and herb sauce'],
+  [/wine|beer|prosecco|champagne|cider/, 'sparkling water with fresh lime or a mocktail'],
+  [/chocolate|cocoa/, 'carob or a fresh pear'],
+  [/strawberr|orange|citrus|banana|pineapple/, 'blueberries, apple, pear or melon'],
+  [/avocado/, 'olive oil or a little butter'],
+  [/spinach/, 'courgette, lettuce or broccoli'],
+  [/tuna|mackerel|sardine|smoked|canned fish|tinned fish/, 'freshly cooked fish or chicken'],
+  [/salami|bacon|ham|sausage|pepperoni|chorizo/, 'freshly cooked chicken or turkey'],
+  [/coffee|espresso|latte/, 'one cup with food, or a herbal tea'],
+  [/tea|chai|matcha/, 'rooibos, chamomile or peppermint tea'],
+  [/yogurt|yoghurt|kefir|curd/, 'fresh milk or a coconut yogurt'],
+  [/soy sauce|miso/, 'coconut aminos'],
+  [/leftover/, 'freshly cooked, or portions frozen right after cooking'],
+];
+const swapFor = (s: string) => SWAPS.find(([re]) => re.test(s))?.[1];
+
+// ---------- diary maths ----------
+
+const ingredientsOf = (e: DiaryEntry): string[] => [...((e.data?.ingredients as string[]) ?? [])];
+const meals = (es: DiaryEntry[]) => es.filter((e) => e.kind === 'meal');
+const symptoms = (es: DiaryEntry[]) => es.filter((e) => e.kind === 'symptom');
+
+/** Same scoring as the app: food points + "anything different today" factors + short sleep. */
+export function bucketFor(entries: DiaryEntry[], date: string): number {
+  const day = entries.filter((e) => e.date === date);
+  const food = meals(day).flatMap(ingredientsOf).reduce((s, i) => s + ingredientPoints(i), 0);
+  const other = day.filter((e) => e.kind === 'toggle').reduce((s, e) => s + (e.data?.bucketPoints ?? 0), 0);
+  const sleep = day.find((e) => e.kind === 'sleep');
+  const sleepPts = sleep?.value != null ? Math.min(6, Math.max(0, 7.5 - sleep.value) * 2) : 0;
+  return Math.round((food + other + sleepPts) * 10) / 10;
+}
+
+export function bucketLine(b: number): string {
+  const shown = Math.min(10, Math.round(b));
+  const word = b >= 10 ? 'full' : b >= 8 ? 'nearly full' : b >= 4 ? 'filling up' : 'low';
+  return `🪣 Bucket today: ${shown}/10, ${word}.`;
+}
+
+/** Risky ingredients of a list, with their class, riskiest first. */
+function risky(ings: string[]): { word: string; cls: HistamineClass }[] {
+  const out = new Map<string, HistamineClass>();
+  for (const i of ings) {
+    const ex = explain(i);
+    if (RISKY(ex.cls)) out.set(i, ex.cls);
+  }
+  return [...out].map(([word, cls]) => ({ word, cls })).sort((a, b) => RANK[b.cls] - RANK[a.cls]);
+}
+
+export interface TriggerStat { food: string; eaten: number; followed: number }
+
+/** For each food: how often it was eaten, and how often a symptom ≥ FLARE followed within 20 min – 6 hours. */
+export function triggerStats(entries: DiaryEntry[]): { stats: TriggerStat[]; flareCount: number; mealCount: number } {
+  const ms = meals(entries);
+  const flares = symptoms(entries).filter((s) => (s.value ?? s.data?.severity ?? 0) >= FLARE);
+  const map = new Map<string, TriggerStat>();
+  for (const m of ms) {
+    const t = Date.parse(m.ts);
+    const hit = flares.some((s) => {
+      const d = Date.parse(s.ts) - t;
+      return d >= 20 * 60000 && d <= WINDOW_MS;
+    });
+    for (const food of new Set(ingredientsOf(m))) {
+      const st = map.get(food) ?? { food, eaten: 0, followed: 0 };
+      st.eaten++;
+      if (hit) st.followed++;
+      map.set(food, st);
+    }
+  }
+  return { stats: [...map.values()], flareCount: flares.length, mealCount: ms.length };
+}
+
+function personalLine(food: string, entries: DiaryEntry[]): string | null {
+  const st = triggerStats(entries).stats.find((s) => s.food === food || s.food.includes(food) || food.includes(s.food));
+  if (!st || st.eaten < 2) return null;
+  if (st.followed === 0) return `Your diary: you’ve had ${st.food} ${st.eaten} times with no flare after. 👍`;
+  return `Your diary: you’ve had ${st.food} ${st.eaten} times and a flare followed ${st.followed} of them.`;
+}
+
+// ---------- handlers ----------
+
+function mealTypeFor(minute: number): ParsedMeal['type'] {
+  if (minute < 11 * 60) return 'breakfast';
+  if (minute < 15 * 60 + 30) return 'lunch';
+  if (minute < 18 * 60) return 'snack';
+  return 'dinner';
+}
+
+/** Risky words of a meal: its ingredients, or the dish itself if no ingredient explains it. */
+function mealRisks(name: string, ings: string[]): { word: string; cls: HistamineClass }[] {
+  const r = risky(ings);
+  if (r.length) return r;
+  const ex = explain(name);
+  return RISKY(ex.cls) ? [{ word: ex.because[0] ?? name, cls: ex.cls }] : [];
+}
+const say = (w: string) => (w === 'leftover' ? 'leftovers' : w);
+
+function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effects: Effect[]): string {
+  const lines: string[] = [];
+  const allBad: { word: string; cls: HistamineClass }[] = [];
+  const allWords: string[] = [];
+  let date = localDate(ctx.now, ctx.tz);
+  for (const m of ms) {
+    const at = new Date(ctx.now.getTime() - m.minutesAgo * 60000);
+    date = localDate(at, ctx.tz);
+    const type = m.type ?? mealTypeFor(localMinute(at, ctx.tz));
+    const ingredients = Array.from(new Set([...(m.ingredients.length ? m.ingredients : splitIngredients(m.name)), ...(m.leftover ? ['leftover'] : [])]));
+    const name = m.name.charAt(0).toUpperCase() + m.name.slice(1);
+    const bad = mealRisks(m.name, ingredients);
+    allBad.push(...bad);
+    allWords.push(m.name, ...ingredients);
+    const uid = `txt:${randomUUID()}`;
+    const entry = {
+      kind: 'meal', date, ts: at.toISOString(), value: null,
+      data: { label: name, name, ingredients, meal: type, via: 'text', ...(bad.length ? { cautions: [`Higher-histamine: ${bad.map((x) => say(x.word)).join(', ')}`] } : {}) },
+    };
+    entries.push({ uid, ...entry });
+    effects.push({ type: 'put', uid, entry });
+    lines.push(`✅ Logged ${type} at ${clock(at, ctx.tz)}: ${name}${ingredients.length ? ` (${ingredients.slice(0, 8).join(', ')})` : ''}.`);
+  }
+  const seen = new Set<string>();
+  const uniq = allBad.filter((x) => !seen.has(x.word) && seen.add(x.word));
+  const highs = uniq.filter((b) => b.cls === 'high').map((b) => say(b.word));
+  const libs = uniq.filter((b) => b.cls !== 'high').map((b) => say(b.word));
+  if (highs.length) lines.push(`🔴 ${list(highs)} ${highs.length > 1 || highs[0].endsWith('s') ? 'are' : 'is'} high in histamine.`);
+  if (libs.length) lines.push(`🟠 ${list(libs)} can raise histamine too.`);
+  if (!uniq.length) {
+    const mid = Array.from(new Set(allWords.filter((w) => explain(w).cls === 'medium'))).slice(0, 3);
+    lines.push(mid.length ? `🟡 Mostly gentle. ${list(mid)} ${mid.length > 1 ? 'are' : 'is'} moderate, fine for many in small amounts.` : '🟢 Nothing high-histamine in there. Nice.');
+  }
+  const words = allWords.join(' ');
+  const mine = ctx.texter?.triggers.filter((t) => words.includes(t)) ?? [];
+  if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
+  const b = bucketFor(entries, date);
+  lines.push(bucketLine(b) + (b >= 8 ? ' Keep the next meal fresh and simple: rice, fresh chicken, courgette.' : ''));
+  return lines.join('\n');
+}
+
+function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], effects: Effect[]): string {
+  const at = new Date(ctx.now.getTime() - s.minutesAgo * 60000);
+  const date = localDate(at, ctx.tz);
+  const severity = s.severity ?? 5;
+  const uid = `txt:${randomUUID()}`;
+  const entry = {
+    kind: 'symptom', date, ts: at.toISOString(), value: severity,
+    data: { label: s.label, severity, areas: s.areas, context: [], via: 'text', ...(s.severity == null ? { guessed: true } : {}) },
+  };
+  entries.push({ uid, ...entry });
+  effects.push({ type: 'put', uid, entry });
+
+  const lines = [`📝 Logged ${s.label.toLowerCase()} ${severity}/10 at ${clock(at, ctx.tz)}.${s.severity == null ? ' Reply with a number (1–10) to change it.' : ''}`];
+  // Meals in the 10 min – 6 h before, riskiest and closest first.
+  const t = at.getTime();
+  const before = meals(entries)
+    .map((m) => ({ m, d: t - Date.parse(m.ts) }))
+    .filter(({ d }) => d >= 10 * 60000 && d <= WINDOW_MS)
+    .map(({ m, d }) => ({ m, d, bad: mealRisks(m.data?.name ?? '', ingredientsOf(m)) }))
+    .sort((a, b) => (b.bad.length ? RANK[b.bad[0].cls] : 0) - (a.bad.length ? RANK[a.bad[0].cls] : 0) || a.d - b.d);
+  const top = before[0];
+  if (top && top.bad.length) {
+    lines.push(`🔎 Likely link: ${top.m.data?.name ?? 'your meal'} ${gap(top.d)} before (${list(top.bad.slice(0, 3).map((b) => say(b.word)))}).`);
+    const p = personalLine(top.bad[0].word, entries.filter((e) => e.uid !== uid));
+    if (p) lines.push(p);
+  } else if (top) {
+    lines.push(`🔎 Your last meal (${top.m.data?.name ?? 'meal'}, ${gap(top.d)} before) looks low-histamine, so this may be something else: sleep, stress, heat or your cycle can fill the bucket too.`);
+  } else {
+    lines.push('Text me what you ate in the last few hours and I’ll look for the link.');
+  }
+  lines.push(bucketLine(bucketFor(entries, date)));
+  if (severity >= 7) lines.push('Be gentle with yourself: water, a cool shower and a calm hour can help. If it gets worse, call your GP or 111.');
+  return lines.join('\n');
+}
+
+function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, entries: DiaryEntry[]): string {
+  const own = explain(a.food);
+  const parts = a.ingredients.map((i) => ({ i, ...explain(i) }));
+  const worstPart = parts.filter((p) => p.cls !== 'low').sort((x, y) => RANK[y.cls] - RANK[x.cls])[0];
+  const cls: HistamineClass = worstPart && RANK[worstPart.cls] > RANK[own.cls] ? worstPart.cls : own.cls;
+  const because = Array.from(new Set([...own.because, ...parts.filter((p) => RISKY(p.cls)).map((p) => p.i)])).slice(0, 3);
+  const name = a.food.charAt(0).toUpperCase() + a.food.slice(1);
+  const lines = [`${ICON[cls]} ${name} is ${VERDICT[cls]}${because.length && !(because.length === 1 && because[0] === a.food) ? ` (${list(because)})` : ''}.`];
+  if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `🟢 ${name} isn’t on my high-histamine list, so probably gentle. Fresh beats leftover.`;
+  const mine = ctx.texter?.triggers.filter((t) => [a.food, ...a.ingredients].join(' ').includes(t)) ?? [];
+  if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
+  const p = personalLine(a.food, entries) ?? (because[0] ? personalLine(because[0], entries) : null);
+  if (p) lines.push(p);
+  const b = bucketFor(entries, localDate(ctx.now, ctx.tz));
+  if (RISKY(cls)) {
+    const swap = swapFor([a.food, ...because].join(' '));
+    lines.push(b >= 8 ? `Your bucket is already ${Math.min(10, Math.round(b))}/10 today, so I’d save it for another day.` : b >= 4 ? `Your bucket is at ${Math.round(b)}/10 today, so keep it small if you do.` : 'Your bucket is low today, so a small portion is less likely to tip it over.');
+    if (swap) lines.push(`💡 Gentler swap: ${swap}.`);
+  } else if (cls === 'medium' && b >= 8) {
+    lines.push(`Your bucket is ${Math.min(10, Math.round(b))}/10 today, so go easy.`);
+  }
+  return lines.join('\n');
+}
+
+function today(ctx: BrainInput, entries: DiaryEntry[]): string {
+  const date = localDate(ctx.now, ctx.tz);
+  const day = entries.filter((e) => e.date === date).sort((a, b) => a.ts.localeCompare(b.ts));
+  if (!day.length) return 'Nothing logged yet today. Text me your first meal, e.g. “porridge with apple”.';
+  const t = (e: DiaryEntry) => clock(new Date(e.ts), ctx.tz);
+  const ms = meals(day).map((m) => `${m.data?.name ?? 'Meal'} (${t(m)})`);
+  const ss = symptoms(day).map((s) => `${String(s.data?.label ?? 'symptom').toLowerCase()} ${s.value ?? s.data?.severity}/10 (${t(s)})`);
+  const lines = [`📅 Today so far`, bucketLine(bucketFor(entries, date))];
+  lines.push(`🍽 ${ms.length ? ms.join(', ') : 'no meals yet'}`);
+  lines.push(`🩺 ${ss.length ? ss.join(', ') : 'no symptoms 🙌'}`);
+  const bad = risky(meals(day).flatMap(ingredientsOf));
+  if (bad.length) lines.push(`Biggest histamine load: ${list(bad.slice(0, 3).map((b) => say(b.word)))}.`);
+  return lines.join('\n');
+}
+
+function triggerReport(entries: DiaryEntry[]): string {
+  const { stats, flareCount, mealCount } = triggerStats(entries);
+  if (mealCount < 4 || flareCount < 1) {
+    return `I need a bit more to go on (${mealCount} meals, ${flareCount} flares so far). Keep texting meals and symptoms for 3–5 days and I’ll show which foods line up with your flares.`;
+  }
+  const sus = stats.filter((s) => s.eaten >= 2 && s.followed >= 2 && s.followed / s.eaten >= 0.5).sort((a, b) => b.followed / b.eaten - a.followed / a.eaten || b.followed - a.followed).slice(0, 3);
+  const safe = stats.filter((s) => s.eaten >= 3 && s.followed === 0).sort((a, b) => b.eaten - a.eaten).slice(0, 3);
+  const lines = [`📊 Your patterns (last 30 days: ${mealCount} meals, ${flareCount} flares)`];
+  if (sus.length) {
+    lines.push('Foods that came before flares most often:');
+    sus.forEach((s, i) => lines.push(`${i + 1}. ${s.food}: ${s.followed} of ${s.eaten} times`));
+  } else {
+    lines.push('No food stands out yet. That’s useful too: your flares may come from sleep, stress or how full the bucket was.');
+  }
+  if (safe.length) lines.push(`🟢 Looks safe for you: ${list(safe.map((s) => s.food))}.`);
+  lines.push('These are patterns, not proof. Try leaving one out for 2 weeks and see.');
+  return lines.join('\n');
+}
+
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+// ---------- entry point ----------
+
+export async function think(ctx: BrainInput): Promise<BrainResult> {
+  const text = ctx.text.trim().slice(0, 1000);
+  const word = text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+  const effects: Effect[] = [];
+  const done = (reply: string, intent: string, telemetry: NebiusTelemetry | null = null): BrainResult => ({ reply, intent, effects, telemetry });
+  const t = ctx.texter;
+  const consented = !!t?.consentAt && !t.stoppedAt;
+
+  if (/^(start|join|begin|resume|unstop)$/.test(word)) {
+    effects.push({ type: 'texter', patch: { consentAt: t?.consentAt ?? ctx.now.toISOString(), stoppedAt: null } });
+    if (t?.consentAt && !t.stoppedAt) return done(`You’re all set 🙌 What have you eaten today?\n\n${HELP.split('\n').slice(2, 6).join('\n')}`, 'start');
+    return done(`${HELP}\n\nWhat did you have for your last meal?`, 'start');
+  }
+  if (/^(stop|stopall|unsubscribe|pause|cancel|end|quit)$/.test(word)) {
+    effects.push({ type: 'texter', patch: { stoppedAt: ctx.now.toISOString() } });
+    return done('Paused. I won’t message you or save anything. Your diary is kept. Text START to carry on, or DELETE to erase it.', 'stop');
+  }
+  if (/^(delete|erase|delete everything|delete my data|forget me)$/.test(word)) {
+    effects.push({ type: 'erase' });
+    return done(t?.linked
+      ? 'Done. I’ve forgotten your number. Logs already synced to your HistaLog app stay there; delete them in the app if you want. Text START to begin again.'
+      : 'Done. Your diary and your number are erased. Text START if you ever want to begin again.', 'delete');
+  }
+  if (!consented) {
+    if (t?.stoppedAt) return done('You’re paused, so I haven’t saved that. Text START to carry on.', 'paused');
+    return done(`${HELP}\n\nReply START to begin. Nothing is saved until you do.`, 'intro');
+  }
+  if (/^(help|\?|menu|commands|info)$/.test(word)) return done(HELP, 'help');
+
+  const entries = [...ctx.entries];
+  if (/^(undo|oops|delete last|remove last)$/.test(word)) {
+    const last = [...entries].filter((e) => e.data?.via === 'text').sort((a, b) => b.ts.localeCompare(a.ts) || 0)[0];
+    if (!last) return done('Nothing from texts to undo.', 'undo');
+    effects.push({ type: 'delete', uid: last.uid });
+    return done(`↩️ Removed: ${last.data?.name ?? last.data?.label ?? last.kind}${last.kind === 'symptom' ? ` ${last.value}/10` : ''}.`, 'undo');
+  }
+  const link = text.match(/^link\s*:?\s*([a-z0-9 -]{6,12})$/i);
+  if (link) {
+    const code = link[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const id = ctx.linkDiary ? await ctx.linkDiary(code) : null;
+    if (!id) return done('That code didn’t work. In the HistaLog app open Settings → Share diary to get a fresh code (they last 7 days), then text LINK and the code.', 'link_failed');
+    effects.push({ type: 'link', diaryId: id });
+    return done(`🔗 Linked! Everything you text now lands in your HistaLog app diary${entries.length ? `, and your ${entries.length} earlier logs are moving over too` : ''}.`, 'link');
+  }
+  // A bare number right after a symptom changes its severity.
+  const num = word.match(/^(10|[1-9])(?: ?10)?$/);
+  if (num) {
+    const lastSym = symptoms(entries).sort((a, b) => b.ts.localeCompare(a.ts))[0];
+    if (lastSym && ctx.now.getTime() - Date.parse(lastSym.ts) < 3 * 3600000) {
+      const v = Number(num[1]);
+      const { uid, ...rest } = lastSym;
+      effects.push({ type: 'put', uid, entry: { ...rest, value: v, data: { ...rest.data, severity: v, guessed: undefined } } });
+      return done(`Updated: ${String(lastSym.data?.label ?? 'symptom').toLowerCase()} is now ${v}/10.`, 'severity');
+    }
+  }
+  if (/^(thanks|thank you|thx|ty|cheers|ok|okay|cool|great|nice|👍)$/.test(word)) return done('Anytime 💛 Text me whenever you eat or feel something.', 'thanks');
+
+  const { parsed, telemetry } = await (ctx.parser ?? parse)(text);
+  const out: string[] = [];
+  const intents: string[] = [];
+  if (EMERGENCY.test(text)) out.push(EMERGENCY_TEXT);
+  if (parsed.avoid.length) {
+    const next = Array.from(new Set([...(t?.triggers ?? []), ...parsed.avoid])).slice(0, 30);
+    effects.push({ type: 'texter', patch: { triggers: next } });
+    if (t) t.triggers = next;
+    out.push(`Noted 🧠 I’ll warn you whenever ${list(parsed.avoid)} shows up in a meal or a question.`);
+    intents.push('avoid');
+  }
+  if (parsed.meals.length) { out.push(logMeals(parsed.meals, ctx, entries, effects)); intents.push('meal'); }
+  for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects)); intents.push('symptom'); }
+  for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
+  if (parsed.today) { out.push(today(ctx, entries)); intents.push('today'); }
+  if (parsed.triggers) { out.push(triggerReport(entries)); intents.push('triggers'); }
+  if (parsed.meals.length && !parsed.symptoms.length && !parsed.ask.length) out.push('Feel anything in the next few hours? Just text me, e.g. “itchy 6”.');
+  if (!out.length && parsed.chat) { out.push(parsed.chat); intents.push('chat'); }
+  if (!out.length) {
+    out.push('I didn’t catch a meal or a symptom there. Try “chicken and rice for dinner”, “headache 4” or “can I have mango?”. Text HELP for more.');
+    intents.push('unknown');
+  }
+  return done(out.join('\n\n'), intents.join('+'), telemetry);
+}

@@ -1,0 +1,24 @@
+{
+  "name": "histalog-text",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HistaLog by text: a histamine diary you run from iMessage (Linq + Nebius Token Factory).",
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/functions": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.6",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

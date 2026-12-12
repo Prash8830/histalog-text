@@ -1,0 +1,44 @@
+import { think } from '../lib/brain.js';
+import { demoDiary } from '../lib/demo.js';
+import { badgeText } from '../lib/nebius.js';
+import { redact } from '../lib/privacy.js';
+import { saveTurn } from '../lib/store.js';
+
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type', 'Cache-Control': 'no-store' };
+
+export function OPTIONS(): Response {
+  return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' } });
+}
+
+export function GET(): Response {
+  return Response.json({
+    how: 'POST {"text":"had pizza for lunch"} to try the same brain that answers iMessages. It runs against a sample diary and saves nothing.',
+    examples: ['oats and blueberries for breakfast', 'itchy skin 6/10', 'can I have avocado?', "how's today?", 'my triggers'],
+  }, { headers: CORS });
+}
+
+/** Judges' playground: the real iMessage brain on a sample week of logs. Nothing is stored except a redacted turn for the mirror. */
+export async function POST(req: Request): Promise<Response> {
+  const started = Date.now();
+  let body: any = {};
+  try { body = await req.json(); } catch { /* empty */ }
+  const text = String(body.text ?? body.message ?? '').trim().slice(0, 500);
+  if (!text) return Response.json({ error: 'Send {"text": "..."}' }, { status: 400, headers: CORS });
+  const tz = typeof body.tz === 'string' && /^[A-Za-z_]+\/[A-Za-z_]+$/.test(body.tz) ? body.tz : 'Europe/London';
+  const now = new Date();
+  const demo = demoDiary(now, tz);
+  const res = await think({ text: /^start$/i.test(text) ? 'help' : text, now, tz, texter: demo.texter, entries: demo.entries });
+  const latency = Date.now() - started;
+  const t = res.telemetry;
+  await saveTurn({
+    who: 'web', inbound: redact(text), outbound: redact(res.reply), intent: res.intent, latency_ms: latency,
+    model: t?.model ?? null, llm_ms: t?.latencyMs ?? null, tokens_per_sec: t?.tokensPerSec ?? null, source: 'web',
+  }).catch((e) => console.warn('saveTurn', e.message));
+  return Response.json({
+    reply: res.reply,
+    intent: res.intent,
+    would_save: res.effects.filter((e) => e.type === 'put').map((e) => (e.type === 'put' ? { kind: e.entry.kind, ...e.entry.data } : null)),
+    latency_ms: latency,
+    nebius: t ? { provider: t.provider, model: t.model, latency_ms: t.latencyMs, tokens_per_sec: t.tokensPerSec, completion_tokens: t.completionTokens, badge_text: badgeText(t) } : null,
+  }, { headers: CORS });
+}
