@@ -5,7 +5,7 @@ const SITE = 'https://histalog-text.vercel.app';
 import { canonical } from './engine/foods.js';
 import { tablePriors } from './engine/priors.js';
 import { explain, explainIngredient, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
-import { parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
+import { menuList, parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
 import type { NebiusTelemetry } from './nebius.js';
 import { addDays, clock, gap, localDate, localMinute } from './time.js';
 
@@ -69,7 +69,7 @@ export const HELP = [
   'Just text me like a friend:',
   '• “oats and blueberries for breakfast”',
   '• “itchy skin 6/10”',
-  '• “can I have avocado?”',
+  '• “can I have avocado?”, or a menu: “risotto, salmon or pizza?”',
   '• “how’s today?”, “my triggers” or “my chart”',
   '• REMIND ON for a gentle check-in each evening',
   'I score your histamine bucket as you go and spot your personal triggers over time.',
@@ -332,6 +332,51 @@ function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, 
   return lines.join('\n');
 }
 
+/** Things a kitchen can usually leave off or put on the side. */
+const REMOVABLE = /cheese|parmesan|cheddar|vinegar|dressing|soy sauce|olive|mushroom|spinach|avocado|chocolate|lemon|lime|orange|walnut|cashew|ketchup|mayo|bacon|ham|salami|chorizo|anchov|wine|tomato sauce|sun.?dried|pickle|sauerkraut|kimchi/;
+
+/** Rank 2+ dishes from a menu: personal triggers last, then by histamine load; one line each. */
+export function answerMenu(dishes: { food: string; ingredients: string[] }[], ctx: BrainInput, entries: DiaryEntry[]): string {
+  const date = localDate(ctx.now, ctx.tz);
+  const b = bucketFor(entries, date);
+  const rated = dishes.slice(0, 10).map((a, i) => {
+    const own = explain(a.food);
+    const parts = a.ingredients.map((x) => ({ x, ...explainIngredient(x) }));
+    const all = [{ x: a.food, ...own }, ...parts];
+    const cls = all.reduce<HistamineClass>((c, p) => (RANK[p.cls] > RANK[c] ? p.cls : c), 'low');
+    const raw = Array.from(new Set([...own.because, ...parts.filter((p) => RISKY(p.cls)).map((p) => p.x)]));
+    // "parmesan" and "parmesan cheese" are one thing; keep the shorter, and don't repeat the dish's own name.
+    const bad = raw.filter((w) => !a.food.includes(w) && !raw.some((o) => o !== w && w.includes(o)));
+    const mild = parts.filter((p) => p.cls === 'medium').map((p) => p.x);
+    const mine = ctx.texter?.triggers.filter((t) => [a.food, ...a.ingredients, ...raw].join(' ').includes(t)) ?? [];
+    const deep = [a.food, ...bad].map((f) => ({ f, d: deepLine(f, entries, date) })).find((r) => r.d?.trigger);
+    const personal = mine[0] ?? deep?.f ?? null;
+    const score = (personal ? 100 : 0) + RANK[cls] * 10 + bad.length * 2 + mild.length + i * 0.01;
+    const named = raw.filter((w) => a.food.includes(w) && RISKY(explainIngredient(w).cls)); // the risky part is the dish itself ("tuna niçoise")
+    return { a, cls, bad: [...named, ...bad], mild, personal, score, fixable: !named.length };
+  });
+  rated.sort((x, y) => x.score - y.score);
+  const name = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const lines = [`🍽️ Gentlest first, for you today (${bucketLine(b).replace(/^🪣 Bucket today: /, 'bucket ').replace(/\.$/, '')}):`];
+  rated.forEach((r, i) => {
+    let why = '';
+    if (r.personal) why = `❗ has ${say(r.personal)}, which looks like one of your triggers. Skip it.`;
+    else if (r.fixable && r.bad.length === 1 && r.a.ingredients.length >= 3 && REMOVABLE.test(r.bad[0])) why = `has ${say(r.bad[0])}; ask for it without.`;
+    else if (r.bad.length) why = `${list(r.bad.slice(0, 3).map(say))}${RISKY(r.cls) && b >= 8 ? '. Not today.' : '.'}`;
+    else if (r.mild.length) why = `${list(r.mild.slice(0, 2))} ${r.mild.length > 1 ? 'are' : 'is'} medium, fine if fresh.`;
+    else if (i === 0) why = 'fresh and simple.';
+    lines.push(`${i + 1}. ${r.personal ? '⛔' : ICON[r.cls]} ${name(r.a.food)}${why ? `: ${why}` : ''}`);
+  });
+  const safe = rated.filter((r) => !r.personal && !RISKY(r.cls)).length;
+  if (!safe) lines.push('Nothing here is truly gentle. Pick the top one, ask for sauces and cheese on the side, and keep the portion small.');
+  else {
+    const green = rated.some((r) => !r.personal && r.cls === 'low');
+    lines.push(b >= 8 ? 'Your bucket is nearly full, so stick to the top pick.' : b >= 4 ? (green ? 'Your bucket is filling up, so the 🟢 ones are your best bets.' : 'Your bucket is filling up, so the top pick is your best bet.') : 'Your bucket is low, so a 🟡 one is fine in a normal portion.');
+  }
+  lines.push('Text me what you end up having so I can log it.');
+  return lines.join('\n');
+}
+
 function today(ctx: BrainInput, entries: DiaryEntry[]): string {
   const date = localDate(ctx.now, ctx.tz);
   const day = entries.filter((e) => e.date === date).sort((a, b) => a.ts.localeCompare(b.ts));
@@ -482,7 +527,13 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   if (parsed.meals.length) { out.push(logMeals(parsed.meals, ctx, entries, effects)); intents.push('meal'); }
   const justLogged = new Set(effects.filter((e) => e.type === 'put').map((e) => e.uid));
   for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects, justLogged)); intents.push('symptom'); }
-  for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
+  let menu = parsed.menu ?? [];
+  if (menu.length < 2 && !parsed.meals.length && !parsed.symptoms.length) {
+    const names = menuList(text);
+    if (names) menu = names.map((food) => parsed.ask.find((a) => a.food === food) ?? { food, ingredients: [] });
+  }
+  if (menu.length >= 2) { out.push(answerMenu(menu, ctx, entries)); intents.push('menu'); }
+  else for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
   if (parsed.today) { out.push(today(ctx, entries)); intents.push('today'); }
   if (parsed.triggers) { out.push(triggerReport(entries, localDate(ctx.now, ctx.tz))); intents.push('triggers'); }
   if (parsed.meals.length && !parsed.symptoms.length && !parsed.ask.length) out.push('Feel anything in the next few hours? Just text me, e.g. “itchy 6”.');

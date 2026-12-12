@@ -8,19 +8,22 @@ export interface Parsed {
   meals: ParsedMeal[];
   symptoms: ParsedSymptom[];
   ask: { food: string; ingredients: string[] }[];
+  /** Two or more dishes they are choosing between (a menu). */
+  menu: { food: string; ingredients: string[] }[];
   today: boolean;
   triggers: boolean;
   avoid: string[];
   chat: string | null;
 }
 
-export const EMPTY: Parsed = { meals: [], symptoms: [], ask: [], today: false, triggers: false, avoid: [], chat: null };
+export const EMPTY: Parsed = { meals: [], symptoms: [], ask: [], menu: [], today: false, triggers: false, avoid: [], chat: null };
 
 const SYSTEM = `You turn one text message from a person with histamine intolerance into JSON for their food & symptom diary.
 Return ONLY a JSON object with exactly these keys:
 {"meals":[{"name":"short dish name","ingredients":["plain ingredient words"],"minutes_ago":0,"type":"breakfast|lunch|dinner|snack|drink|null","leftover":false}],
  "symptoms":[{"label":"Itching|Hives|Flushing|Headache|Migraine|Stomach pain|Bloating|Nausea|Diarrhoea|Blocked nose|Sneezing|Fatigue|Brain fog|Palpitations|Anxiety|Swelling|other short label","severity":1-10 or null,"areas":["skin","face"...],"minutes_ago":0}],
  "ask":[{"food":"food or dish they ask whether they can eat/drink","ingredients":["its usual main ingredients, same style as meals"]}],
+ "menu":[{"food":"dish name as written","ingredients":["its usual main ingredients, same style as meals"]}],
  "today":false,
  "triggers":false,
  "avoid":["food the person says they react to or are allergic to"],
@@ -30,6 +33,7 @@ Rules:
 - minutes_ago: minutes between the current time and when it happened, from "an hour ago", "at 8", "at lunch", "last night" etc. Default 0. Never negative.
 - severity: map words: mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint.
 - ask: questions like "can I have X", "is X ok", "X safe?", "what about X". Not meals.
+- menu: when they list 2 or more dishes to choose between (a pasted menu, "which should I order", "X or Y?", "options: ..."), put EACH dish in menu (up to 12) and leave meals and ask empty.
 - today=true for "how's today", "summary", "how am I doing". triggers=true for "my triggers", "what's causing this", "weekly report", "what should I avoid".
 - chat: ONLY if the message is a general question or chit-chat that none of the above covers, write a warm, accurate reply under 280 characters about histamine intolerance in plain words. Never diagnose; for severe reactions say to seek urgent care. Otherwise null.
 - Use empty arrays when nothing applies. Never invent meals or symptoms that are not in the message.`;
@@ -56,6 +60,9 @@ export function normalise(raw: any): Parsed {
     })),
     ask: (Array.isArray(o.ask) ? o.ask : []).slice(0, 4).map((a: any) =>
       typeof a === 'string' ? { food: a.trim().toLowerCase(), ingredients: [] } : { food: String(a?.food ?? '').trim().toLowerCase().slice(0, 60), ingredients: strs(a?.ingredients) },
+    ).filter((a: { food: string }) => a.food),
+    menu: (Array.isArray(o.menu) ? o.menu : []).slice(0, 12).map((a: any) =>
+      typeof a === 'string' ? { food: a.trim().toLowerCase().slice(0, 60), ingredients: [] } : { food: String(a?.food ?? '').trim().toLowerCase().slice(0, 60), ingredients: strs(a?.ingredients) },
     ).filter((a: { food: string }) => a.food),
     today: !!o.today,
     triggers: !!o.triggers,
@@ -93,7 +100,9 @@ const SYMPTOM_WORDS: [RegExp, string][] = [
 /** Pattern rules used only when the model is unreachable. */
 export function fallback(text: string): Parsed {
   const t = text.trim();
-  const p: Parsed = { ...EMPTY, meals: [], symptoms: [], ask: [], avoid: [] };
+  const p: Parsed = { ...EMPTY, meals: [], symptoms: [], ask: [], menu: [], avoid: [] };
+  const menu = menuList(t);
+  if (menu) return { ...p, menu: menu.map((food) => ({ food, ingredients: [] })) };
   const ask = t.match(/^(?:can|could|may|should)\s+i\s+(?:have|eat|drink|try)\s+(?:some\s+|a\s+|an\s+)?(.+?)\??$/i) || t.match(/^(?:is|are)\s+(.+?)\s+(?:ok|okay|safe|fine|high|low).*$/i);
   if (ask) return { ...p, ask: [{ food: ask[1].toLowerCase(), ingredients: [] }] };
   if (/how'?s today|how is today|summary|how am i/i.test(t)) return { ...p, today: true };
@@ -108,4 +117,19 @@ export function fallback(text: string): Parsed {
     p.meals.push({ name, ingredients: splitIngredients(name), minutesAgo: 0, type: (meal[2]?.toLowerCase() as MealType) ?? null, leftover: /leftover/i.test(t) });
   }
   return p;
+}
+
+/** "menu: a, b, c", "which should I order: a or b", or a pasted list of 3+ lines → dish names. */
+export function menuList(text: string): string[] | null {
+  const t = text.trim();
+  const head = t.match(/^(?:menu|options|choices|which (?:one )?(?:should|would|can) i (?:order|have|get|pick|choose)|what should i order|which is (?:best|safest|gentlest))\b[^\n:]*[:?\n-]?\s*/i);
+  const lines = t.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (!head && lines.length < 3) return null;
+  const body = head ? t.slice(head[0].length) : t;
+  // A pasted menu has one dish per line (commas belong to the dish); a one-line list uses commas and "or".
+  const dishes = body
+    .split(body.includes('\n') ? /\n|•|·|\|/ : /,|;|\bor\b|•|·|\|/i)
+    .map((d) => d.replace(/^[-*\d.)\s]+/, '').replace(/[£€$]\s?\d+([.,]\d+)?|\d+([.,]\d+)?\s?[£€$]|\?+$/g, '').trim().toLowerCase())
+    .filter((d) => d.length >= 3 && d.length <= 60);
+  return dishes.length >= 2 ? Array.from(new Set(dishes)).slice(0, 12) : null;
 }

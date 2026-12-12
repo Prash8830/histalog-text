@@ -97,8 +97,23 @@ test('check-in: due once at the local hour; nudge, summary and quiet rules', asy
   assert.equal(checkinMessage([{ ...meal, ts: '2026-12-11T19:30:00Z' }], fri20, 'Europe/London'), null, 'logged 40 min ago: stay quiet');
   const sun = new Date('2026-12-13T20:05:00Z');
   const { entries } = simulate(8, '2026-12-13');
-  const week = checkinMessage(entries, sun, 'Europe/London')!;
+  const week = checkinMessage(entries as any, sun, 'Europe/London')!;
   assert.match(week, /Your week: \d+ meals over \d+ days, \d+ flares/);
   assert.match(week, /my chart/);
   console.log(week);
+});
+
+test('menu helper ranks gentlest first and puts personal triggers last', async () => {
+  const { think } = await import('../lib/brain.js');
+  const { fallback, menuList } = await import('../lib/parse.js');
+  assert.deepEqual(menuList('MENU\nTuna niçoise £12\nRoast chicken, mash and greens £15\nCheeseburger'), ['tuna niçoise', 'roast chicken, mash and greens', 'cheeseburger']);
+  assert.deepEqual(menuList('which should I order: pad thai or chicken curry?'), ['pad thai', 'chicken curry']);
+  assert.equal(menuList('had pasta with tomato for lunch'), null);
+  const texter = { senderHash: 'x', chatId: 'c', diaryId: 'd', linked: false, consentAt: '2026-06-01T00:00:00Z', stoppedAt: null, triggers: ['tomato'] };
+  const r = await think({ text: 'menu: margherita pizza, roast chicken with rice, spaghetti carbonara', now: new Date('2026-12-12T19:00:00Z'), tz: 'Europe/London', texter, entries: [] as any, parser: async (t: string) => ({ parsed: fallback(t), telemetry: null }) });
+  assert.equal(r.intent, 'menu');
+  const rows = r.reply.split('\n').filter((l) => /^\d\./.test(l));
+  assert.match(rows[0], /Roast chicken/);
+  assert.match(rows[rows.length - 1], /⛔ Margherita pizza.*trigger/);
+  assert.deepEqual(r.effects, [], 'a menu question logs nothing');
 });
