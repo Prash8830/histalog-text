@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { analyze } from './engine/analyze.js';
+import { reportToken } from './token.js';
+const SITE = 'https://histalog-text.vercel.app';
 import { canonical } from './engine/foods.js';
 import { tablePriors } from './engine/priors.js';
 import { explain, explainIngredient, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
@@ -66,7 +68,7 @@ export const HELP = [
   '• “oats and blueberries for breakfast”',
   '• “itchy skin 6/10”',
   '• “can I have avocado?”',
-  '• “how’s today?” or “my triggers”',
+  '• “how’s today?”, “my triggers” or “my chart”',
   'I score your histamine bucket as you go and spot your personal triggers over time.',
   'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
 ].join('\n');
@@ -440,6 +442,11 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
       effects.push({ type: 'put', uid, entry: { ...rest, value: v, data: { ...rest.data, severity: v, guessed: undefined } } });
       return done(`Updated: ${String(lastSym.data?.label ?? 'symptom').toLowerCase()} is now ${v}/10.`, 'severity');
     }
+  }
+  if (/^(my )?(chart|charts|graph|timeline|report|food timeline)$/.test(word)) {
+    const days = new Set(entries.map((e) => e.date)).size;
+    if (!t?.diaryId) return done(`Here’s an example of what a few weeks of texts reveal: ${SITE}/api/report?demo=1\nText START to begin your own.`, 'chart');
+    return done(`📈 Your food timeline (private, works for 7 days):\n${SITE}/api/report?t=${reportToken(t.diaryId, ctx.now.getTime())}${days < 21 ? `\nYou have ${days} day${days === 1 ? '' : 's'} logged; lines get clearer after about 3 weeks. Example of a full one: ${SITE}/api/report?demo=1` : ''}`, 'chart');
   }
   if (/^(thanks|thank you|thx|ty|cheers|ok|okay|cool|great|nice|👍)$/.test(word)) return done('Anytime 💛 Text me whenever you eat or feel something.', 'thanks');
 

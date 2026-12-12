@@ -55,3 +55,20 @@ test('texting "my triggers" with six months of diary uses the full analysis', as
   assert.match(r.reply, new RegExp(truth.steady.replace('_', ' '), 'i'));
   console.log(r.reply);
 });
+
+test('"my chart" gives a private link that opens only that diary, and the page renders', async () => {
+  const { think } = await import('../lib/brain.js');
+  const { readReportToken } = await import('../lib/token.js');
+  const { renderReport } = await import('../lib/report.js');
+  const now = new Date('2026-12-12T18:00:00Z');
+  const r = await think({ text: 'my chart', now, tz: 'Europe/London', texter: { senderHash: 'x', chatId: 'c', diaryId: 'diary-42', linked: false, consentAt: '2026-06-01T00:00:00Z', stoppedAt: null, triggers: [] }, entries: [] as any });
+  const tok = r.reply.match(/t=([\w.-]+)/)![1];
+  assert.equal(readReportToken(tok, now.getTime()), 'diary-42');
+  assert.equal(readReportToken(tok, now.getTime() + 8 * 864e5), null, 'expires after 7 days');
+  assert.equal(readReportToken(tok.slice(0, -2) + 'xx', now.getTime()), null, 'tampered token rejected');
+  const { entries } = simulate(8, '2026-12-12');
+  const html = renderReport(analyze(entries, { today: '2026-12-12', priors: tablePriors() }), { demo: true, days: 180 });
+  assert.match(html, /<svg/);
+  assert.match(html, /New trigger/);
+  assert.match(html, /Settling down/);
+});
