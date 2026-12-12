@@ -72,3 +72,33 @@ test('"my chart" gives a private link that opens only that diary, and the page r
   assert.match(html, /New trigger/);
   assert.match(html, /Settling down/);
 });
+
+test('REMIND ON / at 9pm / OFF set the check-in hour', async () => {
+  const { think } = await import('../lib/brain.js');
+  const texter = { senderHash: 'x', chatId: 'c', diaryId: 'd', linked: false, consentAt: '2026-06-01T00:00:00Z', stoppedAt: null, triggers: [] };
+  const hour = async (text: string) => ((await think({ text, now: new Date('2026-12-12T18:00:00Z'), tz: 'Europe/London', texter, entries: [] as any })).effects.find((e: any) => e.type === 'texter') as any)?.patch.remindHour;
+  assert.equal(await hour('REMIND ON'), 20);
+  assert.equal(await hour('remind me at 9pm'), 21);
+  assert.equal(await hour('remind me at 8'), 20);
+  assert.equal(await hour('Remind me at 7am'), 7);
+  assert.equal(await hour('remind off'), null);
+});
+
+test('check-in: due once at the local hour; nudge, summary and quiet rules', async () => {
+  const { due, checkinMessage } = await import('../lib/checkin.js');
+  const fri20 = new Date('2026-12-11T20:10:00Z'); // 20:10 London, a Friday
+  assert.ok(due(20, null, fri20, 'Europe/London'));
+  assert.ok(!due(20, '2026-12-11', fri20, 'Europe/London'), 'only once a day');
+  assert.ok(!due(20, null, fri20, 'Europe/Berlin'), '21:10 in Berlin');
+  assert.ok(!due(null, null, fri20, 'Europe/London'));
+  assert.match(checkinMessage([], fri20, 'Europe/London')!, /what did you eat today/);
+  const meal = { uid: 'm', kind: 'meal', date: '2026-12-11', ts: '2026-12-11T12:30:00Z', value: null, data: { name: 'Pasta', ingredients: ['tomato', 'parmesan'], via: 'text' } };
+  assert.match(checkinMessage([meal], fri20, 'Europe/London')!, /Today so far: 1 meal[\s\S]*Bucket today/);
+  assert.equal(checkinMessage([{ ...meal, ts: '2026-12-11T19:30:00Z' }], fri20, 'Europe/London'), null, 'logged 40 min ago: stay quiet');
+  const sun = new Date('2026-12-13T20:05:00Z');
+  const { entries } = simulate(8, '2026-12-13');
+  const week = checkinMessage(entries, sun, 'Europe/London')!;
+  assert.match(week, /Your week: \d+ meals over \d+ days, \d+ flares/);
+  assert.match(week, /my chart/);
+  console.log(week);
+});

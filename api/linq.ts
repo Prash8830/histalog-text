@@ -63,7 +63,7 @@ async function handle(evt: any, started: number): Promise<void> {
   const saveNeeded = effects.length > 0 && (consented || effects.some((e) => e.type === 'texter' || e.type === 'erase'));
   const results = await Promise.allSettled([
     sendText(chatId, reply),
-    saveNeeded && (existing || !effects.some((e) => e.type === 'erase')) ? apply(texter, effects, { chatId }) : Promise.resolve(),
+    saveNeeded && (existing || !effects.some((e) => e.type === 'erase')) ? apply(texter, effects, { chatId, tz }) : Promise.resolve(),
   ]);
   results.forEach((r) => r.status === 'rejected' && console.error('step failed:', (r.reason as Error)?.message));
   const latency = Date.now() - started;

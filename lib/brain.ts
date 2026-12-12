@@ -27,6 +27,8 @@ export interface Texter {
   consentAt: string | null;
   stoppedAt: string | null;
   triggers: string[];
+  /** Local hour for the opt-in evening check-in; null = off. */
+  remindHour?: number | null;
 }
 
 export type Effect =
@@ -69,6 +71,7 @@ export const HELP = [
   '• “itchy skin 6/10”',
   '• “can I have avocado?”',
   '• “how’s today?”, “my triggers” or “my chart”',
+  '• REMIND ON for a gentle check-in each evening',
   'I score your histamine bucket as you go and spot your personal triggers over time.',
   'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
 ].join('\n');
@@ -416,6 +419,21 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     return done(`${HELP}\n\nReply START to begin. Nothing is saved until you do.`, 'intro');
   }
   if (/^(help|\?|menu|commands|info)$/.test(word)) return done(HELP, 'help');
+  const remind = word.match(/^(?:remind(?:er|ers)?|check ?ins?|nudge)(?: me)?(?: (on|off|stop|yes|no))?(?: (?:at|around) (\d{1,2})(?: ?(am|pm))?)?$/);
+  if (remind) {
+    if (remind[1] === 'off' || remind[1] === 'stop' || remind[1] === 'no') {
+      effects.push({ type: 'texter', patch: { remindHour: null } });
+      return done('Check-ins off. I’ll only reply when you text me. REMIND ON brings them back.', 'remind_off');
+    }
+    let h = remind[2] ? Number(remind[2]) : 20;
+    if (remind[3] === 'pm' && h < 12) h += 12;
+    if (remind[3] === 'am' && h === 12) h = 0;
+    if (!remind[3] && remind[2] && h >= 1 && h <= 11) h += 12; // "remind me at 8" means the evening
+    if (h > 23) return done('Pick an hour like “remind me at 8pm”.', 'remind');
+    effects.push({ type: 'texter', patch: { remindHour: h } });
+    const at = `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
+    return done(`🌙 Done. Around ${at} each day I’ll ask what you ate or felt, if you haven’t told me yet. On Sundays you’ll get your week in one message. Change it with “remind me at 9pm”, or text REMIND OFF.`, 'remind_on');
+  }
 
   const entries = [...ctx.entries];
   if (/^(undo|oops|delete last|remove last)$/.test(word)) {

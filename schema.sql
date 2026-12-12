@@ -30,3 +30,8 @@ create table if not exists public.text_events (
 alter table public.texters enable row level security;
 alter table public.text_turns enable row level security;
 alter table public.text_events enable row level security;
+
+-- Opt-in evening check-in (REMIND ON): local hour to nudge, texter's time zone, last day nudged.
+alter table public.texters add column if not exists remind_hour smallint check (remind_hour between 0 and 23);
+alter table public.texters add column if not exists tz text;
+alter table public.texters add column if not exists last_nudge date;

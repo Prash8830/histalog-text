@@ -21,7 +21,7 @@ async function rest(path: string, init: RequestInit & { prefer?: string } = {}):
 
 const fromRow = (r: any): Texter => ({
   senderHash: r.sender_hash, chatId: r.chat_id, diaryId: r.diary_id, linked: r.linked,
-  consentAt: r.consent_at, stoppedAt: r.stopped_at, triggers: r.triggers ?? [],
+  consentAt: r.consent_at, stoppedAt: r.stopped_at, triggers: r.triggers ?? [], remindHour: r.remind_hour ?? null,
 });
 
 export async function getTexter(senderHash: string): Promise<Texter | null> {
@@ -50,7 +50,7 @@ const upsertRows = (rows: any[]) =>
   rest('sync_rows?on_conflict=diary_id,kind,uid', { method: 'POST', body: JSON.stringify(rows), prefer: 'resolution=merge-duplicates,return=minimal' });
 
 /** Apply the brain's effects. Diary writes use the app's sync format, so a linked app pulls them. */
-export async function apply(texter: Texter, effects: Effect[], extra: { chatId: string | null }): Promise<void> {
+export async function apply(texter: Texter, effects: Effect[], extra: { chatId: string | null; tz?: string }): Promise<void> {
   const now = new Date().toISOString();
   let t = { ...texter, chatId: extra.chatId ?? texter.chatId };
   let erase = false;
@@ -83,6 +83,7 @@ export async function apply(texter: Texter, effects: Effect[], extra: { chatId: 
     body: JSON.stringify({
       sender_hash: t.senderHash, chat_id: t.chatId, diary_id: t.diaryId, linked: t.linked,
       consent_at: t.consentAt, stopped_at: t.stoppedAt, triggers: t.triggers, last_at: now,
+      ...(t.remindHour !== undefined ? { remind_hour: t.remindHour } : {}), ...(extra.tz ? { tz: extra.tz } : {}),
     }),
   });
 }
@@ -116,4 +117,14 @@ export async function stats(): Promise<{ texters: number; median_reply_ms: numbe
   const lat: { latency_ms: number }[] = await rest('text_turns?select=latency_ms&source=eq.imessage&order=at.desc&limit=50');
   const xs = (lat ?? []).map((r) => r.latency_ms).filter((n) => typeof n === 'number').sort((a, b) => a - b);
   return { texters, median_reply_ms: xs.length ? xs[Math.floor(xs.length / 2)] : null };
+}
+
+/** Texters who asked for a check-in and haven't paused. */
+export async function remindable(): Promise<(Texter & { tz: string | null; lastNudge: string | null })[]> {
+  const rows = await rest('texters?remind_hour=not.is.null&consent_at=not.is.null&stopped_at=is.null&chat_id=not.is.null&select=*');
+  return (rows ?? []).map((r: any) => ({ ...fromRow(r), tz: r.tz ?? null, lastNudge: r.last_nudge ?? null }));
+}
+
+export async function markNudged(senderHash: string, date: string): Promise<void> {
+  await rest(`texters?sender_hash=eq.${encodeURIComponent(senderHash)}`, { method: 'PATCH', body: JSON.stringify({ last_nudge: date }), prefer: 'return=minimal' });
 }
