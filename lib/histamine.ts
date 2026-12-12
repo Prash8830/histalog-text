@@ -148,3 +148,10 @@ export function splitIngredients(text: string): string[] {
     ),
   );
 }
+
+/** Like explain(), but a word that is itself in the table ("curry powder") is not read as a dish ("curry"). */
+export function explainIngredient(ingredient: string): { cls: HistamineClass; because: string[]; known: boolean } {
+  const s = ingredient.toLowerCase().trim();
+  for (const cls of ORDER) if (TABLE[cls].includes(s)) return { cls, because: [s], known: true };
+  return explain(ingredient);
+}

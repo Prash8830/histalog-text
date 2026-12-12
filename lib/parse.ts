@@ -27,7 +27,7 @@ Return ONLY a JSON object with exactly these keys:
  "chat":null}
 Rules:
 - meals = things they say they ate or drank (past or now). Split separate dishes. For a dish, list its usual main ingredients in plain words (e.g. pizza -> tomato, aged cheese, bread; pad thai -> rice noodles, egg, prawn, peanut, fish sauce, lime, tamarind). Say "aged cheese" for cheddar/parmesan-type cheese, keep fresh cheeses by name (mozzarella, paneer). Keep words the person used (e.g. "leftover").
-- minutes_ago: estimate from "an hour ago", "at lunch", "last night" etc. Default 0.
+- minutes_ago: minutes between the current time and when it happened, from "an hour ago", "at 8", "at lunch", "last night" etc. Default 0. Never negative.
 - severity: map words: mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint.
 - ask: questions like "can I have X", "is X ok", "X safe?", "what about X". Not meals.
 - today=true for "how's today", "summary", "how am I doing". triggers=true for "my triggers", "what's causing this", "weekly report", "what should I avoid".
@@ -67,9 +67,13 @@ export function normalise(raw: any): Parsed {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Ask the model; on any failure fall back to simple pattern rules so a text is never dropped. */
-export async function parse(text: string): Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }> {
+export async function parse(text: string, when?: { now: Date; tz: string }): Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }> {
+  const now = when ? new Intl.DateTimeFormat('en-GB', { timeZone: when.tz, weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(when.now) : null;
   try {
-    const r = await complete([{ role: 'system', content: SYSTEM }, { role: 'user', content: text }], { maxTokens: 900 });
+    const r = await complete([
+      { role: 'system', content: SYSTEM },
+      { role: 'user', content: `${now ? `(It is now ${now} where they are. Use this for minutes_ago, e.g. "at 8" for breakfast; "woke up with" means around 7am today.)\n` : ''}Message: ${text}` },
+    ], { maxTokens: 900 });
     // JSON mode is unreliable on some models, so ask in the prompt and cut out the object.
     const json = r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1);
     return { parsed: normalise(JSON.parse(json)), telemetry: r.telemetry };

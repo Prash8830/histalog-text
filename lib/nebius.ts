@@ -58,10 +58,10 @@ async function once(model: string, messages: ChatMessage[], o: { json?: boolean;
  * Primary model first. If it hasn't answered within HEDGE_MS (or fails), the fallback model races it,
  * so a slow or overloaded worker never pushes a text reply past a few seconds.
  */
-const HEDGE_MS = 2200;
+const HEDGE_MS = 1800;
 export async function complete(messages: ChatMessage[], o: { json?: boolean; maxTokens?: number } = {}): Promise<NebiusResult> {
-  const primary = (process.env.NEBIUS_MODEL_ID || 'deepseek-ai/DeepSeek-V4.1-Flash-1017-fast').trim();
-  const fallback = (process.env.NEBIUS_FALLBACK_MODEL_ID || 'openai/gpt-oss-120b').trim();
+  const primary = (process.env.NEBIUS_MODEL_ID || 'openai/gpt-oss-120b').trim();
+  const fallback = (process.env.NEBIUS_FALLBACK_MODEL_ID || 'deepseek-ai/DeepSeek-V4.1-Flash-1017-fast').trim();
   return new Promise((resolve, reject) => {
     let settled = false;
     let failures = 0;

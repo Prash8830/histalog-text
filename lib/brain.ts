@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { explain, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
+import { explain, explainIngredient, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
 import { parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
 import type { NebiusTelemetry } from './nebius.js';
 import { addDays, clock, gap, localDate, localMinute } from './time.js';
@@ -41,7 +41,7 @@ export interface BrainInput {
   /** Looks up an app invite code; returns the diary id, or null. */
   linkDiary?: (code: string) => Promise<string | null>;
   /** Swap the model call (tests and the offline demo). */
-  parser?: (text: string) => Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }>;
+  parser?: (text: string, when?: { now: Date; tz: string }) => Promise<{ parsed: Parsed; telemetry: NebiusTelemetry | null }>;
 }
 
 export interface BrainResult {
@@ -71,9 +71,9 @@ export const HELP = [
 const ICON: Record<HistamineClass, string> = { high: '🔴', liberator: '🟠', dao_blocker: '🟠', medium: '🟡', low: '🟢' };
 const VERDICT: Record<HistamineClass, string> = {
   high: 'high in histamine',
-  liberator: 'a histamine liberator (it can make your body release histamine)',
-  dao_blocker: 'a DAO blocker (it slows the enzyme that clears histamine)',
-  medium: 'moderate, so fine for many people in a small portion',
+  liberator: 'a histamine liberator, so IT can make your body release more histamine',
+  dao_blocker: 'a DAO blocker, so IT can slow the enzyme that clears histamine',
+  medium: 'moderate in histamine, fine for many people in a small portion',
   low: 'low in histamine, usually a gentle choice',
 };
 const RANK: Record<HistamineClass, number> = { high: 4, liberator: 3, dao_blocker: 3, medium: 1, low: 0 };
@@ -87,6 +87,9 @@ const SWAPS: [RegExp, string][] = [
   [/chocolate|cocoa/, 'carob or a fresh pear'],
   [/strawberr|orange|citrus|banana|pineapple/, 'blueberries, apple, pear or melon'],
   [/avocado/, 'olive oil or a little butter'],
+  [/prawn|shrimp|shellfish|crab|lobster|mussel|oyster|squid/, 'freshly cooked white fish or chicken'],
+  [/peanut|cashew|walnut|pecan/, 'pumpkin or sunflower seeds'],
+  [/sourdough|bread|toast|naan/, 'fresh yeast-free bread, rice cakes or oatcakes'],
   [/spinach/, 'courgette, lettuce or broccoli'],
   [/tuna|mackerel|sardine|smoked|canned fish|tinned fish/, 'freshly cooked fish or chicken'],
   [/salami|bacon|ham|sausage|pepperoni|chorizo/, 'freshly cooked chicken or turkey'],
@@ -114,17 +117,21 @@ export function bucketFor(entries: DiaryEntry[], date: string): number {
   return Math.round((food + other + sleepPts) * 10) / 10;
 }
 
-export function bucketLine(b: number): string {
+export function bucketLine(b: number, label = 'today'): string {
   const shown = Math.min(10, Math.round(b));
   const word = b >= 10 ? 'full' : b >= 8 ? 'nearly full' : b >= 4 ? 'filling up' : 'low';
-  return `🪣 Bucket today: ${shown}/10, ${word}.`;
+  return `🪣 Bucket ${label}: ${shown}/10, ${word}.`;
 }
+const dayLabel = (date: string, ctx: BrainInput) => {
+  const today = localDate(ctx.now, ctx.tz);
+  return date === today ? 'today' : date === addDays(today, -1) ? 'yesterday' : `on ${date}`;
+};
 
 /** Risky ingredients of a list, with their class, riskiest first. */
 function risky(ings: string[]): { word: string; cls: HistamineClass }[] {
   const out = new Map<string, HistamineClass>();
   for (const i of ings) {
-    const ex = explain(i);
+    const ex = explainIngredient(i);
     if (RISKY(ex.cls)) out.set(i, ex.cls);
   }
   return [...out].map(([word, cls]) => ({ word, cls })).sort((a, b) => RANK[b.cls] - RANK[a.cls]);
@@ -153,9 +160,15 @@ export function triggerStats(entries: DiaryEntry[]): { stats: TriggerStat[]; fla
   return { stats: [...map.values()], flareCount: flares.length, mealCount: ms.length };
 }
 
+function personalStat(food: string, entries: DiaryEntry[]): TriggerStat | null {
+  const f = food.toLowerCase().replace(/(es|s)$/, '');
+  const st = triggerStats(entries).stats.find((s) => s.food === food || s.food.includes(f) || f.includes(s.food));
+  return st && st.eaten >= 2 ? st : null;
+}
+
 function personalLine(food: string, entries: DiaryEntry[]): string | null {
-  const st = triggerStats(entries).stats.find((s) => s.food === food || s.food.includes(food) || food.includes(s.food));
-  if (!st || st.eaten < 2) return null;
+  const st = personalStat(food, entries);
+  if (!st) return null;
   if (st.followed === 0) return `Your diary: you’ve had ${st.food} ${st.eaten} times with no flare after. 👍`;
   return `Your diary: you’ve had ${st.food} ${st.eaten} times and a flare followed ${st.followed} of them.`;
 }
@@ -172,10 +185,11 @@ function mealTypeFor(minute: number): ParsedMeal['type'] {
 /** Risky words of a meal: its ingredients, or the dish itself if no ingredient explains it. */
 function mealRisks(name: string, ings: string[]): { word: string; cls: HistamineClass }[] {
   const r = risky(ings);
-  if (r.length) return r;
+  if (r.length || ings.filter((i) => i !== name.toLowerCase()).length) return r;
   const ex = explain(name);
   return RISKY(ex.cls) ? [{ word: ex.because[0] ?? name, cls: ex.cls }] : [];
 }
+const up = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const say = (w: string) => (w === 'leftover' ? 'leftovers' : w);
 
 function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effects: Effect[]): string {
@@ -199,28 +213,33 @@ function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effe
     };
     entries.push({ uid, ...entry });
     effects.push({ type: 'put', uid, entry });
-    lines.push(`✅ Logged ${type} at ${clock(at, ctx.tz)}: ${name}${ingredients.length ? ` (${ingredients.slice(0, 8).join(', ')})` : ''}.`);
+    const showIngs = ingredients.filter((i) => i !== m.name.toLowerCase());
+    lines.push(`✅ Logged ${type} at ${clock(at, ctx.tz)}: ${name}${showIngs.length ? ` (${showIngs.slice(0, 8).join(', ')})` : ''}.`);
   }
   const seen = new Set<string>();
   const uniq = allBad.filter((x) => !seen.has(x.word) && seen.add(x.word));
   const highs = uniq.filter((b) => b.cls === 'high').map((b) => say(b.word));
   const libs = uniq.filter((b) => b.cls !== 'high').map((b) => say(b.word));
-  if (highs.length) lines.push(`🔴 ${list(highs)} ${highs.length > 1 || highs[0].endsWith('s') ? 'are' : 'is'} high in histamine.`);
-  if (libs.length) lines.push(`🟠 ${list(libs)} can raise histamine too.`);
+  if (highs.length) lines.push(`🔴 ${up(list(highs))} ${highs.length > 1 || highs[0].endsWith('s') ? 'are' : 'is'} high in histamine.`);
+  if (libs.length) lines.push(`🟠 ${up(list(libs))} can raise histamine too.`);
   if (!uniq.length) {
     const mid = Array.from(new Set(allWords.filter((w) => explain(w).cls === 'medium'))).slice(0, 3);
-    lines.push(mid.length ? `🟡 Mostly gentle. ${list(mid)} ${mid.length > 1 ? 'are' : 'is'} moderate, fine for many in small amounts.` : '🟢 Nothing high-histamine in there. Nice.');
+    lines.push(mid.length ? `🟡 Mostly gentle. ${up(list(mid))} ${mid.length > 1 ? 'are' : 'is'} moderate, fine for many in small amounts.` : '🟢 Nothing high-histamine in there. Nice.');
   }
   const words = allWords.join(' ');
   const mine = ctx.texter?.triggers.filter((t) => words.includes(t)) ?? [];
   if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
   const b = bucketFor(entries, date);
-  lines.push(bucketLine(b) + (b >= 8 ? ' Keep the next meal fresh and simple: rice, fresh chicken, courgette.' : ''));
+  lines.push(bucketLine(b, dayLabel(date, ctx)) + (b >= 8 && date === localDate(ctx.now, ctx.tz) ? ' Keep the next meal fresh and simple: rice, fresh chicken, courgette.' : ''));
   return lines.join('\n');
 }
 
-function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], effects: Effect[]): string {
-  const at = new Date(ctx.now.getTime() - s.minutesAgo * 60000);
+function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], effects: Effect[], justLogged: Set<string>): string {
+  let minutesAgo = s.minutesAgo;
+  // "woke up with…" / "this morning" with no time given: put it at 7am.
+  const nowMin = localMinute(ctx.now, ctx.tz);
+  if (!minutesAgo && /woke up|waking up|this morning|overnight/i.test(ctx.text) && nowMin > 9 * 60) minutesAgo = nowMin - 7 * 60;
+  const at = new Date(ctx.now.getTime() - minutesAgo * 60000);
   const date = localDate(at, ctx.tz);
   const severity = s.severity ?? 5;
   const uid = `txt:${randomUUID()}`;
@@ -232,24 +251,36 @@ function logSymptom(s: ParsedSymptom, ctx: BrainInput, entries: DiaryEntry[], ef
   effects.push({ type: 'put', uid, entry });
 
   const lines = [`📝 Logged ${s.label.toLowerCase()} ${severity}/10 at ${clock(at, ctx.tz)}.${s.severity == null ? ' Reply with a number (1–10) to change it.' : ''}`];
-  // Meals in the 10 min – 6 h before, riskiest and closest first.
+  // Meals in the 6 h before (people often log the meal and the symptom together), riskiest and closest first.
   const t = at.getTime();
   const before = meals(entries)
     .map((m) => ({ m, d: t - Date.parse(m.ts) }))
-    .filter(({ d }) => d >= 10 * 60000 && d <= WINDOW_MS)
+    .filter(({ m, d }) => d >= 0 && (d <= WINDOW_MS || (justLogged.has(m.uid) && d <= 24 * 3600000)))
     .map(({ m, d }) => ({ m, d, bad: mealRisks(m.data?.name ?? '', ingredientsOf(m)) }))
     .sort((a, b) => (b.bad.length ? RANK[b.bad[0].cls] : 0) - (a.bad.length ? RANK[a.bad[0].cls] : 0) || a.d - b.d);
-  const top = before[0];
+  let top = before[0];
+  if (!top?.bad.length) {
+    // Nothing risky in the last 6 h: look back overnight (up to 14 h) for a risky meal.
+    const late = meals(entries)
+      .map((m) => ({ m, d: t - Date.parse(m.ts) }))
+      .filter(({ d }) => d > WINDOW_MS && d <= 14 * 3600000)
+      .map(({ m, d }) => ({ m, d, bad: mealRisks(m.data?.name ?? '', ingredientsOf(m)) }))
+      .filter((x) => x.bad.length)
+      .sort((a, b) => a.d - b.d)[0];
+    if (late) top = late;
+  }
   if (top && top.bad.length) {
     lines.push(`🔎 Likely link: ${top.m.data?.name ?? 'your meal'} ${gap(top.d)} before (${list(top.bad.slice(0, 3).map((b) => say(b.word)))}).`);
     const p = personalLine(top.bad[0].word, entries.filter((e) => e.uid !== uid));
     if (p) lines.push(p);
   } else if (top) {
     lines.push(`🔎 Your last meal (${top.m.data?.name ?? 'meal'}, ${gap(top.d)} before) looks low-histamine, so this may be something else: sleep, stress, heat or your cycle can fill the bucket too.`);
+  } else if (meals(entries).some((m) => t - Date.parse(m.ts) >= 0 && t - Date.parse(m.ts) <= 24 * 3600000)) {
+    lines.push('🔎 Nothing you logged before it looks high-histamine, so this may be something else: sleep, stress, heat or your cycle can fill the bucket too.');
   } else {
     lines.push('Text me what you ate in the last few hours and I’ll look for the link.');
   }
-  lines.push(bucketLine(bucketFor(entries, date)));
+  lines.push(bucketLine(bucketFor(entries, date), dayLabel(date, ctx)));
   if (severity >= 7) lines.push('Be gentle with yourself: water, a cool shower and a calm hour can help. If it gets worse, call your GP or 111.');
   return lines.join('\n');
 }
@@ -261,14 +292,23 @@ function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, 
   const cls: HistamineClass = worstPart && RANK[worstPart.cls] > RANK[own.cls] ? worstPart.cls : own.cls;
   const because = Array.from(new Set([...own.because, ...parts.filter((p) => RISKY(p.cls)).map((p) => p.i)])).slice(0, 3);
   const name = a.food.charAt(0).toUpperCase() + a.food.slice(1);
-  const lines = [`${ICON[cls]} ${name} is ${VERDICT[cls]}${because.length && !(because.length === 1 && because[0] === a.food) ? ` (${list(because)})` : ''}.`];
-  if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `🟢 ${name} isn’t on my high-histamine list, so probably gentle. Fresh beats leftover.`;
+  const are = /[^s]s$/i.test(a.food.trim()) ? 'are' : 'is';
+  const food = a.food.toLowerCase();
+  const why = because.filter((w) => !food.includes(w) && !w.includes(food.replace(/s$/, '')));
+  const lines = [`${ICON[cls]} ${name} ${are} ${VERDICT[cls].replace('IT', are === 'are' ? 'they' : 'it')}.${why.length ? ` It has ${list(why.map(say))} in it.` : ''}`];
+  if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `🟢 ${name} ${are === 'are' ? 'aren’t' : 'isn’t'} on my high-histamine list, so probably gentle. Fresh beats leftover.`;
   const mine = ctx.texter?.triggers.filter((t) => [a.food, ...a.ingredients].join(' ').includes(t)) ?? [];
   if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
   const p = personalLine(a.food, entries) ?? (because[0] ? personalLine(because[0], entries) : null);
   if (p) lines.push(p);
   const b = bucketFor(entries, localDate(ctx.now, ctx.tz));
-  if (RISKY(cls)) {
+  const st = personalStat(a.food, entries) ?? (because[0] ? personalStat(because[0], entries) : null);
+  const looksLikeTrigger = !!st && st.followed >= 2 && st.followed / st.eaten >= 0.5;
+  if (looksLikeTrigger || mine.length) {
+    lines.push('That looks like one of your triggers, so I’d skip it for now.');
+    const swap = swapFor([a.food, ...because].join(' '));
+    if (swap) lines.push(`💡 Gentler swap: ${swap}.`);
+  } else if (RISKY(cls)) {
     const swap = swapFor([a.food, ...because].join(' '));
     lines.push(b >= 8 ? `Your bucket is already ${Math.min(10, Math.round(b))}/10 today, so I’d save it for another day.` : b >= 4 ? `Your bucket is at ${Math.round(b)}/10 today, so keep it small if you do.` : 'Your bucket is low today, so a small portion is less likely to tip it over.');
     if (swap) lines.push(`💡 Gentler swap: ${swap}.`);
@@ -373,7 +413,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   }
   if (/^(thanks|thank you|thx|ty|cheers|ok|okay|cool|great|nice|👍)$/.test(word)) return done('Anytime 💛 Text me whenever you eat or feel something.', 'thanks');
 
-  const { parsed, telemetry } = await (ctx.parser ?? parse)(text);
+  const { parsed, telemetry } = await (ctx.parser ?? parse)(text, { now: ctx.now, tz: ctx.tz });
   const out: string[] = [];
   const intents: string[] = [];
   if (EMERGENCY.test(text)) out.push(EMERGENCY_TEXT);
@@ -385,7 +425,8 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     intents.push('avoid');
   }
   if (parsed.meals.length) { out.push(logMeals(parsed.meals, ctx, entries, effects)); intents.push('meal'); }
-  for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects)); intents.push('symptom'); }
+  const justLogged = new Set(effects.filter((e) => e.type === 'put').map((e) => e.uid));
+  for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects, justLogged)); intents.push('symptom'); }
   for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
   if (parsed.today) { out.push(today(ctx, entries)); intents.push('today'); }
   if (parsed.triggers) { out.push(triggerReport(entries)); intents.push('triggers'); }

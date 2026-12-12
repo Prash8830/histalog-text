@@ -30,7 +30,7 @@ test('meal is logged with histamine warning and bucket', async () => {
   const r = await think({ text: 'pizza for lunch', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'pizza', ingredients: ['tomato', 'aged cheese', 'bread'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
   assert.equal(r.intent, 'meal');
   assert.match(r.reply, /Logged lunch at 2:00pm: Pizza/);
-  assert.match(r.reply, /tomato and aged cheese are high in histamine/);
+  assert.match(r.reply, /Tomato and aged cheese are high in histamine/);
   assert.match(r.reply, /Bucket today: 7\/10/);
   const put = r.effects.find((e) => e.type === 'put');
   assert.ok(put && put.type === 'put' && put.entry.kind === 'meal' && put.entry.data.meal === 'lunch' && put.entry.date === '2026-12-12');
