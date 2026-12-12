@@ -396,7 +396,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   if (link) {
     const code = link[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
     const id = ctx.linkDiary ? await ctx.linkDiary(code) : null;
-    if (!id) return done('That code didn’t work. In the HistaLog app open Settings → Share diary to get a fresh code (they last 7 days), then text LINK and the code.', 'link_failed');
+    if (!id) return done('That code didn’t work. In the HistaLog app tap Settings → Account → Invite someone to get a fresh code (they last 7 days), then text LINK and the code.', 'link_failed');
     effects.push({ type: 'link', diaryId: id });
     return done(`🔗 Linked! Everything you text now lands in your HistaLog app diary${entries.length ? `, and your ${entries.length} earlier logs are moving over too` : ''}.`, 'link');
   }

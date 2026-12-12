@@ -32,7 +32,7 @@ The model only *reads* the message. Verdicts, bucket scores and trigger stats co
 | "how's today?" / "my triggers" | Day summary / foods most often followed by a flare, and foods that look safe |
 | "I react to cashews" | Remembered; warned about from then on |
 | `UNDO`, a bare number | Remove last log / change the last symptom's score |
-| `LINK ABCD2345` | Syncs into the HistaLog app diary (invite code from Settings → Share diary) |
+| `LINK ABCD2345` | Syncs into the HistaLog app diary (invite code from Settings → Account → Invite someone) |
 | `STOP`, `DELETE` | Pause / erase the diary and the sender hash |
 
 ## Endpoints

@@ -94,14 +94,14 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.5 6.1L5 21l4.2-2.3c.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>
         Text START to begin
       </a>
-      <div class="under">Opens Messages to <b>+1 (310) 270-1048</b> with START filled in. Text STOP any time.</div>
+      <div class="under">Opens Messages to <b>+1 (310) 270-1048</b> with START filled in. Text STOP any time.<br>On Android? Use the <a href="https://histalog.vercel.app">HistaLog web app</a> or try the box below.</div>
       <div class="qr"><img src="/qr.svg" alt="QR code that opens a text to HistaLog"><p>On a computer? Scan with your iPhone camera to start the chat.</p></div>
     </div>
     <div class="phone" aria-label="Example conversation">
       <div class="top">HistaLog · iMessage</div>
       <div class="bubble me">chicken tikka masala and naan for lunch</div>
       <div class="bubble bot">✅ Logged lunch at 1:05pm: Chicken tikka masala, naan.
-🔴 tomato and yogurt are high in histamine.
+🔴 Tomato and yogurt are high in histamine.
 🪣 Bucket today: 7/10, filling up.</div>
       <div class="bubble me">now my face is hot and red</div>
       <div class="bubble bot">📝 Logged flushing 5/10 at 2:20pm.
@@ -132,7 +132,7 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
     </div>
     <div class="card">
       <h2>Live conversations</h2>
-      <p class="sub">The last 5 turns, with numbers, names and emails removed. Refreshes every 10 s.</p>
+      <p class="sub">The last 5 real iMessage turns, with numbers, names and emails removed. Refreshes every 10 s.</p>
       <div class="stats" id="stats"></div>
       <div id="badge" style="margin-bottom:12px"></div>
       <div id="turns"><div class="meta">Loading…</div></div>
@@ -151,7 +151,7 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
         <tr><td>“my triggers”</td><td>Foods that came before your flares, and the ones that look safe for you.</td></tr>
         <tr><td>“I react to cashews”</td><td>Remembers it and warns you every time it shows up.</td></tr>
         <tr><td>UNDO</td><td>Removes your last log.</td></tr>
-        <tr><td>LINK + code</td><td>Syncs your texts into the HistaLog app (Settings → Share diary gives you the code).</td></tr>
+        <tr><td>LINK + code</td><td>Syncs your texts into the <a href="https://histalog.vercel.app">HistaLog app</a> (Settings → Account → Invite someone gives you the code).</td></tr>
         <tr><td>STOP · DELETE</td><td>Pause, or erase your diary and your number for good.</td></tr>
       </table>
     </div>
@@ -205,7 +205,7 @@ $('f').onsubmit = (e) => { e.preventDefault(); ask(); };
 async function loadTurns() {
   try {
     const j = await (await fetch('/api/turns', { cache: 'no-store' })).json();
-    $('stats').innerHTML = `<div class="stat"><b>${j.texters ?? 0}</b> people texting</div>` + (j.median_reply_ms ? `<div class="stat">median reply <b>${(j.median_reply_ms / 1000).toFixed(1)} s</b></div>` : '');
+    $('stats').innerHTML = `<div class="stat"><b>${j.texters ?? 0}</b> ${j.texters === 1 ? 'person' : 'people'} texting</div>` + (j.median_reply_ms ? `<div class="stat">median reply <b>${(j.median_reply_ms / 1000).toFixed(1)} s</b></div>` : '');
     $('badge').innerHTML = badge(j.nebius);
     $('turns').innerHTML = (j.turns || []).length ? j.turns.map((t) => `<div class="turn"><div class="who">${esc(t.source === 'web' ? 'web playground' : 'iMessage · ' + t.who)} · ${ago(t.at)} · ${esc(t.intent || '')} · ${t.latency_ms} ms</div><div class="in">${esc(t.inbound)}</div><div class="out">${esc(t.outbound)}</div></div>`).join('') : '<div class="meta">No conversations yet. Be the first: text START.</div>';
   } catch { $('turns').innerHTML = '<div class="meta">Mirror unavailable right now.</div>'; }

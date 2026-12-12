@@ -18,8 +18,21 @@ export function GET(): Response {
 }
 
 /** Judges' playground: the real iMessage brain on a sample week of logs. Nothing is stored except a redacted turn for the mirror. */
+// Light per-instance limit so the public playground can't burn the model budget.
+const hits = new Map<string, number[]>();
+function limited(ip: string): boolean {
+  const now = Date.now();
+  const xs = (hits.get(ip) ?? []).filter((t) => now - t < 60000);
+  xs.push(now);
+  hits.set(ip, xs);
+  if (hits.size > 5000) hits.clear();
+  return xs.length > 15;
+}
+
 export async function POST(req: Request): Promise<Response> {
   const started = Date.now();
+  const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  if (limited(ip)) return Response.json({ error: 'Slow down a little, then try again in a minute.' }, { status: 429, headers: CORS });
   let body: any = {};
   try { body = await req.json(); } catch { /* empty */ }
   const text = String(body.text ?? body.message ?? '').trim().slice(0, 500);
