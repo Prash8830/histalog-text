@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { analyze } from './engine/analyze.js';
+import { canonical } from './engine/foods.js';
+import { tablePriors } from './engine/priors.js';
 import { explain, explainIngredient, ingredientPoints, splitIngredients, type HistamineClass } from './histamine.js';
 import { parse, type Parsed, type ParsedMeal, type ParsedSymptom } from './parse.js';
 import type { NebiusTelemetry } from './nebius.js';
@@ -304,11 +307,12 @@ function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, 
   if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `🟢 ${name} ${are === 'are' ? 'aren’t' : 'isn’t'} on my high-histamine list, so probably gentle. Fresh beats leftover.`;
   const mine = ctx.texter?.triggers.filter((t) => [a.food, ...a.ingredients].join(' ').includes(t)) ?? [];
   if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
-  const p = personalLine(a.food, entries) ?? (because[0] ? personalLine(because[0], entries) : null);
+  const deep = deepLine(a.food, entries, localDate(ctx.now, ctx.tz)) ?? (because[0] ? deepLine(because[0], entries, localDate(ctx.now, ctx.tz)) : null);
+  const p = deep?.line ?? personalLine(a.food, entries) ?? (because[0] ? personalLine(because[0], entries) : null);
   if (p) lines.push(p);
   const b = bucketFor(entries, localDate(ctx.now, ctx.tz));
   const st = personalStat(a.food, entries) ?? (because[0] ? personalStat(because[0], entries) : null);
-  const looksLikeTrigger = !!st && st.followed >= 2 && st.followed / st.eaten >= 0.5;
+  const looksLikeTrigger = deep ? deep.trigger : !!st && st.followed >= 2 && st.followed / st.eaten >= 0.5;
   if (looksLikeTrigger || mine.length) {
     lines.push('That looks like one of your triggers, so I’d skip it for now.');
     const swap = swapFor([a.food, ...because].join(' '));
@@ -338,7 +342,28 @@ function today(ctx: BrainInput, entries: DiaryEntry[]): string {
   return lines.join('\n');
 }
 
-function triggerReport(entries: DiaryEntry[]): string {
+/** The full analysis (fair blame, recent vs six months, change points) once there's enough to go on. */
+function deepReport(entries: DiaryEntry[], todayDate: string): string | null {
+  const a = analyze(entries, { today: todayDate, priors: tablePriors() });
+  if (a.meals < 20 || a.flares < 3 || !a.headline.length) return null;
+  const days = new Set(entries.map((e) => e.date)).size;
+  return [`📊 Your patterns (${days} days logged: ${a.meals} meals, ${a.flares} flares)`, ...a.headline,
+    'Recent weeks count more than old ones, and blame is shared between foods eaten together. Patterns, not proof: try leaving one out for 2 weeks.'].join('\n');
+}
+
+/** What the full analysis says about one food, when it has something to add. */
+function deepLine(food: string, entries: DiaryEntry[], todayDate: string): { line: string; trigger: boolean } | null {
+  const ids = canonical(food);
+  if (!ids.length || meals(entries).length < 20) return null;
+  const r = analyze(entries, { today: todayDate, priors: tablePriors() }).foods.find((f) => f.members.some((m) => ids.includes(m)));
+  if (!r || r.status === 'unsure') return null;
+  const icon = { new: '🆕', active: '🔴', threshold: '⚖️', fading: '🟡', safe: '🟢', unsure: '' }[r.status];
+  return { line: `${icon} Your diary: ${r.summary}`, trigger: r.status === 'new' || r.status === 'active' };
+}
+
+function triggerReport(entries: DiaryEntry[], todayDate?: string): string {
+  const deep = todayDate ? deepReport(entries, todayDate) : null;
+  if (deep) return deep;
   const { stats, flareCount, mealCount } = triggerStats(entries);
   if (mealCount < 4 || flareCount < 1) {
     return `I need a bit more to go on (${mealCount} meal${mealCount === 1 ? "" : "s"}, ${flareCount} flare${flareCount === 1 ? "" : "s"} so far). Keep texting meals and symptoms for 3–5 days and I’ll show which foods line up with your flares.`;
@@ -434,7 +459,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   for (const s of parsed.symptoms) { out.push(logSymptom(s, ctx, entries, effects, justLogged)); intents.push('symptom'); }
   for (const a of parsed.ask) { out.push(answerAsk(a, ctx, entries)); intents.push('ask'); }
   if (parsed.today) { out.push(today(ctx, entries)); intents.push('today'); }
-  if (parsed.triggers) { out.push(triggerReport(entries)); intents.push('triggers'); }
+  if (parsed.triggers) { out.push(triggerReport(entries, localDate(ctx.now, ctx.tz))); intents.push('triggers'); }
   if (parsed.meals.length && !parsed.symptoms.length && !parsed.ask.length) out.push('Feel anything in the next few hours? Just text me, e.g. “itchy 6”.');
   if (!out.length && parsed.chat) { out.push(parsed.chat); intents.push('chat'); }
   if (!out.length) {

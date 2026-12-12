@@ -1,0 +1,502 @@
+[
+  {
+    "id": "PMC5346110",
+    "title": "German guideline for the management of adverse reactions to ingested histamine: Guideline of the German Society for Allergology and Clinical Immunology (DGAKI), the German Society for Pediatric Allergology and Environmental Medicine (GPA), the German Association of Allergologists (AeDA), and the Swiss Society for Allergology and Immunology (SGAI).",
+    "url": "https://europepmc.org/article/PMC/PMC5346110",
+    "year": 2017,
+    "journal": "Allergo journal international",
+    "tier": "A",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 49,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC8308327",
+    "title": "Histamine Intolerance-The More We Know the Less We Know. A Review.",
+    "url": "https://europepmc.org/article/PMC/PMC8308327",
+    "year": 2021,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 73,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC6306728",
+    "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+    "url": "https://europepmc.org/article/PMC/PMC6306728",
+    "year": 2018,
+    "journal": "Foods (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 61,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC8511827",
+    "title": "Guideline on management of suspected adverse reactions to ingested histamine: Guideline of the German Society for Allergology and Clinical Immunology (DGAKI), the Society for Pediatric Allergology and Environmental Medicine (GPA), the Medical Association of German Allergologists (AeDA) as well as the Swiss Society for Allergology and Immunology (SGAI) and the Austrian Society for Allergology and Immunology (ÖGAI).",
+    "url": "https://europepmc.org/article/PMC/PMC8511827",
+    "year": 2021,
+    "journal": "Allergologie select",
+    "tier": "A",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": false,
+    "citedBy": 25,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC7463562",
+    "title": "Histamine Intolerance: The Current State of the Art.",
+    "url": "https://europepmc.org/article/PMC/PMC7463562",
+    "year": 2020,
+    "journal": "Biomolecules",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 144,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC9610630",
+    "title": "Histamine: A Mediator of Intestinal Disorders-A Review.",
+    "url": "https://europepmc.org/article/PMC/PMC9610630",
+    "year": 2022,
+    "journal": "Metabolites",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 69,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC11054089",
+    "title": "Histamine Intolerance: Symptoms, Diagnosis, and Beyond.",
+    "url": "https://europepmc.org/article/PMC/PMC11054089",
+    "year": 2024,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 32,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13806729",
+    "title": "Analytical Methods for the Determination of Diamine Oxidase (DAO) Activity: A Comprehensive Review.",
+    "url": "https://europepmc.org/article/PMC/PMC13806729",
+    "year": 2026,
+    "journal": "Molecules (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13511564",
+    "title": "Diamine Oxidase and Gastrointestinal Diseases.",
+    "url": "https://europepmc.org/article/PMC/PMC13511564",
+    "year": 2026,
+    "journal": "Biomolecules",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13127245",
+    "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+    "url": "https://europepmc.org/article/PMC/PMC13127245",
+    "year": 2026,
+    "journal": "Journal of food science",
+    "tier": "B",
+    "pubTypes": [
+      "comparative study",
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC8143338",
+    "title": "Low-Histamine Diets: Is the Exclusion of Foods Justified by Their Histamine Content?",
+    "url": "https://europepmc.org/article/PMC/PMC8143338",
+    "year": 2021,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 30,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC5947167",
+    "title": "Circadian profiling reveals higher histamine plasma levels and lower diamine oxidase serum activities in 24% of patients with suspected histamine intolerance compared to food allergy and controls.",
+    "url": "https://europepmc.org/article/PMC/PMC5947167",
+    "year": 2018,
+    "journal": "Allergy",
+    "tier": "B",
+    "pubTypes": [
+      "research support, non-u.s. gov't",
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 32,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC12025284",
+    "title": "Biogenic Amine Metabolism and Its Genetic Variations in Autism Spectrum Disorder: A Comprehensive Overview.",
+    "url": "https://europepmc.org/article/PMC/PMC12025284",
+    "year": 2025,
+    "journal": "Biomolecules",
+    "tier": "B",
+    "pubTypes": [
+      "research support, non-u.s. gov't",
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 3,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13465368",
+    "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+    "url": "https://europepmc.org/article/PMC/PMC13465368",
+    "year": 2026,
+    "journal": "Foods (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC11300302",
+    "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+    "url": "https://europepmc.org/article/PMC/PMC11300302",
+    "year": 2024,
+    "journal": "European journal of clinical nutrition",
+    "tier": "B",
+    "pubTypes": [
+      "research support, non-u.s. gov't",
+      "research-article",
+      "randomized controlled trial",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 12,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13164117",
+    "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+    "url": "https://europepmc.org/article/PMC/PMC13164117",
+    "year": 2026,
+    "journal": "Foods (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13603188",
+    "title": "Antidiabetic Properties of Histamine H1 Receptor Antagonists: A Systematic Review.",
+    "url": "https://europepmc.org/article/PMC/PMC13603188",
+    "year": 2026,
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC12348536",
+    "title": "Histamine Metabolism in IBD: Towards Precision Nutrition.",
+    "url": "https://europepmc.org/article/PMC/PMC12348536",
+    "year": 2025,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 1,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC12470264",
+    "title": "Evidence for Dietary Management of Histamine Intolerance.",
+    "url": "https://europepmc.org/article/PMC/PMC12470264",
+    "year": 2025,
+    "journal": "International journal of molecular sciences",
+    "tier": "B",
+    "pubTypes": [
+      "review-article",
+      "review",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 0,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC7305651",
+    "title": "Histamine and Other Biogenic Amines in Food.",
+    "url": "https://europepmc.org/article/PMC/PMC7305651",
+    "year": 2020,
+    "journal": "Journal of veterinary research",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 73,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC9003468",
+    "title": "Basal Serum Diamine Oxidase Levels as a Biomarker of Histamine Intolerance: A Retrospective Cohort Study.",
+    "url": "https://europepmc.org/article/PMC/PMC9003468",
+    "year": 2022,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 21,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC5155086",
+    "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+    "url": "https://europepmc.org/article/PMC/PMC5155086",
+    "year": 2016,
+    "journal": "Canadian journal of gastroenterology & hepatology",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 34,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC9601828",
+    "title": "Simple and Reliable Determination of the Histamine Content of Selected Greek Vegetables and Related Products in the Frame of \"Low Histamine Diet\".",
+    "url": "https://europepmc.org/article/PMC/PMC9601828",
+    "year": 2022,
+    "journal": "Foods (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 3,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC9175030",
+    "title": "The Rate of Histamine Degradation by Diamine Oxidase Is Compromised by Other Biogenic Amines.",
+    "url": "https://europepmc.org/article/PMC/PMC9175030",
+    "year": 2022,
+    "journal": "Frontiers in nutrition",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 30,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC12249752",
+    "title": "Improvement of Histamine Intolerance Symptoms in Pregnant Women with Diamine Oxidase Deficiency: An Exploratory Study.",
+    "url": "https://europepmc.org/article/PMC/PMC12249752",
+    "year": 2025,
+    "journal": "Journal of clinical medicine",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 2,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC10574399",
+    "title": "Evaluation of Serum Diamine Oxidase as a Diagnostic Test for Histamine Intolerance.",
+    "url": "https://europepmc.org/article/PMC/PMC10574399",
+    "year": 2023,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 17,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC12294292",
+    "title": "Prevalence of Biogenic Amines and Their Relation to the Bacterial Content in Ripened Cheeses on the Retail Market in Poland.",
+    "url": "https://europepmc.org/article/PMC/PMC12294292",
+    "year": 2025,
+    "journal": "Foods (Basel, Switzerland)",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 2,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC7694530",
+    "title": "The Impact of Food Histamine Intake on Asthma Activity: A Pilot Study.",
+    "url": "https://europepmc.org/article/PMC/PMC7694530",
+    "year": 2020,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "randomized controlled trial",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 12,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC3447429",
+    "title": "Influence of MRI contrast media on histamine release from mast cells.",
+    "url": "https://europepmc.org/article/PMC/PMC3447429",
+    "year": 2012,
+    "journal": "Polish journal of radiology",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 24,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC13135886",
+    "title": "Markedly Increased Diamine Oxidase During Acute Anaphylaxis Is Associated With an Underlying Clonal Mast Cell Disorder.",
+    "url": "https://europepmc.org/article/PMC/PMC13135886",
+    "year": 2026,
+    "journal": "Clinical and experimental allergy : journal of the British Society for Allergy and Clinical Immunology",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 2,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC9268349",
+    "title": "Toward Oral Supplementation of Diamine Oxidase for the Treatment of Histamine Intolerance.",
+    "url": "https://europepmc.org/article/PMC/PMC9268349",
+    "year": 2022,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 8,
+    "source": "europepmc"
+  },
+  {
+    "id": "PMC11054051",
+    "title": "Pilot Study on the Prevalence of Diamine Oxidase Gene Variants in Patients with Symptoms of Histamine Intolerance.",
+    "url": "https://europepmc.org/article/PMC/PMC11054051",
+    "year": 2024,
+    "journal": "Nutrients",
+    "tier": "B",
+    "pubTypes": [
+      "research-article",
+      "journal article"
+    ],
+    "european": true,
+    "citedBy": 11,
+    "source": "europepmc"
+  }
+]

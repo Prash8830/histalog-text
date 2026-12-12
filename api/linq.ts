@@ -55,7 +55,7 @@ async function handle(evt: any, started: number): Promise<void> {
     reply = 'I can only read text for now 🙂 Tell me in words what you ate or how you feel.';
     intent = 'non_text';
   } else {
-    const entries = consented ? await diaryEntries(texter.diaryId, addDays(localDate(now, tz), -30)) : [];
+    const entries = consented ? await diaryEntries(texter.diaryId, addDays(localDate(now, tz), -180)) : [];
     const r = await think({ text, now, tz, texter: { ...texter }, entries, linkDiary: redeemInvite });
     ({ reply, intent, telemetry, effects } = r);
   }

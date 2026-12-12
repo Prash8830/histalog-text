@@ -1,0 +1,2980 @@
+{
+  "generated": "2026-12-12T17:04:48.569Z",
+  "rules": "see research/pipeline.ts synthesise()",
+  "foods": [
+    {
+      "id": "tomato",
+      "name": "tomato",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 15,
+        "high": 165,
+        "n": 11
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 24,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tomato | 53 | 2.51 (4.08) | nd–17.07 | 0.49 (0.92) | nd–6.38 | 16.48 (6.93) | 6.29–35.55 | 0.50 (0.48) | nd–2.33 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 3 | - | - | - | - | - | 9.3–122 | - | - | [ 50 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 5 | - | - | - | - | 10 | 5.3–20.7 | - | - | [ 49 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tomato (concentrated) | 19 | - | - | - | - | 25.9 (8.2) | 7.9–41.1 | - | - | [ 38 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tomato (crushed) | 3 | 1.22 (1.69) | 0.24–3.17 | 0.14 (0.02) | 0.12–0.16 | 9.66 (8.78) | 4.5–19.80 | 0.18 (0.06) | 0.12–0.23 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tomato (ketchup) | 3 | 0.37 (0.64) | nd–1.11 | nd | - | 1.07 (0.08) | 1–1.15 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 24 | - | - | - | - | 52.5 (54.1) | nd–165 | - | - | [ 38 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tomato a | nd–17 | 5–122 | nd–2 | nd–6 | 2–16 | nd–2"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Ketchup a | nd–22 | nd–165 | nd | nd | nd–33 | nd–12"
+        },
+        {
+          "doc": "PMC5155086",
+          "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+          "year": 2016,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC5155086",
+          "type": "histamine_content",
+          "quote": "Therapy of HI should be based on a consequent avoidance of histamine-rich food (e.g., spinach, tomatoes, long-ripened or fermented products, alcohol) or histamine liberators (e.g., citrus fruits, chocolate)."
+        },
+        {
+          "doc": "PMC9601828",
+          "title": "Simple and Reliable Determination of the Histamine Content of Selected Greek Vegetables and Related Products in the Frame of \"Low Histamine Diet\".",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9601828",
+          "type": "histamine_content",
+          "quote": "Tomato ketchup 1 | 1.1 (±0.07)"
+        },
+        {
+          "doc": "PMC9601828",
+          "title": "Simple and Reliable Determination of the Histamine Content of Selected Greek Vegetables and Related Products in the Frame of \"Low Histamine Diet\".",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9601828",
+          "type": "histamine_content",
+          "quote": "Salsa Napoletana | 1.8 (±0.12)"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "spinach",
+      "name": "spinach",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 25.1,
+        "high": 119,
+        "n": 5
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 12,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Spinach | 18 | 31.77 (17.02) | 9.46–69.71 | 2.05 (0.83) | 0.785–4.28 | 4.48 (2.46) | 0.14–9.19 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 5 | - | - | - | - | 4.8 | 1.8–13.5 | - | - | [ 49 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | - | - | 30–60 | - | - | - | - | - | - | [ 12 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 32 | - | - | - | - | 12.9 | nd–119 | - | - | [ 52 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Spinach a | 9–70 | nd–119 | nd–9 | 1–10 | 14–53 | nd–9"
+        },
+        {
+          "doc": "PMC5155086",
+          "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+          "year": 2016,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC5155086",
+          "type": "histamine_content",
+          "quote": "Therapy of HI should be based on a consequent avoidance of histamine-rich food (e.g., spinach, tomatoes, long-ripened or fermented products, alcohol) or histamine liberators (e.g., citrus fruits, chocolate)."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "aubergine",
+      "name": "aubergine",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 20.3,
+        "high": 101,
+        "n": 2
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Eggplant | 23 | 39.42 (30.66) | 4.17–100.6 | 0.60 (0.90) | nd–2.27 | 34.30 (6.98) | 24.10–48.63 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Eggplant a | 4–101 | 24–49 | nd–5 | nd–2 | 2–12 | nd–6"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "avocado",
+      "name": "avocado",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 23,
+        "high": 23,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 6,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Avocado | 5 | nd | - | 1.81 (2.06) | 0.58–5.44 | nd | - | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Avocado a | nd–23 | nd | nd | 0.5–5 | nd–7 | 2–8"
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "mushroom",
+      "name": "mushroom",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 78.3,
+        "high": 156,
+        "n": 2
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 6,
+      "old_class": "medium",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Mushroom | 11 | nd | - | nd | - | 1.29 (1.20) | 0.02–3.65 | 0.10 (0.4) | nd–1.59 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 213 | - | - | - | - | - | nd–156 | - | - | [ 53 ]"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Dual-emission ratiometric fluorescent sensor using filter paper with pH-responsive carbon dots | Fresh shrimp & mushroom | Direct | Qualitative | 1.4–6 | 0–8.34 mg/L | >0.9944 | - | Nitrogen and sulphur-doped carbon dots (N,S-CDs) & Rhodamine B | 0.119 mg/L | 0.357 mg/L | [ 92 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sauerkraut",
+      "name": "sauerkraut",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "pickles",
+      "name": "pickles",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "olives",
+      "name": "olives",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "citrus",
+      "name": "citrus",
+      "group": "fruit",
+      "class": "liberator",
+      "prior_lift": 1.7,
+      "histamine_mg_kg": {
+        "typical": 1.2,
+        "high": 2,
+        "n": 2
+      },
+      "liberator": true,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 10,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Grapefruit | 2 | nd | - | nd | - | 55.55 (12.8) | 46.52–64.57 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "10 | 0.31 (0.58) | nd–1.74 | nd | - | 10.08 (4.11) | 7.17–20.8 | 1 (0.64) | 0.38–2.28 | [ 41 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Lemon | 3 | nd | - | nd | - | 2.33 (2.02) | nd–3.67 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Citrus (fresh and juices) b | nd–2 | 7–200 | nd–2 | nd–5 | nd–12 | nd–5"
+        },
+        {
+          "doc": "PMC5155086",
+          "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+          "year": 2016,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC5155086",
+          "type": "liberator",
+          "quote": "Therapy of HI should be based on a consequent avoidance of histamine-rich food (e.g., spinach, tomatoes, long-ripened or fermented products, alcohol) or histamine liberators (e.g., citrus fruits, chocolate)."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "strawberry",
+      "name": "strawberry",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Strawberry c | nd | 2–6 | nd–4 | nd | 5–10 | nd–2"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "raspberry",
+      "name": "raspberry",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "banana",
+      "name": "banana",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Banana | 8 | nd | - | 0.53 (0.79) | nd–1.85 | 37.94 (8.32) | 25.50–49.49 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Banana b | nd | 15–50 | nd–10 | nd–2 | 8–16 | nd–3"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pineapple",
+      "name": "pineapple",
+      "group": "fruit",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 4.6,
+        "high": 4.61,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "liberator",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Pineapple juice | 12 | 2.44 (1.59) | nd–4.61 | 0.87 (0.86) | nd–1.93 | 1.79 (0.16) | 1.53–1.98 | 1.21 (1.22) | nd–3.14 | [ 41 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Pineapple c | nd | nd–8 | nd–3 | nd | nd–3 | nd–1"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "papaya",
+      "name": "papaya",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "kiwi",
+      "name": "kiwi",
+      "group": "fruit",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 2,
+        "high": 2,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "liberator",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Kiwi | 13 | nd | - | nd | - | 2.49 (3.96) | 0.5–15.57 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Kiwi c | nd–2 | nd–15 | nd | nd | 3–6 | nd–2"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "plum",
+      "name": "plum",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Plum c | nd | nd | nd | 1–7 | 2–3 | nd–4"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "dried_fruit",
+      "name": "dried fruit",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "medium",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "apple",
+      "name": "apple",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Apple juice | 10 | nd | - | 0.67 (0.50) | nd–1.6 | 1.02 (0.35) | 0.59–1.68 | 2.30 (1.53) | 0.55–4.27 | [ 41 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pear",
+      "name": "pear",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "blueberry",
+      "name": "blueberry",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "melon",
+      "name": "melon",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "mango",
+      "name": "mango",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "grape",
+      "name": "grape",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "medium",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "cherry",
+      "name": "cherry",
+      "group": "fruit",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "medium",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Cherry | 5 | nd | - | nd | - | 3.08 (0.51) | 2.35–3.46 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "courgette",
+      "name": "courgette",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Courgette | 41 | nd | - | nd | - | 7.94 (4.12) | 2.74–24.81 | 0.32 (0.7) | nd–2.07 | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cucumber",
+      "name": "cucumber",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Cucumber | 10 | nd | - | 0.61 (0.89) | nd–2.33 | 5.42 (3.13) | 1.32–10.62 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "carrot",
+      "name": "carrot",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Carrot | 13 | nd | - | nd | - | 2.27 (2.20) | 0.35–8.92 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "broccoli",
+      "name": "broccoli",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "cauliflower",
+      "name": "cauliflower",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Cauliflower | 3 | nd | - | 1.05 (0.91) | nd–1.71 | 3 (1.49) | 1.61–4.58 | 0.16 (0.27) | nd–0.48 | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "lettuce",
+      "name": "lettuce",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Lettuce | 4 | nd | - | nd | - | 2.85 (0.75) | 2.20–3.90 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "potato",
+      "name": "potato",
+      "group": "veg",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 3.5,
+        "high": 22.4,
+        "n": 4
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 8,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Potato | 10 | nd | - | 0.58 (0.64) | nd–2.2 | 4.14 (3.06) | 1.05–11.68 | 0.22 (0.54) | nd–1.75 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 6 | - | - | - | - | 9.7 (2.1) | 5.8–12.8 | - | - | [ 42 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 2 | - | - | - | - | - | 0.1–22.4 | - | - | [ 40 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 6 | - | - | - | - | 7.2 | 1.1–10.5 | - | - | [ 49 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sweet_potato",
+      "name": "sweet potato",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "onion",
+      "name": "onion",
+      "group": "veg",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 3.4,
+        "high": 7.2,
+        "n": 2
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "medium",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 3 | - | - | - | - |  | 5.5–7.2 | - | - | [ 50 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 6 | - | - | - | - | 0.6 | 0.2–1 | - | - | [ 49 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "garlic",
+      "name": "garlic",
+      "group": "veg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "medium",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "pepper",
+      "name": "pepper",
+      "group": "veg",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 38.8,
+        "high": 237,
+        "n": 4
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 8,
+      "old_class": "low",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Pepper (green) | 9 | nd | - | nd | - | 90.04 (41.65) | 11.7–148.9 | 0.05 (0.14) | nd–0.41 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 2 | - | - | - | - | - | 104–237 | 5.62 | - | [ 40 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": " | 5 | - | - | - | - | 70 (31) | 13.2–96.9 | - | - | [ 52 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Pepper (red) | 8 | nd | - | nd | - | 2.42 (2.21) | 0.59–5.35 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "pulses",
+      "name": "pulses",
+      "group": "legume",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 18,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Beans (green) | 12 | nd | - | 2.46 (3.24) | nd–9.86 | 10.30 (8.61) | 2.98–28.81 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Beans (purple) | - | nd | - | nd | - | 77.8 (7.7) | - | nd | - | [ 46 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Beans (yellow) | - | nd | - | nd | - | 14.8 (1.4) | - | nd | - | [ 46 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Beans (white) | 6 | nd | - | nd | - | 0.66 (0.64) | 0.35–1.96 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Beans (red kidney) | 3 | - | - | - | - | - | 0.3–0.4 | - | - | [ 50 ]"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Chickpeas | 4 | nd | - | nd | - | 3.63 (2.49) | 0.90–6.39 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Lentils | 7 | nd | - | nd | - | 8.19 (8.36) | 1.96–21.81 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Lentils b | nd | nd–21 | nd | nd | 15–107 | 5–18"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Chickpeas b | nd | 1–6 | nd–0.5 | nd–0.5 | 15–85 | 4–32"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "peas",
+      "name": "peas",
+      "group": "legume",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 35.4,
+        "high": 107,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "medium",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Peas | 9 | nd | - | nd | - | 34.28 (13.50) | 8.74–54.44 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Peas (frozen) | 14 | - | - | - | - | 46.3 (27) | 11.7–107 | - | - | [ 38 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "soy",
+      "name": "soy",
+      "group": "legume",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 1.5,
+        "high": 1.49,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "medium",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Tofu | 6 | nd | - | nd | - | 0.76 (0.55) | nd–1.49 | 0.67 (0.49) | nd–1.42 | #"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "soy_sauce",
+      "name": "soy sauce",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "miso",
+      "name": "miso",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "tempeh",
+      "name": "tempeh",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "aged_cheese",
+      "name": "aged cheese",
+      "group": "dairy",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 2500,
+        "high": 2500,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": true,
+      "agreement": 1,
+      "evidence": 12,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        },
+        {
+          "doc": "PMC11300302",
+          "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+          "year": 2024,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC11300302",
+          "type": "histamine_content",
+          "quote": "Histamine is found in various foods such as meat, cheese, fish, and alcoholic beverages."
+        },
+        {
+          "doc": "PMC11300302",
+          "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+          "year": 2024,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC11300302",
+          "type": "commonly_reported_trigger",
+          "quote": "During the mixed diet (MXD) phase, patients were advised to consume at least two food items per day that contained higher amounts of histamine (at least one portion of matured cheese, charcuterie, canned or smoked fish, shellfish, fermented products) and otherwise to adhere to a mixed diet regime."
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        },
+        {
+          "doc": "PMC9175030",
+          "title": "The Rate of Histamine Degradation by Diamine Oxidase Is Compromised by Other Biogenic Amines.",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9175030",
+          "type": "freshness",
+          "quote": "In fermented foods, high amounts of biogenic amines are related to poor hygienic conditions of the raw materials and/or the manufacturing processes, as well as to the aminogenic capacity of the fermentative bacteria ( 4 )."
+        },
+        {
+          "doc": "PMC9268349",
+          "title": "Toward Oral Supplementation of Diamine Oxidase for the Treatment of Histamine Intolerance.",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9268349",
+          "type": "histamine_content",
+          "quote": "foods such as cheese, red wine, and dry-fermented sausages are reported to contain up to 2500, 55, and 358 mg·kg −1 , respectively"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fresh_cheese",
+      "name": "fresh cheese",
+      "group": "dairy",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "yogurt",
+      "name": "yogurt",
+      "group": "dairy",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "milk",
+      "name": "milk",
+      "group": "dairy",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 0.8,
+        "high": 1.81,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Soybean milk | 3 | nd | - | nd | - | 1.02 (0.73) | 0.39–1.81 | 0.28 (0.24) | nd–0.42 | [ 39 ]"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "egg",
+      "name": "egg",
+      "group": "egg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "egg_white",
+      "name": "egg white",
+      "group": "egg",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "cured_meat",
+      "name": "cured meat",
+      "group": "meat",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 358,
+        "high": 358,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": true,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC9175030",
+          "title": "The Rate of Histamine Degradation by Diamine Oxidase Is Compromised by Other Biogenic Amines.",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9175030",
+          "type": "freshness",
+          "quote": "In fermented foods, high amounts of biogenic amines are related to poor hygienic conditions of the raw materials and/or the manufacturing processes, as well as to the aminogenic capacity of the fermentative bacteria ( 4 )."
+        },
+        {
+          "doc": "PMC9268349",
+          "title": "Toward Oral Supplementation of Diamine Oxidase for the Treatment of Histamine Intolerance.",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9268349",
+          "type": "histamine_content",
+          "quote": "foods such as cheese, red wine, and dry-fermented sausages are reported to contain up to 2500, 55, and 358 mg·kg −1 , respectively"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fresh_meat",
+      "name": "fresh meat",
+      "group": "meat",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 595,
+        "high": 595,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": true,
+      "agreement": 1,
+      "evidence": 10,
+      "old_class": "low",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on AIE (aggregation-induced emission) effect of DPA-CuNPs synthesised by a one-pot method | Fish, pork, red wine | TCA extraction Purification with n-hexane and dried | 2.22 × 10 −3 –0.440 mg/L | 0 (0.01)–0.445 (0.10–0.13) mg/L | 5.56 × 10 −3 –0.556 mg/L | 0.9963 | 0.445 mg/L: 91.3–99.1% | DPA-CuNPs | 3.33 × 10 −3 mg/L | 0.01 mg/L | [ 119 ]"
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "histamine_content",
+          "quote": "Ground beef contaminated with Proteus morganii contained 595 μg of histamine in 1 g, while the level of this amine in Proteus -free meat was about 8 μg/g ( 67 )."
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "freshness",
+          "quote": "During storage, the concentrations of putrescine and cadaverine in pork increase at 5°C and 20°C, while the levels of spermidine and spermine decrease ( 31 )."
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "Most poisoning cases caused by tyramine are associated with cheeses, but cases are also ascribed to other foods such as pickled herring, meat products, avocados, soy sauce, miso, chicken, beef liver, and caviar."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "tinned_fish",
+      "name": "tinned or smoked fish",
+      "group": "fish",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": true,
+      "agreement": 1,
+      "evidence": 32,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Clupeidae | Clupea | harengus | Herring | Ag, Cad, His, Put, Sperd, Sperm, Tyr | Fernández‐Salguero and Mackie 1987 ; Özogul et al. 2002 ; Prester 2011"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Clupeidae | Engraulis | encrasicolus | European anchovy | Ag, Cad, Dop, His, Oca, Phe, Put, Ser, Sperd, Sperm, Try, Tyr | Veciana‐Nogues et al. 1996 ; Pons‐Sánchez‐Cascado et al. 2006 ; Rossano et al. 2006"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Clupeidae | Sardina | pilchardus | European sardine | Ag, Cad, His, Phe, Put, Sperm, Sperd, Try, Tyr | Ababouch et al. 1991 ; Aubourg et al. 1998 ; Özogul et al. 2006 ; Visciano et al. 2007 ; Prester et al. 2009"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Scombridae | Katsuwonus | pelamis | Skipjack tuna | Cad, His, Put, Sperm, Tyr | Rossi et al. 2002 ; Al Bulushi et al. 2009 ; Prester 2011"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Scombridae | Scomber | scombrus | Atlantic mackerel | Ag, Cad, Dop, His, Nor, Phe, Put, Ser, Sperd, Sperm, Try, Tyr | Fernández‐Salguero and Mackie 1979 ; Mendes 1999 ; Prester et al. 2009 ; M.‐K. Kim et al. 2009"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Scombridae | Scomber | japonicus | Chub mackerel | Cad, His, Put, Tyr | Wendakoon et al. 1990 ; Mendes 1999 ; Prester 2011"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Scombridae | Thunnus | alalunga | Albacore tuna | Cad, His, Put, Sperd, Sperm, Try, Tyr | Rawles et al. 1996 ; Lopez‐Galvez et al. 1995 ; Visciano et al. 2012"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Scombridae | Thunnus | albacares | Yellowfin tuna | Cad, His, Put, Tyr | Guizani et al. 2005 ; Emborg et al. 2005 ; Du et al. 2002 ; Prester 2011 ; Silbande et al. 2016 ; Trevisani et al. 2019"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor based on specific binding bioreceptors (peptides) and CQD | Mackerel | TCA extraction | 1.64–573.91 mg/kg | 0.71–11.15 | 1–100 mg/L | 0.974 | 88.17–109.72% | NAC-CQDs/Pep (biosensor) | 0.013 mg/kg | 0.039 mg/kg | [ 91 ]"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on HB doped in NPS and surface modification with FC to provide the FRET On-Off process | Salmon and Tuna | PBS 0.05 M | 27.01–62.13 mg/kg | 0.24–5.92 | 3.24–18.53 mg/L | 0.99 | 26.5 mg/L: 101.9–110.3%; 50.5 mg/L: 98.7–104.6%; 59.5 mg/L: 96.4–104.4% | Organic small molecules and organic polymers (HB@NPS@FC) | 0.188 mg/kg | 0.564 mg/kg | [ 117 ]"
+        },
+        {
+          "doc": "PMC11300302",
+          "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+          "year": 2024,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC11300302",
+          "type": "commonly_reported_trigger",
+          "quote": "During the mixed diet (MXD) phase, patients were advised to consume at least two food items per day that contained higher amounts of histamine (at least one portion of matured cheese, charcuterie, canned or smoked fish, shellfish, fermented products) and otherwise to adhere to a mixed diet regime."
+        },
+        {
+          "doc": "PMC7305651",
+          "title": "Histamine and Other Biogenic Amines in Food.",
+          "year": 2020,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC7305651",
+          "type": "commonly_reported_trigger",
+          "quote": "The most common type of cases of amine food poisoning associated with fish consumption were connected with mackerel."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fresh_fish",
+      "name": "fresh fish",
+      "group": "fish",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 200,
+        "high": 200,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": true,
+      "agreement": 1,
+      "evidence": 32,
+      "old_class": "low",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Gadidae | Gadus | morhua | Atlantic cod | Cad, His, Phe, Put, Sperd, Sperm, Try, Tyr | Hernández‐Herrero et al. 2002 ; Zhai et al. 2012 ; Pawul‐Gruba et al. 2014"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Gadidae | Melanogrammus | aeglefinus | Haddock | Cad, His, Put, Sperd, Sperm, Try, Tyr | Fernández‐Salguero and Mackie 1987 ; Rawles et al. 1996 ; Pawul‐Gruba et al. 2014"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Salmonidae | Oncorhynchus | mykiss | Rainbow trout | Ag, Cad, His, Phe, Put, Sperd, Sperm, Try, Tyr | Yamanaka et al. 1989 ; Rodríguez et al. 1999 ; Chytiri et al. 2004 ; Al Bulushi et al. 2009 ; Prester 2011"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "histamine_content",
+          "quote": "Salmonidae | Salmo | salar | Atlantic salmon | His, Put, Tyr | Emborg et al. 2002 ; Lange and Wittmann 2002 ; Pawul‐Gruba et al. 2014"
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "other_amines",
+          "quote": "For putrescine, a maximum tolerable level of 170 mg/kg was proposed for fish; for cadaverine in fish, the tolerable level is 510 mg/kg ( Österreichische Agentur für Gesundheit und Ernährungssicherheit GmbH n.d )."
+        },
+        {
+          "doc": "PMC13127245",
+          "title": "Monitoring Biogenic Amines: Comparative Assessment of Detection Methods for Key Market Marine and Freshwater Species.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13127245",
+          "type": "other_amines",
+          "quote": "For putrescine, a maximum tolerable level of 170 mg/kg was proposed for fish; for cadaverine in fish, the tolerable level is 510 mg/kg ( Österreichische Agentur für Gesundheit und Ernährungssicherheit GmbH n.d )."
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on HB doped in NPS and surface modification with FC to provide the FRET On-Off process | Salmon and Tuna | PBS 0.05 M | 27.01–62.13 mg/kg | 0.24–5.92 | 3.24–18.53 mg/L | 0.99 | 26.5 mg/L: 101.9–110.3%; 50.5 mg/L: 98.7–104.6%; 59.5 mg/L: 96.4–104.4% | Organic small molecules and organic polymers (HB@NPS@FC) | 0.188 mg/kg | 0.564 mg/kg | [ 117 ]"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Nanoclay-based turn on mode of the Eu 3+ complex nanocomposite with HIS response | Raw fish | Direct | 0–30 mg/kg | - | 2–14 mg/L | 0.99317 | - | Eu(DBM)@nanoclay | 0.935 mg/L | 2.805 mg/L | [ 118 ]"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on AIE (aggregation-induced emission) effect of DPA-CuNPs synthesised by a one-pot method | Fish, pork, red wine | TCA extraction Purification with n-hexane and dried | 2.22 × 10 −3 –0.440 mg/L | 0 (0.01)–0.445 (0.10–0.13) mg/L | 5.56 × 10 −3 –0.556 mg/L | 0.9963 | 0.445 mg/L: 91.3–99.1% | DPA-CuNPs | 3.33 × 10 −3 mg/L | 0.01 mg/L | [ 119 ]"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "The Food and Drug Administration (FDA) establishes that fish is unsafe for human consumption if it contains 200 mg /kg of HIS, and HIS levels 35 mg/kg or greater indicate significant decomposition and mishandling of the fish [ 3 ]."
+        },
+        {
+          "doc": "PMC11300302",
+          "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+          "year": 2024,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC11300302",
+          "type": "histamine_content",
+          "quote": "Histamine is found in various foods such as meat, cheese, fish, and alcoholic beverages."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "shellfish",
+      "name": "shellfish",
+      "group": "fish",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 6,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on UiO-66 ZrOFs functionalised with hydroxyl groups and partial replacement of Zr(IV) with Terbium (III) | White shrimp | No extraction needed | 4.85–40.51 mg/kg | 5 (1.3–3.3)–10 (2.1–2.7)–20 (1.5–3.2)–40 (1.8–2.1) mg/L | 0–53.3 mg/L | 0.991 | 5 mg/L: 97–107%; 10 mg/L: 99.40%; 20 mg/L: 90.55–107.45%; 40 mg/L: 90–101.28% | ZrOFs, and partial replacement with Terbium(III)"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Dual-emission ratiometric fluorescent sensor using filter paper with pH-responsive carbon dots | Fresh shrimp & mushroom | Direct | Qualitative | 1.4–6 | 0–8.34 mg/L | >0.9944 | - | Nitrogen and sulphur-doped carbon dots (N,S-CDs) & Rhodamine B | 0.119 mg/L | 0.357 mg/L | [ 92 ]"
+        },
+        {
+          "doc": "PMC11300302",
+          "title": "Measurement of diamine oxidase (DAO) during low-histamine or ordinary diet in patients with histamine intolerance.",
+          "year": 2024,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC11300302",
+          "type": "commonly_reported_trigger",
+          "quote": "During the mixed diet (MXD) phase, patients were advised to consume at least two food items per day that contained higher amounts of histamine (at least one portion of matured cheese, charcuterie, canned or smoked fish, shellfish, fermented products) and otherwise to adhere to a mixed diet regime."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "fish_sauce",
+      "name": "fish sauce",
+      "group": "fermented",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 400,
+        "high": 400,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "fish sauce produced by fermentation is subject to a single-sample limit of 400 mg/kg because histamine is expected to be more uniformly distributed in that product [ 4 ]."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "rice",
+      "name": "rice",
+      "group": "grain",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Rice | 2 | nd | - | nd | - | 2.4 (0.03) | 2.38–2.42 | nd | - | #"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "oats",
+      "name": "oats",
+      "group": "grain",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Oats | 2 | nd | - | nd | - | 0.67 (0.32) | 0.44–0.89 | nd | - | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "wheat",
+      "name": "wheat",
+      "group": "grain",
+      "class": "low",
+      "prior_lift": 1,
+      "histamine_mg_kg": {
+        "typical": 0.4,
+        "high": 1.42,
+        "n": 1
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 10,
+      "old_class": "low",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Asparagus (wheat) | 5 | 0.34 (0.62) | nd–1.42 | 0.69 (0.88) | nd–2.1 | 13.08 (2.81) | 8.58–16.27 | 0.12 (0.19) | nd–0.43 | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Bread, white | 2 | nd | - | nd | - | nd | - | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Bread, wholemeal | 6 | nd | - | nd | - | 1.96 (1.45) | nd–4.32 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Pasta (wheat) | 7 | nd | - | nd | - | 1.56 (1.65) | 0.81–4.52 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Wheat germ | 2 | nd | - | nd | - | 31.64 (0.35) | 31.39–31.9 | 0.63 (0.08) | 0.57–0.69 | #"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sourdough",
+      "name": "sourdough",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "yeast_extract",
+      "name": "yeast extract",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "quinoa",
+      "name": "quinoa",
+      "group": "grain",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "peanut",
+      "name": "peanut",
+      "group": "nut",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 4,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Peanuts | 7 | nd | - | nd | - | 0.87 (1.01) | nd–2.56 | nd | - | #"
+        },
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Peanuts c | nd | nd–3 | nd | nd | 23–48 | 5–13"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "walnut",
+      "name": "walnut",
+      "group": "nut",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "cashew",
+      "name": "cashew",
+      "group": "nut",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "other_nuts",
+      "name": "other nuts",
+      "group": "nut",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "seeds",
+      "name": "seeds",
+      "group": "nut",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "wine",
+      "name": "wine",
+      "group": "drink",
+      "class": "high",
+      "prior_lift": 2,
+      "histamine_mg_kg": {
+        "typical": 8,
+        "high": 55,
+        "n": 7
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 24,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        },
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Sensor based on AIE (aggregation-induced emission) effect of DPA-CuNPs synthesised by a one-pot method | Fish, pork, red wine | TCA extraction Purification with n-hexane and dried | 2.22 × 10 −3 –0.440 mg/L | 0 (0.01)–0.445 (0.10–0.13) mg/L | 5.56 × 10 −3 –0.556 mg/L | 0.9963 | 0.445 mg/L: 91.3–99.1% | DPA-CuNPs | 3.33 × 10 −3 mg/L | 0.01 mg/L | [ 119 ]"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "Menne et al. [ 126 ] reported that histamine intolerance was triggered in susceptible individual by the intake of 4 mg of HIS (due to consumption of 200 mL of wine with 20 mg/L of histamine content)."
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "commonly_reported_trigger",
+          "quote": "Individuals with reduced DAO enzyme activity, responsible for HIS degradation, are more susceptible to HIS intolerance, with wine being a frequent trigger due to its BA content and ethanol, which further inhibits DAO activity [ 48 ]."
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "so Switzerland accepts those that do not exceed 10 mg/L of HIS"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "and Holland rejects wines containing more than 3.5 mg/L of HIS;"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "moreover, the upper limit of histamine in wine is set at 8 mg/L in France"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "5–6 mg/L in Belgium"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "and 2 mg/L in Germany [ 72 ]."
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "histamine_content",
+          "quote": "In wine, the accumulation of BAs—particularly histamine, tyramine and putrescine—is mainly associated with microbial activity during fermentation, especially malolactic fermentation, and may pose potential risks to consumer health."
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "commonly_reported_trigger",
+          "quote": "It is recognized, for example, that one of the main inhibitors of DAO activity is alcohol [ 45 , 46 ], and nowadays, one of the primary treatments for people experiencing symptoms of BA exposure is an HIS-free diet, excluding foods as specific fishes, as well as fermented products including wine, chocolate and others [ 23 , 47 ]."
+        },
+        {
+          "doc": "PMC9268349",
+          "title": "Toward Oral Supplementation of Diamine Oxidase for the Treatment of Histamine Intolerance.",
+          "year": 2022,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC9268349",
+          "type": "histamine_content",
+          "quote": "foods such as cheese, red wine, and dry-fermented sausages are reported to contain up to 2500, 55, and 358 mg·kg −1 , respectively"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "beer",
+      "name": "beer",
+      "group": "drink",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "spirits",
+      "name": "spirits",
+      "group": "drink",
+      "class": "dao_blocker",
+      "prior_lift": 1.7,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": true,
+      "dao_blocker": true,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 12,
+      "old_class": "low",
+      "changed": true,
+      "sources": [
+        {
+          "doc": "PMC8308327",
+          "title": "Histamine Intolerance-The More We Know the Less We Know. A Review.",
+          "year": 2021,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC8308327",
+          "type": "dao_inhibitor",
+          "quote": "Alcohol | wine and spirits especially"
+        },
+        {
+          "doc": "PMC8308327",
+          "title": "Histamine Intolerance-The More We Know the Less We Know. A Review.",
+          "year": 2021,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC8308327",
+          "type": "dao_inhibitor",
+          "quote": "alcohol (blocks the enzyme DAO, can release endogenous histamine)"
+        },
+        {
+          "doc": "PMC8308327",
+          "title": "Histamine Intolerance-The More We Know the Less We Know. A Review.",
+          "year": 2021,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC8308327",
+          "type": "liberator",
+          "quote": "alcohol (blocks the enzyme DAO, can release endogenous histamine)"
+        },
+        {
+          "doc": "PMC13511564",
+          "title": "Diamine Oxidase and Gastrointestinal Diseases.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13511564",
+          "type": "liberator",
+          "quote": "Alcohol represents an additional potent modulator, simultaneously promoting endogenous histamine release and impairing DAO-dependent catabolism [ 6 , 31 ]."
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "dao_inhibitor",
+          "quote": "It is recognized, for example, that one of the main inhibitors of DAO activity is alcohol [ 45 , 46 ], and nowadays, one of the primary treatments for people experiencing symptoms of BA exposure is an HIS-free diet, excluding foods as specific fishes, as well as fermented products including wine, chocolate and others [ 23 , 47 ]."
+        },
+        {
+          "doc": "PMC5155086",
+          "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+          "year": 2016,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC5155086",
+          "type": "histamine_content",
+          "quote": "Therapy of HI should be based on a consequent avoidance of histamine-rich food (e.g., spinach, tomatoes, long-ripened or fermented products, alcohol) or histamine liberators (e.g., citrus fruits, chocolate)."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "coffee",
+      "name": "coffee",
+      "group": "drink",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "medium",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "black_tea",
+      "name": "black or green tea",
+      "group": "drink",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "dao_blocker",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "herbal_tea",
+      "name": "herbal tea",
+      "group": "drink",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "energy_drink",
+      "name": "energy drink",
+      "group": "drink",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "dao_blocker",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "kombucha",
+      "name": "kombucha",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "chocolate",
+      "name": "chocolate",
+      "group": "sweet",
+      "class": "liberator",
+      "prior_lift": 1.7,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": true,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 6,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC6306728",
+          "title": "Biogenic Amines in Plant-Origin Foods: Are They Frequently Underestimated in Low-Histamine Diets?",
+          "year": 2018,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC6306728",
+          "type": "histamine_content",
+          "quote": "Cereal (corn, chocolate) | 8 | nd | - | nd | - | 0.32 (0.44) | nd–0.93 | nd | - | #"
+        },
+        {
+          "doc": "PMC13164117",
+          "title": "The Route of Biogenic Amines in Alcoholic Beverages: A Focus on Wine.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13164117",
+          "type": "commonly_reported_trigger",
+          "quote": "It is recognized, for example, that one of the main inhibitors of DAO activity is alcohol [ 45 , 46 ], and nowadays, one of the primary treatments for people experiencing symptoms of BA exposure is an HIS-free diet, excluding foods as specific fishes, as well as fermented products including wine, chocolate and others [ 23 , 47 ]."
+        },
+        {
+          "doc": "PMC5155086",
+          "title": "Concomitant Prevalence of Low Serum Diamine Oxidase Activity and Carbohydrate Malabsorption.",
+          "year": 2016,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC5155086",
+          "type": "liberator",
+          "quote": "Therapy of HI should be based on a consequent avoidance of histamine-rich food (e.g., spinach, tomatoes, long-ripened or fermented products, alcohol) or histamine liberators (e.g., citrus fruits, chocolate)."
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vinegar",
+      "name": "vinegar",
+      "group": "fermented",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 1,
+      "evidence": 2,
+      "old_class": "high",
+      "changed": false,
+      "sources": [
+        {
+          "doc": "PMC13465368",
+          "title": "Current Analytical Methods and Recent Advances in Histamine Analysis in Fish and Fish Products: A Systematic Review.",
+          "year": 2026,
+          "tier": "B",
+          "url": "https://europepmc.org/article/PMC/PMC13465368",
+          "type": "histamine_content",
+          "quote": "Fluorescence | Biosensor combined with magnetic separation based on the competitive principle of antibody–antigen specific recognition | Meat and fish products, cheese, soya sauce, rice vinegar & rice wine | TCA extraction. Purification with n-hexane | 0.19–70.80 mg/kg | 0.07–2.84 | 1 × 10 −5 –0.1 mg/L | 0.9954 | - | Upconversion nanoparticles: anti-HIS linked with NaYF4Yb, TM and NAYF4Yb, Er UCNP"
+        }
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "chilli",
+      "name": "chilli",
+      "group": "spice",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "liberator",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "spices",
+      "name": "spices",
+      "group": "spice",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "low",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    },
+    {
+      "id": "leftovers",
+      "name": "leftovers",
+      "group": "state",
+      "class": "unknown",
+      "prior_lift": 1.15,
+      "histamine_mg_kg": {
+        "typical": null,
+        "high": null,
+        "n": 0
+      },
+      "liberator": false,
+      "dao_blocker": false,
+      "freshness_sensitive": false,
+      "agreement": 0,
+      "evidence": 0,
+      "old_class": "high",
+      "changed": false,
+      "sources": [],
+      "status": "proposed"
+    }
+  ]
+}
