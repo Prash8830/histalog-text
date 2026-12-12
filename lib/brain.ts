@@ -336,11 +336,11 @@ function today(ctx: BrainInput, entries: DiaryEntry[]): string {
 function triggerReport(entries: DiaryEntry[]): string {
   const { stats, flareCount, mealCount } = triggerStats(entries);
   if (mealCount < 4 || flareCount < 1) {
-    return `I need a bit more to go on (${mealCount} meals, ${flareCount} flares so far). Keep texting meals and symptoms for 3–5 days and I’ll show which foods line up with your flares.`;
+    return `I need a bit more to go on (${mealCount} meal${mealCount === 1 ? "" : "s"}, ${flareCount} flare${flareCount === 1 ? "" : "s"} so far). Keep texting meals and symptoms for 3–5 days and I’ll show which foods line up with your flares.`;
   }
   const sus = stats.filter((s) => s.eaten >= 2 && s.followed >= 2 && s.followed / s.eaten >= 0.5).sort((a, b) => b.followed / b.eaten - a.followed / a.eaten || b.followed - a.followed).slice(0, 3);
   const safe = stats.filter((s) => s.eaten >= 3 && s.followed === 0).sort((a, b) => b.eaten - a.eaten).slice(0, 3);
-  const lines = [`📊 Your patterns (last 30 days: ${mealCount} meals, ${flareCount} flares)`];
+  const lines = [`📊 Your patterns (last 30 days: ${mealCount} meal${mealCount === 1 ? "" : "s"}, ${flareCount} flare${flareCount === 1 ? "" : "s"})`];
   if (sus.length) {
     lines.push('Foods that came before flares most often:');
     sus.forEach((s, i) => lines.push(`${i + 1}. ${s.food}: ${s.followed} of ${s.eaten} times`));
