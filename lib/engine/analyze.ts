@@ -380,7 +380,7 @@ export function analyze(entries: DiaryEntryLike[], o: Options): Analysis {
   for (const r of by('threshold').slice(0, 2)) headline.push(`⚖️ ${cap(name(r))}: ${r.summary}`);
   for (const r of by('fading').slice(0, 2)) headline.push(`🟡 ${cap(name(r))}: ${r.summary}`);
   const safe = by('safe').slice(0, 4).map(name);
-  if (safe.length) headline.push(`🟢 Looks safe for you: ${safe.join(', ')}.`);
+  if (safe.length) headline.push(`🟢 No flares after these so far: ${safe.join(', ')}.`);
   for (const f of factors.slice(0, 2)) headline.push(`💤 ${f.label} seems to play a part too.`);
 
   return {

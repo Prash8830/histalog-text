@@ -133,8 +133,8 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
       <div id="chat"></div>
     </div>
     <div class="card">
-      <h2>Live conversations</h2>
-      <p class="sub">The last 5 real iMessage turns, with numbers, names and emails removed. Refreshes every 10 s.</p>
+      <h2>Live activity</h2>
+      <p class="sub">The last 5 real iMessage turns: only what kind of message it was and how fast HistaLog replied. What people write is never shown or kept here. Refreshes every 10 s.</p>
       <div class="stats" id="stats"></div>
       <div id="badge" style="margin-bottom:12px"></div>
       <div id="turns"><div class="meta">Loading…</div></div>
@@ -173,7 +173,7 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
   <section>
     <h2>Private by design</h2>
     <div class="grid3">
-      <div class="card"><b>Your number is never stored</b><span>We keep a one-way keyed hash of it, nothing more. The live feed above is scrubbed of numbers, names and emails.</span></div>
+      <div class="card"><b>Your number is never stored</b><span>We keep a one-way keyed hash of it, nothing more. The live feed above never shows what anyone wrote.</span></div>
       <div class="card"><b>You’re in control</b><span>Nothing is saved before you text START. STOP pauses. DELETE erases your diary and your hash.</span></div>
       <div class="card"><b>Not medical advice</b><span>HistaLog shows patterns, not diagnoses. If you have trouble breathing or swelling, call 999, 112 or 911.</span></div>
     </div>
@@ -181,7 +181,7 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
 
   <footer>
     HistaLog · built for the Merry Shipmas hackathon with <a href="https://linqapp.com">Linq</a> (iMessage) and <a href="https://nebius.com/token-factory">Nebius Token Factory</a> (open models).
-    · <a href="https://github.com/Prash8830/histalog-text">Source on GitHub</a> · <a href="/api/health">Status</a> · <a href="/api/turns">/api/turns</a> · <a href="/api/brain">/api/brain</a>
+    · <a href="https://github.com/Prash8830/histalog-text">Source on GitHub</a> · <a href="https://histalog.vercel.app/privacy.html">Privacy</a> · <a href="https://histalog.vercel.app/terms.html">Terms</a> · <a href="/api/health">Status</a> · <a href="/api/turns">/api/turns</a> · <a href="/api/brain">/api/brain</a>
   </footer>
 </div>
 
@@ -241,7 +241,7 @@ async function loadTurns() {
     const j = await (await fetch('/api/turns', { cache: 'no-store' })).json();
     $('stats').innerHTML = `<div class="stat"><b>${j.texters ?? 0}</b> ${j.texters === 1 ? 'person' : 'people'} texting</div>` + (j.median_reply_ms ? `<div class="stat">median reply <b>${(j.median_reply_ms / 1000).toFixed(1)} s</b></div>` : '');
     $('badge').innerHTML = badge(j.nebius);
-    $('turns').innerHTML = (j.turns || []).length ? j.turns.map((t) => `<div class="turn"><div class="who">${esc(t.source === 'web' ? 'web playground' : 'iMessage · ' + t.who)} · ${ago(t.at)} · ${esc(t.intent || '')} · ${t.latency_ms} ms</div><div class="in">${esc(t.inbound)}</div><div class="out">${esc(t.outbound)}</div></div>`).join('') : '<div class="meta">No conversations yet. Be the first: text START.</div>';
+    $('turns').innerHTML = (j.turns || []).length ? j.turns.map((t) => `<div class="turn"><div class="who">${esc(t.source === 'web' ? 'web playground' : (t.source === 'whatsapp' ? 'WhatsApp' : 'iMessage'))} · ${ago(t.at)} · ${esc(t.intent || '')} · ${t.latency_ms} ms</div>${t.inbound ? `<div class="in">${esc(t.inbound)}</div>` : ''}${t.outbound ? `<div class="out">${esc(t.outbound)}</div>` : ''}</div>`).join('') : '<div class="meta">No conversations yet. Be the first: text START.</div>';
   } catch { $('turns').innerHTML = '<div class="meta">Mirror unavailable right now.</div>'; }
 }
 loadTurns(); setInterval(loadTurns, 10000);

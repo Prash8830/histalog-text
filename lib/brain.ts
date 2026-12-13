@@ -67,6 +67,9 @@ const EMERGENCY_TEXT = '⚠️ Trouble breathing, or swelling of your lips, tong
 /** Shown the first few times someone sees the bucket, and when they ask what it is. */
 export const BUCKET_WHAT = '🪣 The bucket adds up today’s higher-histamine food, short sleep and other extras, from 0 to 10. Most people react when it’s nearly full, so a low bucket means room to spare.';
 
+/** Shown before anything is saved: START is the person's explicit consent to keep health logs. */
+export const CONSENT = 'Reply START to agree that HistaLog keeps what you text about food and symptoms to run your diary (16+). Nothing is saved until you do. Privacy: histalog.vercel.app/privacy.html';
+
 export const HELP = [
   'Hi, I’m HistaLog 🌿 your histamine diary, right here in your messages.',
   'Just text me like a friend:',
@@ -82,11 +85,11 @@ export const HELP = [
 
 const ICON: Record<HistamineClass, string> = { high: '🔴', liberator: '🟠', dao_blocker: '🟠', medium: '🟡', low: '🟢' };
 const VERDICT: Record<HistamineClass, string> = {
-  high: 'high in histamine',
-  liberator: 'a histamine liberator, so IT can make your body release more histamine',
-  dao_blocker: 'a DAO blocker, so IT can slow the enzyme that clears histamine',
-  medium: 'moderate in histamine, fine for many people in a small portion',
-  low: 'low in histamine, usually a gentle choice',
+  high: 'often listed as high in histamine',
+  liberator: 'often listed as a histamine liberator, so IT may make your body release more histamine',
+  dao_blocker: 'often listed as a DAO blocker, so IT may slow the enzyme that clears histamine',
+  medium: 'often listed as moderate in histamine; many people manage a small portion',
+  low: 'usually listed as low in histamine, often a gentler choice',
 };
 const RANK: Record<HistamineClass, number> = { high: 4, liberator: 3, dao_blocker: 3, medium: 1, low: 0 };
 const RISKY = (c: HistamineClass) => c === 'high' || c === 'liberator' || c === 'dao_blocker';
@@ -237,7 +240,7 @@ function logMeals(ms: ParsedMeal[], ctx: BrainInput, entries: DiaryEntry[], effe
   const uniq = allBad.filter((x) => !seen.has(x.word) && seen.add(x.word));
   const highs = uniq.filter((b) => b.cls === 'high').map((b) => say(b.word));
   const libs = uniq.filter((b) => b.cls !== 'high').map((b) => say(b.word));
-  if (highs.length) lines.push(`🔴 ${up(list(highs))} ${highs.length > 1 || highs[0].endsWith('s') ? 'are' : 'is'} high in histamine.`);
+  if (highs.length) lines.push(`🔴 ${up(list(highs))} ${highs.length > 1 || highs[0].endsWith('s') ? 'are' : 'is'} often listed as high in histamine.`);
   if (libs.length) lines.push(`🟠 ${up(list(libs))} can raise histamine too.`);
   if (!uniq.length) {
     const mid = Array.from(new Set(allWords.filter((w) => explain(w).cls === 'medium'))).slice(0, 3);
@@ -447,8 +450,8 @@ function triggerReport(entries: DiaryEntry[], todayDate?: string): string {
   } else {
     lines.push('No food stands out yet. That’s useful too: your flares may come from sleep, stress or how full the bucket was.');
   }
-  if (safe.length) lines.push(`🟢 Looks safe for you: ${list(safe.map((s) => s.food))}.`);
-  lines.push('These are patterns, not proof. Try leaving one out for 2 weeks and see.');
+  if (safe.length) lines.push(`🟢 No flares after these so far: ${list(safe.map((s) => s.food))}.`);
+  lines.push('These are patterns, not proof. If you’d like to test one, talk to your doctor or dietitian about leaving it out for a while.');
   return lines.join('\n');
 }
 
@@ -493,7 +496,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   }
   if (!consented) {
     if (t?.stoppedAt) return done('You’re paused, so I haven’t saved that. Text START to carry on.', 'paused');
-    return done(`${HELP}\n\nReply START to begin. Nothing is saved until you do.`, 'intro');
+    return done(`${HELP}\n\n${CONSENT}`, 'intro');
   }
   if (/^(help|\?|menu|commands|info)$/.test(word)) return done(HELP, 'help');
   if (/^(?:what(?:'s| is| does)?|whats|explain)?\s*(?:the |my |a |this )?(?:histamine )?bucket(?: mean| means)?\??$/.test(word)) return done(BUCKET_WHAT, 'bucket_what');
@@ -546,7 +549,7 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     const next = Array.from(new Set([...(t?.triggers ?? []), ...parsed.avoid])).slice(0, 30);
     effects.push({ type: 'texter', patch: { triggers: next } });
     if (t) t.triggers = next;
-    out.push(`Noted 🧠 I’ll warn you whenever ${list(parsed.avoid)} shows up in a meal or a question.`);
+    out.push(`Noted 🧠 I’ll flag it whenever ${list(parsed.avoid)} shows up in a meal or a question.`);
     intents.push('avoid');
   }
   if (parsed.meals.length) { out.push(logMeals(parsed.meals, ctx, entries, effects)); intents.push('meal'); }

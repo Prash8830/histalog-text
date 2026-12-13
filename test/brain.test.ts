@@ -30,7 +30,7 @@ test('meal is logged with histamine warning and bucket', async () => {
   const r = await think({ text: 'pizza for lunch', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'pizza', ingredients: ['tomato', 'aged cheese', 'bread'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
   assert.equal(r.intent, 'meal');
   assert.match(r.reply, /Logged lunch at 2:00pm: Pizza/);
-  assert.match(r.reply, /Tomato and aged cheese are high in histamine/);
+  assert.match(r.reply, /Tomato and aged cheese are often listed as high in histamine/);
   assert.match(r.reply, /Bucket today: 7 of 10/);
   const put = r.effects.find((e) => e.type === 'put');
   assert.ok(put && put.type === 'put' && put.entry.kind === 'meal' && put.entry.data.meal === 'lunch' && put.entry.date === '2026-12-12');
@@ -53,7 +53,7 @@ test('a bare number updates the last symptom', async () => {
 
 test('can I have avocado', async () => {
   const r = await think({ text: 'can I have avocado?', now, tz, texter: me(), entries: [], parser: stub({ ask: [{ food: 'avocado', ingredients: [] }] }) });
-  assert.match(r.reply, /🔴 Avocado is high in histamine/);
+  assert.match(r.reply, /🔴 Avocado is often listed as high in histamine/);
   assert.match(r.reply, /Gentler swap/);
   const ok = await think({ text: 'can I have rice', now, tz, texter: me(), entries: [], parser: stub({ ask: [{ food: 'rice', ingredients: [] }] }) });
   assert.match(ok.reply, /🟢 Rice is/);
@@ -65,7 +65,7 @@ test('trigger report finds tomato in the sample week', async () => {
   assert.ok(s && s.eaten === 3 && s.followed === 3);
   const r = await think({ text: 'my triggers', now, tz, texter: me(), entries: demo.entries, parser: stub({ triggers: true }) });
   assert.match(r.reply, /tomato: 3 of 3 times/);
-  assert.match(r.reply, /Looks safe for you/);
+  assert.match(r.reply, /No flares after these so far/);
 });
 
 test('STOP, DELETE, UNDO', async () => {
@@ -162,7 +162,7 @@ test('readSession rejects junk', () => {
 
 test('a risky drink is flagged even when the model lists other ingredients', async () => {
   const r = await think({ text: 'red wine', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'red wine', ingredients: ['grapes'], minutesAgo: 0, type: 'drink', leftover: false }] }) });
-  assert.match(r.reply, /Wine is high in histamine/);
+  assert.match(r.reply, /Wine is often listed as high in histamine/);
   assert.match(r.reply, /Bucket today: 4 of 10/);
   const c = await think({ text: 'curry', now, tz, texter: me(), entries: [], parser: stub({ meals: [{ name: 'curry', ingredients: ['chicken', 'coconut milk'], minutesAgo: 0, type: 'dinner', leftover: false }] }) });
   assert.doesNotMatch(c.reply, /Tomato/);

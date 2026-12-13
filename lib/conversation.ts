@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { think, type Texter } from './brain.js';
-import { redact, senderHash, trackShipmasUser } from './privacy.js';
+import { senderHash, trackShipmasUser } from './privacy.js';
 import { apply, claimEvent, diaryEntries, getTexter, redeemInvite, saveTurn } from './store.js';
 import { addDays, localDate, tzFor } from './time.js';
 
@@ -56,7 +56,8 @@ export async function handleInbound(m: Inbound, started = Date.now()): Promise<v
   results.forEach((r) => r.status === 'rejected' && console.error('step failed:', (r.reason as Error)?.message));
   await Promise.allSettled([
     saveTurn({
-      who: `u_${hash.slice(0, 6)}`, inbound: redact(m.text || '[attachment]'), outbound: redact(reply), intent, latency_ms: Date.now() - started,
+      // Real people's messages are health data: keep only what kind of turn it was and how fast, never the words.
+      who: `u_${hash.slice(0, 6)}`, inbound: '', outbound: '', intent, latency_ms: Date.now() - started,
       model: telemetry?.model ?? null, llm_ms: telemetry?.latencyMs ?? null, tokens_per_sec: telemetry?.tokensPerSec ?? null, source: m.channel,
     }),
     tracked,

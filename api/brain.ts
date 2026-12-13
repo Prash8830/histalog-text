@@ -1,7 +1,6 @@
 import { think } from '../lib/brain.js';
 import { demoDiary } from '../lib/demo.js';
 import { badgeText } from '../lib/nebius.js';
-import { redact } from '../lib/privacy.js';
 import { saveTurn } from '../lib/store.js';
 import { applyToSession, readSession } from '../lib/session.js';
 
@@ -29,7 +28,7 @@ function limited(ip: string): boolean {
   return xs.length > 15;
 }
 
-/** Judges' playground: the real iMessage brain on a sample week of logs, carried across messages by the client. Only a redacted turn is stored, for the mirror. */
+/** Judges' playground: the real iMessage brain on a sample week of logs, carried across messages by the client. Only the kind of turn and its timing are stored, for the activity feed; never the text. */
 export async function POST(req: Request): Promise<Response> {
   const started = Date.now();
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
@@ -47,7 +46,7 @@ export async function POST(req: Request): Promise<Response> {
   const latency = Date.now() - started;
   const t = res.telemetry;
   await saveTurn({
-    who: 'web', inbound: redact(text), outbound: redact(res.reply), intent: res.intent, latency_ms: latency,
+    who: 'web', inbound: '', outbound: '', intent: res.intent, latency_ms: latency,
     model: t?.model ?? null, llm_ms: t?.latencyMs ?? null, tokens_per_sec: t?.tokensPerSec ?? null, source: 'web',
   }).catch((e) => console.warn('saveTurn', e.message));
   return Response.json({
