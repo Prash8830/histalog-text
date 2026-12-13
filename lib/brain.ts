@@ -306,7 +306,7 @@ function logSymptoms(syms: ParsedSymptom[], ctx: BrainInput, entries: DiaryEntry
     if (late) top = late;
   }
   if (top && top.bad.length) {
-    lines.push(`🔎 Likely link: ${top.m.data?.name ?? 'your meal'} ${gap(top.d)} before (${list(top.bad.slice(0, 3).map((b) => say(b.word)))}).`);
+    lines.push(`🔎 Possible link: ${top.m.data?.name ?? 'your meal'} ${gap(top.d)} before (${list(top.bad.slice(0, 3).map((b) => say(b.word)))}).`);
     const p = personalLine(top.bad[0].word, entries.filter((e) => !uids.has(e.uid)));
     if (p) lines.push(p);
   } else if (top) {
