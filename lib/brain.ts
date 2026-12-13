@@ -479,6 +479,18 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
       ? 'Done. I’ve forgotten your number. Logs already synced to your HistaLog app stay there; delete them in the app if you want. Text START to begin again.'
       : 'Done. Your diary and your number are erased. Text START if you ever want to begin again.', 'delete');
   }
+  // LINK + code from the app's "Connect iMessage" card. Checked before consent: sending a code made in
+  // the app is a clear yes, so a first-time texter is signed up and linked in one go.
+  const link = text.match(/^link\s*:?\s*([a-z0-9 -]{6,12})$/i);
+  if (link) {
+    const code = link[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const id = ctx.linkDiary ? await ctx.linkDiary(code) : null;
+    if (!id) return done('That code didn’t work. In the HistaLog app open You → Connect iMessage for a fresh one (codes last 7 days and work once).', 'link_failed');
+    if (!consented) effects.push({ type: 'texter', patch: { consentAt: t?.consentAt ?? ctx.now.toISOString(), stoppedAt: null } });
+    effects.push({ type: 'link', diaryId: id });
+    const moved = consented && ctx.entries.length ? `, and your ${ctx.entries.length} earlier logs are moving over too` : '';
+    return done(`🔗 Connected! Everything you text now lands in your HistaLog diary, the same one as the app${moved}.\n\nText me what you eat and how you feel, e.g. “oats and blueberries for breakfast” or “itchy skin, about a 6”. STOP pauses, DELETE forgets your number.`, 'link');
+  }
   if (!consented) {
     if (t?.stoppedAt) return done('You’re paused, so I haven’t saved that. Text START to carry on.', 'paused');
     return done(`${HELP}\n\nReply START to begin. Nothing is saved until you do.`, 'intro');
@@ -507,14 +519,6 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     if (!last) return done('Nothing from texts to undo.', 'undo');
     effects.push({ type: 'delete', uid: last.uid });
     return done(`↩️ Removed: ${last.data?.name ?? last.data?.label ?? last.kind}${last.kind === 'symptom' ? ` ${last.value} out of 10` : ''}.`, 'undo');
-  }
-  const link = text.match(/^link\s*:?\s*([a-z0-9 -]{6,12})$/i);
-  if (link) {
-    const code = link[1].toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const id = ctx.linkDiary ? await ctx.linkDiary(code) : null;
-    if (!id) return done('That code didn’t work. In the HistaLog app open You → Connect iMessage for a fresh one (codes last 7 days and work once).', 'link_failed');
-    effects.push({ type: 'link', diaryId: id });
-    return done(`🔗 Linked! Everything you text now lands in your HistaLog app diary${entries.length ? `, and your ${entries.length} earlier logs are moving over too` : ''}.`, 'link');
   }
   // A bare number right after a symptom changes its severity.
   const num = word.match(/^(10|[1-9])(?: ?10)?$/);

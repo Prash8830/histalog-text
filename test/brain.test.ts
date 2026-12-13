@@ -87,6 +87,15 @@ test('LINK with a bad code explains how to get one', async () => {
   assert.deepEqual(ok.effects, [{ type: 'link', diaryId: 'diary-2' }]);
 });
 
+test('a first-time texter sending LINK + code from the app is signed up and linked', async () => {
+  const fresh: Texter = { ...me(), consentAt: null };
+  const r = await think({ text: 'LINK 23R2R7EP', now, tz, texter: fresh, entries: [], linkDiary: async (c) => (c === '23R2R7EP' ? 'app-diary' : null) });
+  assert.equal(r.intent, 'link');
+  assert.ok(r.effects.some((e) => e.type === 'texter' && !!e.patch.consentAt));
+  assert.ok(r.effects.some((e) => e.type === 'link' && e.diaryId === 'app-diary'));
+  assert.ok(r.reply.startsWith('🔗 Connected'));
+});
+
 test('fallback parser when the model is down', () => {
   assert.equal(fallback('can I have prawns?').ask[0].food, 'prawns');
   const f = fallback('had chicken and rice for dinner');
