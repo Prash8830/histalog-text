@@ -125,8 +125,9 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
   <section class="try">
     <div class="card">
       <h2>Try it here</h2>
-      <p class="sub">The same brain that answers iMessages. It starts with a sample week of logs and remembers what you add, so your bucket builds up message by message. Nothing is saved on our side; refresh to start over.</p>
+      <p class="sub">The same brain that answers iMessages. It starts with a sample week of logs and remembers what you add, so your bucket builds up message by message. Your test diary is kept in this browser only, even if you refresh. In iMessage your real diary stays between texts until you text DELETE.</p>
       <div class="meta" id="sessionInfo"></div>
+      <button type="button" class="chip" id="reset" hidden>Start over</button>
       <div class="chips" id="chips"></div>
       <form id="f"><input id="q" placeholder="e.g. had pad thai for lunch" maxlength="300" autocomplete="off"><button class="send" id="go">Send</button></form>
       <div id="chat"></div>
@@ -196,7 +197,17 @@ const badge = (n) => n ? `<span class="badge" data-nebius-badge="true"><i></i>${
   $('chips').appendChild(b);
 });
 
+const KEY = 'histalog-demo-v1';
 let session = null;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ session, chat: $('chat').innerHTML.slice(-60000) })); } catch {}
+  $('reset').hidden = !session;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (saved && saved.session) { session = saved.session; $('chat').innerHTML = saved.chat || ''; }
+} catch {}
+$('reset').onclick = () => { session = null; $('chat').innerHTML = ''; $('sessionInfo').textContent = ''; try { localStorage.removeItem(KEY); } catch {} $('reset').hidden = true; };
 function showSession() {
   if (!session) return;
   const today = new Date().toLocaleDateString('en-CA');
@@ -215,6 +226,7 @@ async function ask() {
     const j = await r.json();
     if (j.session) { session = j.session; showSession(); }
     $('pending').outerHTML = `<div class="bubble bot">${esc(j.reply || j.error)}</div><div class="meta">${j.latency_ms ? `replied in ${j.latency_ms} ms ` : ''}${badge(j.nebius)}</div>`;
+    save();
     loadTurns();
   } catch (e) {
     $('pending').outerHTML = `<div class="bubble bot">Couldn’t reach the brain. Try again in a moment.</div>`;
@@ -222,6 +234,7 @@ async function ask() {
   $('go').disabled = false; chat.scrollTop = chat.scrollHeight;
 }
 $('f').onsubmit = (e) => { e.preventDefault(); ask(); };
+showSession(); $('reset').hidden = !session;
 
 async function loadTurns() {
   try {
