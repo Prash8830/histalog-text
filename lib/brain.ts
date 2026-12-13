@@ -68,7 +68,7 @@ const EMERGENCY_TEXT = '⚠️ Trouble breathing, or swelling of your lips, tong
 export const BUCKET_WHAT = '🪣 The bucket adds up today’s higher-histamine food, short sleep and other extras, from 0 to 10. Most people react when it’s nearly full, so a low bucket means room to spare.';
 
 export const HELP = [
-  'Hi, I’m HistaLog 🌿 your histamine diary, right here in iMessage.',
+  'Hi, I’m HistaLog 🌿 your histamine diary, right here in your messages.',
   'Just text me like a friend:',
   '• “oats and blueberries for breakfast”',
   '• “itchy skin, about a 6”',

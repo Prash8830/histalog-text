@@ -50,7 +50,7 @@ const TABLE: Record<Exclude<HistamineClass, 'low'>, string[]> = {
 /** Fresh foods that would otherwise match a riskier word ("cottage cheese" isn't aged cheese). */
 const LOW_FIRST = [
   'cottage cheese', 'cream cheese', 'mozzarella', 'burrata', 'ricotta', 'mascarpone', 'paneer', 'fresh cheese', 'quark',
-  'herbal tea', 'peppermint tea', 'chamomile', 'rooibos', 'ginger tea', 'fennel tea', 'decaf',
+  'herbal tea', 'peppermint tea', 'chamomile tea', 'chamomile', 'rooibos tea', 'rooibos', 'ginger tea', 'fennel tea', 'decaf',
   'olive oil', 'fresh fish', 'fresh chicken', 'egg yolk', 'coconut', 'butter', 'ghee', 'rice', 'oat', 'quinoa', 'potato',
   'sweet potato', 'courgette', 'zucchini', 'cucumber', 'carrot', 'broccoli', 'cauliflower', 'lettuce', 'apple', 'pear', 'blueberr', 'melon', 'watermelon',
 ];

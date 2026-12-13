@@ -7,6 +7,7 @@ export function GET(): Response {
     configured: {
       linq: !!process.env.LINQ_API_KEY,
       webhook_secret: !!process.env.LINQ_WEBHOOK_SECRET,
+      whatsapp: !!process.env.LINQ_WHATSAPP_API_KEY && !!process.env.LINQ_WHATSAPP_WEBHOOK_SECRET,
       nebius: !!process.env.NEBIUS_API_KEY,
       database: !!process.env.SUPABASE_SERVICE_KEY,
     },

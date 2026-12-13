@@ -194,3 +194,27 @@ test('the bucket is explained to new people and on request', async () => {
   const old = await think({ text: 'rice for lunch', now, tz, texter: me(), entries: demo.entries, parser: stub({ meals: [{ name: 'rice', ingredients: ['rice'], minutesAgo: 0, type: 'lunch', leftover: false }] }) });
   assert.doesNotMatch(old.reply, /The bucket adds up/);
 });
+
+// ---------- WhatsApp ----------
+import { normaliseSender } from '../lib/conversation.js';
+import { chunks, readWhatsAppEvent } from '../lib/whatsapp.js';
+
+test('a WhatsApp message.received event is read, and others are ignored', () => {
+  const evt = { id: 'evt_1', type: 'message.received', timestamp: '2026-12-13T10:00:00Z', data: { chat_id: 'cht_9', seq_from: 3, customer: '447700900123', customer_kind: 'phone_number', message: { id: 'msg_1', direction: 'inbound', parts: [{ type: 'text', body: 'itchy 6' }] } } };
+  assert.deepEqual(readWhatsAppEvent(evt), { eventId: 'evt_1', chatId: 'cht_9', sender: '447700900123', text: 'itchy 6' });
+  assert.equal(readWhatsAppEvent({ ...evt, type: 'message.sent' }), null);
+  assert.equal(readWhatsAppEvent({ ...evt, data: { ...evt.data, message: { ...evt.data.message, direction: 'outbound' } } }), null);
+});
+
+test('the same phone number is one person on WhatsApp and iMessage', () => {
+  assert.equal(normaliseSender('447700900123'), '+447700900123');
+  assert.equal(normaliseSender('+447700900123'), '+447700900123');
+  assert.equal(normaliseSender('me@icloud.com'), 'me@icloud.com');
+});
+
+test('long replies are split for WhatsApp without cutting a paragraph', () => {
+  const long = Array.from({ length: 30 }, (_, i) => `Paragraph ${i} `.repeat(20)).join('\n\n');
+  const c = chunks(long, 1000);
+  assert.ok(c.length > 1 && c.every((x) => x.length <= 1000));
+  assert.equal(c.join('\n\n'), long);
+});
