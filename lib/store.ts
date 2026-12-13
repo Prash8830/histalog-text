@@ -76,6 +76,8 @@ export async function apply(texter: Texter, effects: Effect[], extra: { chatId: 
         await rest(`sync_rows?diary_id=eq.${t.diaryId}`, { method: 'PATCH', body: JSON.stringify({ diary_id: e.diaryId, updated_at: now }), prefer: 'return=minimal' }).catch((err) => console.warn('move failed', err.message));
       }
       t = { ...t, diaryId: e.diaryId, linked: true };
+      // Tell the app (through normal sync) that texting is connected, so its "Connect iMessage" card shows Connected.
+      rows.push({ diary_id: e.diaryId, kind: 'setting', uid: 'texting', data: { value: { connected: true, at: now } }, updated_at: now, deleted: false });
     }
   }
   if (erase) {
