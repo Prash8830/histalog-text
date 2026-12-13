@@ -1,5 +1,5 @@
 import { checkinMessage, due } from '../../lib/checkin.js';
-import { sendOnChannel } from '../../lib/whatsapp.js';
+import { sendOnChannel, WA } from '../../lib/whatsapp.js';
 import { diaryEntries, markNudged, remindable, saveTurn } from '../../lib/store.js';
 import { addDays, localDate } from '../../lib/time.js';
 
@@ -23,7 +23,7 @@ export async function GET(req: Request): Promise<Response> {
       if (preview) { out.push({ who, due: true, sent: false, text: text ?? '(skipped: logged recently)' }); continue; }
       if (text) {
         await sendOnChannel(t.chatId!, text);
-        await saveTurn({ who, inbound: '', outbound: '', intent: 'checkin', latency_ms: 0, model: null, llm_ms: null, tokens_per_sec: null, source: 'imessage' }).catch(() => {});
+        await saveTurn({ who, inbound: '', outbound: '', intent: 'checkin', latency_ms: 0, model: null, llm_ms: null, tokens_per_sec: null, source: t.chatId!.startsWith(WA) ? 'whatsapp' : 'imessage' }).catch(() => {});
       }
       await markNudged(t.senderHash, today);
       out.push({ who, due: true, sent: !!text });
