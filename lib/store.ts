@@ -128,6 +128,32 @@ export async function stats(): Promise<{ texters: number; median_reply_ms: numbe
   return { texters, median_reply_ms: xs.length ? xs[Math.floor(xs.length / 2)] : null };
 }
 
+/**
+ * Who comes back: real iMessage/WhatsApp texters only (the web playground is left out), counted by the
+ * hashed sender. Aggregates only; nobody's words or ids leave this function.
+ */
+export async function retention(): Promise<{ people: number; returning: number; active7: number; reminders: number; days: number; firstDay: string | null }> {
+  const rows: { who: string; at: string }[] = await rest('text_turns?select=who,at&source=in.(imessage,whatsapp)&order=at.asc&limit=20000');
+  const byWho = new Map<string, Set<string>>();
+  const last = new Map<string, number>();
+  for (const r of rows ?? []) {
+    if (!r.who) continue;
+    (byWho.get(r.who) ?? byWho.set(r.who, new Set()).get(r.who)!).add(r.at.slice(0, 10));
+    last.set(r.who, Date.parse(r.at));
+  }
+  const weekAgo = Date.now() - 7 * 864e5;
+  const rem = await rest('texters?select=sender_hash&remind_hour=not.is.null&stopped_at=is.null');
+  const allDays = new Set((rows ?? []).map((r) => r.at.slice(0, 10)));
+  return {
+    people: byWho.size,
+    returning: [...byWho.values()].filter((d) => d.size >= 2).length,
+    active7: [...last.values()].filter((t) => t >= weekAgo).length,
+    reminders: (rem ?? []).length,
+    days: allDays.size,
+    firstDay: rows?.[0]?.at.slice(0, 10) ?? null,
+  };
+}
+
 /** Texters who asked for a check-in and haven't paused. */
 export async function remindable(): Promise<(Texter & { tz: string | null; lastNudge: string | null })[]> {
   const rows = await rest('texters?remind_hour=not.is.null&consent_at=not.is.null&stopped_at=is.null&chat_id=not.is.null&select=*');
