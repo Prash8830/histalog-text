@@ -1,22 +1,23 @@
 # HistaLog by text
 
-**Your histamine diary is one text away.** Text what you eat and how you feel to HistaLog in iMessage. It logs it, scores your daily histamine "bucket", answers "can I have…?", and finds the foods that keep coming before your flares. No app, no login.
+**Your histamine diary is one text away.** Text what you eat and how you feel to HistaLog in iMessage (or WhatsApp, in beta). It logs it, scores your daily histamine "bucket", answers "can I have…?", and finds the foods that keep coming before your flares. No app, no login.
 
 - **Text START:** [`sms:+13102701048?&body=START`](sms:+13102701048?&body=START)
 - **Companion page:** https://histalog-text.vercel.app
-- Built for the Merry Shipmas hackathon: Linq *One Text Away* + Nebius Token Factory.
+- Built for the Merry Shipmas hackathon: Linq *One Text Away* (iMessage + WhatsApp) + Nebius Token Factory (open models).
+- The full app (diary, insights, food guide, chat) is at https://histalog.vercel.app and shares the same diary: text `LINK` + your code.
 
 ## How a text flows
 
 ```
-iMessage ──► Linq ──► POST /api/linq  (Standard Webhooks check, 300 s window, dedupe by event id, 200 at once)
+iMessage / WhatsApp ──► Linq ──► POST /api/linq · /api/whatsapp  (Standard Webhooks check, 300 s window, dedupe by event id, 200 at once)
                           │
                           ├─ typing indicator + read receipt
                           ├─ Nebius Token Factory: message → JSON (meals, ingredients, symptoms, questions)
-                          │     DeepSeek V4.1 Flash, hedged with gpt-oss-120b after 2.2 s; pattern rules if both fail
+                          │     gpt-oss-120b, hedged with DeepSeek V4.1 Flash after 1.8 s; pattern rules if both fail
                           ├─ histamine rules (same table as the HistaLog app) + your own diary → reply
                           ├─ Supabase: entries written in the app's sync format (LINK + code merges into the app)
-                          └─ Linq: reply into the same chat   (typically 2–4 s end to end)
+                          └─ Linq: reply into the same chat   (about 1–3 s end to end)
 ```
 
 The model only *reads* the message. Verdicts, bucket scores and trigger stats come from deterministic code over the person's own logs, so answers are consistent and explainable.
@@ -33,6 +34,8 @@ The model only *reads* the message. Verdicts, bucket scores and trigger stats co
 | "I react to cashews" | Remembered; warned about from then on |
 | `UNDO`, a bare number | Remove last log / change the last symptom's score |
 | `LINK ABCD2345` | Syncs into the HistaLog app diary (invite code from Settings → Account → Invite someone) |
+| `REMIND ON` / `REMIND OFF`, “remind me at 9pm” | Evening check-in (only if you haven't logged) + Sunday summary |
+| “my chart”, menu list | Private 7-day link to your food timeline / dishes ranked gentlest first |
 | `STOP`, `DELETE` | Pause / erase the diary and the sender hash |
 
 ## Endpoints
@@ -43,12 +46,18 @@ The model only *reads* the message. Verdicts, bucket scores and trigger stats co
 | `GET /api/health` | 200 + config check |
 | `POST /api/linq` | Linq webhook (`message.received`) |
 | `POST /api/brain` | `{"text":"had pizza", "session": …}` → the same brain on a sample diary; send back the returned `session` and the diary builds up across messages. Nothing stored server-side |
-| `GET /api/turns` | Last 5 turns, redacted, plus the live Nebius badge (model, latency, tok/s) and median reply time |
+| `GET /api/turns` | Last 5 turns (kind of message and timing only, never the words), the live Nebius badge (model, latency, tok/s), median reply time, and aggregate retention: people texting, came back on another day, active in 7 days, evening check-ins on |
+| `GET /api/report?demo=1` | Example food timeline; `?t=` private link from “my chart” |
+| `GET /api/cron/checkin` | Hourly (Supabase pg_cron): opt-in evening check-in and Sunday weekly summary |
+
+## Built with its testers
+
+Shipped live on day one (12 Dec) and changed after every round of tester notes: “5 out of 10” instead of “5/10” (read like a date), mild words log as mild, one reply per text, the bucket explained, a web tester that keeps its diary, a jump button for computer visitors. The dated list is on the companion page.
 
 ## Privacy
 
 - Phone numbers are never stored: only an HMAC-SHA256 of the handle. The event user counter gets a separate HMAC (`u_<24 hex>`).
-- `/api/turns` strips numbers, emails, names after "my name is", links and invite codes.
+- What people text is never stored or shown: the mirror and stored turns keep only the kind of message and timing.
 - Supabase tables have row-level security on with no public policies; only this server's secret key can read them.
 - Not medical advice. Emergency words (throat swelling, can't breathe…) get an urgent-care message first.
 
