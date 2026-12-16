@@ -158,9 +158,9 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
 
   <section id="comeback">
     <h2>Who comes back</h2>
-    <p class="sub">A diary only helps if you keep using it, so this is the number we watch. Counted live from real iMessage and WhatsApp texters (the web tester above is left out), by an anonymous id. No names, numbers or messages.</p>
+    <p class="sub">A diary only helps if you keep using it, so this is the number we watch. Counted live from real people using HistaLog by text (iMessage, WhatsApp) and in the app. The web tester above, test accounts and the maker’s own diary are left out. Anonymous: no names, numbers or messages.</p>
     <div class="grid4" id="ret">
-      <div class="num"><b>–</b><span>people texting</span></div><div class="num"><b>–</b><span>came back on another day</span></div>
+      <div class="num"><b>–</b><span>people using it</span></div><div class="num"><b>–</b><span>came back on another day</span></div>
       <div class="num"><b>–</b><span>active in the last 7 days</span></div><div class="num"><b>–</b><span>asked for an evening check-in</span></div>
     </div>
     <div class="grid3" style="margin-top:16px">
@@ -285,7 +285,7 @@ async function loadTurns() {
     const j = await (await fetch('/api/turns', { cache: 'no-store' })).json();
     $('stats').innerHTML = `<div class="stat"><b>${j.texters ?? 0}</b> ${j.texters === 1 ? 'person' : 'people'} texting</div>` + (j.median_reply_ms ? `<div class="stat">median reply <b>${(j.median_reply_ms / 1000).toFixed(1)} s</b></div>` : '');
     const r = j.retention;
-    if (r) $('ret').innerHTML = [[r.people, r.people === 1 ? 'person texting' : 'people texting'], [r.returning || '…', r.returning ? 'came back on another day' : 'came back on another day (first week: counting)'], [r.active7, 'active in the last 7 days'], [r.reminders, r.reminders === 1 ? 'asked for an evening check-in' : 'asked for an evening check-in']].map(([n, l]) => `<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
+    if (r) $('ret').innerHTML = [[r.people, `${r.people === 1 ? 'person' : 'people'} using it (${r.texters} by text, ${r.appUsers} in the app)`], [r.returning || '…', r.returning ? 'came back on another day' : 'came back on another day (first week: counting)'], [r.active7, 'active in the last 7 days'], [r.reminders, r.reminders === 1 ? 'asked for an evening check-in' : 'asked for an evening check-in']].map(([n, l]) => `<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
     $('badge').innerHTML = badge(j.nebius);
     $('turns').innerHTML = (j.turns || []).length ? j.turns.map((t) => `<div class="turn"><div class="who">${esc(t.source === 'web' ? 'web playground' : (t.source === 'whatsapp' ? 'WhatsApp' : 'iMessage'))} · ${ago(t.at)} · ${esc(t.intent || '')} · ${t.latency_ms} ms</div>${t.inbound ? `<div class="in">${esc(t.inbound)}</div>` : ''}${t.outbound ? `<div class="out">${esc(t.outbound)}</div>` : ''}</div>`).join('') : '<div class="meta">No conversations yet. Be the first: text START.</div>';
   } catch { $('turns').innerHTML = '<div class="meta">Mirror unavailable right now.</div>'; }

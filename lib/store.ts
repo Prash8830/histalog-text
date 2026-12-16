@@ -128,29 +128,44 @@ export async function stats(): Promise<{ texters: number; median_reply_ms: numbe
   return { texters, median_reply_ms: xs.length ? xs[Math.floor(xs.length / 2)] : null };
 }
 
+/** Days (YYYY-MM-DD) each app diary saved something on, for diaries owned by real accounts. */
+async function appActivity(): Promise<Map<string, Set<string>>> {
+  // Leave out test accounts and the maker's own account (EXCLUDE_USER_IDS, comma separated, in the server env).
+  const skip = new Set((process.env.EXCLUDE_USER_IDS || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean));
+  const res = await fetch(`${url()}/auth/v1/admin/users?per_page=1000`, { headers: { apikey: key(), Authorization: `Bearer ${key()}` }, signal: AbortSignal.timeout(5000) });
+  const users: any[] = res.ok ? ((await res.json()).users ?? []) : [];
+  const real = new Set(users.filter((u) => { const e = String(u.email || '').toLowerCase(); return e && !e.endsWith('.test') && !skip.has(String(u.id)); }).map((u) => u.id));
+  const diaries: { id: string; owner: string }[] = await rest('diaries?select=id,owner');
+  const mine = new Set((diaries ?? []).filter((d) => real.has(d.owner)).map((d) => d.id));
+  const days = new Map<string, Set<string>>();
+  if (!mine.size) return days;
+  const rows: { diary_id: string; updated_at: string }[] = await rest(`sync_rows?select=diary_id,updated_at&diary_id=in.(${[...mine].join(',')})&order=updated_at.asc&limit=50000`);
+  for (const r of rows ?? []) (days.get(r.diary_id) ?? days.set(r.diary_id, new Set()).get(r.diary_id)!).add(r.updated_at.slice(0, 10));
+  return days;
+}
+
 /**
- * Who comes back: real iMessage/WhatsApp texters only (the web playground is left out), counted by the
- * hashed sender. Aggregates only; nobody's words or ids leave this function.
+ * Who comes back, across texts (iMessage, WhatsApp) and the app: texters by hashed sender (the web tester
+ * is left out), app users by their diary. Aggregates only; nobody's words or ids leave this function.
  */
-export async function retention(): Promise<{ people: number; returning: number; active7: number; reminders: number; days: number; firstDay: string | null }> {
+export async function retention(): Promise<{ people: number; returning: number; active7: number; reminders: number; texters: number; appUsers: number }> {
   const rows: { who: string; at: string }[] = await rest('text_turns?select=who,at&source=in.(imessage,whatsapp)&order=at.asc&limit=20000');
   const byWho = new Map<string, Set<string>>();
-  const last = new Map<string, number>();
   for (const r of rows ?? []) {
     if (!r.who) continue;
     (byWho.get(r.who) ?? byWho.set(r.who, new Set()).get(r.who)!).add(r.at.slice(0, 10));
-    last.set(r.who, Date.parse(r.at));
   }
-  const weekAgo = Date.now() - 7 * 864e5;
+  const app = await appActivity().catch(() => new Map<string, Set<string>>());
+  const everyone = [...byWho.values(), ...app.values()];
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   const rem = await rest('texters?select=sender_hash&remind_hour=not.is.null&stopped_at=is.null');
-  const allDays = new Set((rows ?? []).map((r) => r.at.slice(0, 10)));
   return {
-    people: byWho.size,
-    returning: [...byWho.values()].filter((d) => d.size >= 2).length,
-    active7: [...last.values()].filter((t) => t >= weekAgo).length,
+    people: everyone.length,
+    returning: everyone.filter((d) => d.size >= 2).length,
+    active7: everyone.filter((d) => [...d].some((x) => x >= weekAgo)).length,
     reminders: (rem ?? []).length,
-    days: allDays.size,
-    firstDay: rows?.[0]?.at.slice(0, 10) ?? null,
+    texters: byWho.size,
+    appUsers: app.size,
   };
 }
 

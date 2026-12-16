@@ -569,6 +569,8 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   // New here: say what the bucket is the first few times it shows up.
   const before = entries.filter((e) => (e.kind === 'meal' || e.kind === 'symptom') && !justLoggedAll.has(e.uid)).length;
   if (before < 4 && out.some((o) => o.includes('🪣 Bucket'))) out.push(BUCKET_WHAT);
+  // First logs from someone without check-ins: offer the evening nudge once or twice, so people come back.
+  if (t && t.remindHour == null && before < 2 && justLoggedAll.size) out.push('🌙 Want a gentle nudge each evening, only if you haven’t logged yet? Reply REMIND ON. REMIND OFF stops it any time.');
   if (!out.length && parsed.chat) { out.push(parsed.chat); intents.push('chat'); }
   if (!out.length) {
     out.push('I didn’t catch a meal or a symptom there. Try “chicken and rice for dinner”, “headache 4” or “can I have mango?”. Text HELP for more.');
