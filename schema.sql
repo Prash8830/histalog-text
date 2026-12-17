@@ -63,3 +63,15 @@ alter table public.reviews add column if not exists emailed_at timestamptz;
 grant update on public.reviews to service_role;
 alter table public.texters add column if not exists review_asked_at timestamptz;
 alter table public.texters add column if not exists review_wait_until timestamptz;
+
+-- Everyone who has ever used HistaLog, kept for the all-time count. When someone deletes their account or
+-- texts DELETE, their key is set to null: the row stays (so the total doesn't drop) but links to no one.
+create table if not exists public.people_seen (
+  id bigserial primary key,
+  key text unique,
+  channel text not null check (channel in ('imessage','whatsapp','app')),
+  first_at timestamptz not null default now()
+);
+alter table public.people_seen enable row level security;
+grant select, insert, update on public.people_seen to service_role;
+grant usage, select on sequence public.people_seen_id_seq to service_role;

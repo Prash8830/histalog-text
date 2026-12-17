@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { DiaryEntry, Effect, Texter } from './brain.js';
 
 /** Server-side Supabase access (secret key; tables have RLS on with no public policies). */
@@ -150,19 +151,25 @@ async function appActivity(): Promise<Map<string, Set<string>>> {
  * Who comes back, across texts (iMessage, WhatsApp) and the app: texters by hashed sender (the web tester
  * is left out), app users by their diary. Aggregates only; nobody's words or ids leave this function.
  */
-export async function retention(): Promise<{ people: number; returning: number; active7: number; reminders: number; texters: number; appUsers: number }> {
-  const rows: { who: string; at: string }[] = await rest('text_turns?select=who,at&source=in.(imessage,whatsapp)&order=at.asc&limit=20000');
+export async function retention(): Promise<{ people: number; total: number; returning: number; active7: number; reminders: number; texters: number; appUsers: number }> {
+  const rows: { who: string; at: string; source: 'imessage' | 'whatsapp' }[] = await rest('text_turns?select=who,at,source&source=in.(imessage,whatsapp)&order=at.asc&limit=20000');
   const byWho = new Map<string, Set<string>>();
+  const channel = new Map<string, 'imessage' | 'whatsapp'>();
   for (const r of rows ?? []) {
     if (!r.who) continue;
     (byWho.get(r.who) ?? byWho.set(r.who, new Set()).get(r.who)!).add(r.at.slice(0, 10));
+    if (!channel.has(r.who)) channel.set(r.who, r.source);
   }
   const app = await appActivity().catch(() => new Map<string, Set<string>>());
+  // Keep the all-time list up to date (new people only), then count it.
+  await notePeople([...[...channel].map(([k, c]) => ({ key: k, channel: c })), ...[...app.keys()].map((d) => ({ key: appKey(d), channel: 'app' as const }))]).catch((e) => console.warn('notePeople', e.message));
+  const total = await totalEver().catch(() => 0);
   const everyone = [...byWho.values(), ...app.values()];
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   const rem = await rest('texters?select=sender_hash&remind_hour=not.is.null&stopped_at=is.null');
   return {
     people: everyone.length,
+    total: Math.max(total, everyone.length),
     returning: everyone.filter((d) => d.size >= 2).length,
     active7: everyone.filter((d) => [...d].some((x) => x >= weekAgo)).length,
     reminders: (rem ?? []).length,
@@ -170,6 +177,20 @@ export async function retention(): Promise<{ people: number; returning: number; 
     appUsers: app.size,
   };
 }
+
+/** Remember that someone has used HistaLog (first time only), for the all-time count. */
+export async function notePeople(rows: { key: string; channel: 'imessage' | 'whatsapp' | 'app' }[]): Promise<void> {
+  if (!rows.length) return;
+  await rest('people_seen?on_conflict=key', { method: 'POST', body: JSON.stringify(rows), prefer: 'resolution=ignore-duplicates,return=minimal' });
+}
+
+/** Everyone who has ever used it, including people who have since deleted their data. */
+async function totalEver(): Promise<number> {
+  const res = await fetch(`${url()}/rest/v1/people_seen?select=id`, { headers: { apikey: key(), Authorization: `Bearer ${key()}`, Prefer: 'count=exact', Range: '0-0' }, signal: AbortSignal.timeout(5000) });
+  return Number(res.headers.get('content-range')?.split('/')[1] ?? 0);
+}
+
+const appKey = (diaryId: string) => `a_${createHash('sha256').update(`diary:${diaryId}`).digest('hex').slice(0, 16)}`;
 
 /** Texters who asked for a check-in and haven't paused. */
 export async function remindable(): Promise<(Texter & { tz: string | null; lastNudge: string | null })[]> {
@@ -187,6 +208,8 @@ export async function eraseTrail(who: string): Promise<void> {
   await Promise.all([
     rest(`text_turns?who=eq.${w}`, { method: 'DELETE', prefer: 'return=minimal' }),
     rest(`reviews?who=eq.${w}`, { method: 'DELETE', prefer: 'return=minimal' }),
+    // Still counted in "everyone who has used it", but no longer linked to them.
+    rest(`people_seen?key=eq.${w}`, { method: 'PATCH', body: JSON.stringify({ key: null }), prefer: 'return=minimal' }),
   ]);
 }
 

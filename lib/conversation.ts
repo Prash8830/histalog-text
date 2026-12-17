@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { think, type Texter } from './brain.js';
 import { senderHash, trackShipmasUser } from './privacy.js';
 import { processReview } from './feedback.js';
-import { apply, claimEvent, diaryEntries, getTexter, redeemInvite, eraseTrail, saveReview, saveTurn } from './store.js';
+import { apply, notePeople, claimEvent, diaryEntries, getTexter, redeemInvite, eraseTrail, saveReview, saveTurn } from './store.js';
 import { addDays, localDate, tzFor } from './time.js';
 
 /** What a messaging channel needs to provide; the brain and the diary are the same for all of them. */
@@ -59,6 +59,7 @@ export async function handleInbound(m: Inbound, started = Date.now()): Promise<v
   const erased = effects.some((e) => e.type === 'erase');
   // DELETE wipes their usage rows and reviews too; this turn is then saved with no id at all.
   if (erased) await eraseTrail(who).catch((err) => console.error('erase trail failed:', (err as Error).message));
+  else if (m.channel === 'imessage' || m.channel === 'whatsapp') await notePeople([{ key: who, channel: m.channel }]).catch(() => {});
   await Promise.allSettled([
     saveTurn({
       // Real people's messages are health data: keep only what kind of turn it was and how fast, never the words.
