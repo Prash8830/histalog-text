@@ -1,7 +1,7 @@
 import { think } from '../lib/brain.js';
 import { demoDiary } from '../lib/demo.js';
 import { badgeText } from '../lib/nebius.js';
-import { saveTurn } from '../lib/store.js';
+import { saveReview, saveTurn } from '../lib/store.js';
 import { applyToSession, readSession } from '../lib/session.js';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type', 'Cache-Control': 'no-store' };
@@ -49,6 +49,7 @@ export async function POST(req: Request): Promise<Response> {
     who: 'web', inbound: '', outbound: '', intent: res.intent, latency_ms: latency,
     model: t?.model ?? null, llm_ms: t?.latencyMs ?? null, tokens_per_sec: t?.tokensPerSec ?? null, source: 'web',
   }).catch((e) => console.warn('saveTurn', e.message));
+  for (const e of res.effects) if (e.type === 'review') await saveReview({ source: 'web', who: null, rating: e.rating, body: e.body, show: e.show }).catch((err) => console.warn('saveReview', err.message));
   return Response.json({
     reply: res.reply,
     intent: res.intent,

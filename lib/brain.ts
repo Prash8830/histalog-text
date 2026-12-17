@@ -1,3 +1,4 @@
+import { readReviewText, REVIEW_ASK, thanks as reviewThanks } from './review.js';
 import { randomUUID } from 'node:crypto';
 import { analyze } from './engine/analyze.js';
 import { reportToken } from './token.js';
@@ -36,7 +37,9 @@ export type Effect =
   | { type: 'delete'; uid: string }
   | { type: 'texter'; patch: Partial<Texter> }
   | { type: 'erase' }
-  | { type: 'link'; diaryId: string };
+  | { type: 'link'; diaryId: string }
+  /** A review of HistaLog; saved without the diary, and on any channel, even before START. */
+  | { type: 'review'; rating: number | null; body: string; show: boolean };
 
 export interface BrainInput {
   text: string;
@@ -78,6 +81,7 @@ export const HELP = [
   '• “can I have avocado?”, or a menu: “risotto, salmon or pizza?”',
   '• “how’s today?”, “my triggers” or “my chart”',
   '• REMIND ON for a gentle check-in each evening',
+  '• REVIEW 5 + a few words to tell us what you think',
   'I keep score of your histamine bucket as you go and spot your personal triggers over time.',
   BUCKET_WHAT,
   'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
@@ -467,6 +471,12 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
   const t = ctx.texter;
   const consented = !!t?.consentAt && !t.stoppedAt;
 
+  const rev = readReviewText(text);
+  if (rev) {
+    if (rev.body.length < 3) return done(REVIEW_ASK, 'review_ask');
+    effects.push({ type: 'review', rating: rev.rating, body: rev.body, show: /ok to (share|quote)|you can (share|quote)/i.test(rev.body) });
+    return done(reviewThanks(rev), 'review');
+  }
   if (/^(start|join|begin|resume|unstop)$/.test(word)) {
     effects.push({ type: 'texter', patch: { consentAt: t?.consentAt ?? ctx.now.toISOString(), stoppedAt: null } });
     if (t?.consentAt && !t.stoppedAt) return done(`You’re all set 🙌 What have you eaten today?\n\n${HELP.split('\n').slice(2, 6).join('\n')}`, 'start');

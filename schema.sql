@@ -39,3 +39,17 @@ alter table public.texters add column if not exists last_nudge date;
 -- Hourly check-in run (Vercel Hobby allows only daily crons). <CRON_SECRET> is the value in .env.local / Vercel.
 -- create extension if not exists pg_cron; create extension if not exists pg_net;
 -- select cron.schedule('histalog-checkin', '0 * * * *', $$ select net.http_get(url := 'https://histalog-text.vercel.app/api/cron/checkin', headers := jsonb_build_object('Authorization', 'Bearer <CRON_SECRET>')) $$);
+
+-- Reviews of HistaLog from any channel: REVIEW by iMessage / WhatsApp / web tester, the website form, the app.
+-- who: hashed sender (u_xxxxxx) or a random browser/app id, never a phone number. show: the person agreed to have it quoted.
+create table if not exists public.reviews (
+  id      bigserial primary key,
+  at      timestamptz not null default now(),
+  source  text not null check (source in ('imessage', 'whatsapp', 'web', 'site', 'app')),
+  who     text,
+  rating  smallint check (rating between 1 and 5),
+  body    text not null check (char_length(body) between 3 and 1000),
+  show    boolean not null default false
+);
+create index if not exists reviews_at on public.reviews (at desc);
+alter table public.reviews enable row level security;

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { think, type Texter } from './brain.js';
 import { senderHash, trackShipmasUser } from './privacy.js';
-import { apply, claimEvent, diaryEntries, getTexter, redeemInvite, saveTurn } from './store.js';
+import { apply, claimEvent, diaryEntries, getTexter, redeemInvite, saveReview, saveTurn } from './store.js';
 import { addDays, localDate, tzFor } from './time.js';
 
 /** What a messaging channel needs to provide; the brain and the diary are the same for all of them. */
@@ -61,5 +61,7 @@ export async function handleInbound(m: Inbound, started = Date.now()): Promise<v
       model: telemetry?.model ?? null, llm_ms: telemetry?.latencyMs ?? null, tokens_per_sec: telemetry?.tokensPerSec ?? null, source: m.channel,
     }),
     tracked,
+    // Reviews are kept on any channel, even before START: the words and stars only, with the hashed sender, never the number.
+    ...effects.flatMap((e) => (e.type === 'review' ? [saveReview({ source: m.channel, who: `u_${hash.slice(0, 6)}`, rating: e.rating, body: e.body, show: e.show })] : [])),
   ]);
 }

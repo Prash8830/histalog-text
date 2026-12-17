@@ -40,6 +40,17 @@
   .me { margin-left:auto; background:#0B84FE; color:#fff; border-bottom-right-radius:6px; }
   .bot { background:#E9E9EB; color:#111; border-bottom-left-radius:6px; }
   section { margin-top:56px; }
+  .rv { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  form.rvf { display:flex; flex-direction:column; gap:10px; }
+  .stars { display:flex; gap:4px; }
+  .stars button { font-size:30px; line-height:1; background:none; border:0; cursor:pointer; color:#d4d0ea; padding:2px; }
+  .stars button[aria-pressed="true"] { color:#F5A524; }
+  textarea.rvt { font:inherit; padding:13px 15px; border-radius:14px; border:1px solid var(--line); min-height:96px; resize:vertical; }
+  .rvok { display:flex; gap:8px; align-items:center; font-size:14px; color:var(--muted); }
+  .quote { border-left:3px solid var(--primary); padding:6px 0 6px 12px; margin:10px 0; }
+  .quote small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+  @media (max-width:760px) { .rv { grid-template-columns:1fr; } }
+
   h2 { font-size:28px; letter-spacing:-.02em; margin:0 0 6px; }
   .sub { color:var(--muted); margin:0 0 20px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:20px; }
@@ -171,6 +182,30 @@ Your diary: tomato came before a flare 3 of 4 times.</div>
     </div>
   </section>
 
+  <section id="reviews">
+    <h2>Tell us what you think</h2>
+    <p class="sub">Reviews from every door count here: the form below, the app, or a text. On iMessage or WhatsApp, send <b>REVIEW 5</b> and a few words to <b>+1 310 270 1048</b>, e.g. “REVIEW 4 easy to log, wish it had recipes”.</p>
+    <div class="rv">
+      <div class="card">
+        <form class="rvf" id="rvf">
+          <div class="stars" id="stars" role="group" aria-label="Your rating, 1 to 5 stars">
+            <button type="button" data-v="1" aria-pressed="false" aria-label="1 star">★</button><button type="button" data-v="2" aria-pressed="false" aria-label="2 stars">★</button><button type="button" data-v="3" aria-pressed="false" aria-label="3 stars">★</button><button type="button" data-v="4" aria-pressed="false" aria-label="4 stars">★</button><button type="button" data-v="5" aria-pressed="false" aria-label="5 stars">★</button>
+          </div>
+          <label for="rvt" class="meta" style="margin:0">What worked, and what should we fix?</label>
+          <textarea class="rvt" id="rvt" maxlength="1000" required placeholder="It was easy to log lunch by text, but…"></textarea>
+          <label class="rvok"><input type="checkbox" id="rvok" style="flex:none"> OK to quote my words on this page (no name, no number)</label>
+          <button class="send" id="rvgo" style="padding:13px 18px">Send review</button>
+          <div class="meta" id="rvmsg" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="grid4" id="rvnums" style="grid-template-columns:1fr 1fr"><div class="num"><b>–</b><span>reviews</span></div><div class="num"><b>–</b><span>average stars</span></div></div>
+        <div class="meta" id="rvsrc" style="margin-top:8px"></div>
+        <div id="rvq"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="changes">
     <h2>Built with its testers</h2>
     <p class="sub">Shipped live from day one, then changed after every round of notes.</p>
@@ -293,6 +328,33 @@ async function loadTurns() {
   } catch { $('turns').innerHTML = '<div class="meta">Mirror unavailable right now.</div>'; }
 }
 loadTurns(); setInterval(loadTurns, 10000);
+let stars = 0;
+document.querySelectorAll('#stars button').forEach((b) => b.onclick = () => { stars = Number(b.dataset.v); document.querySelectorAll('#stars button').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.v) <= stars))); });
+const SRC = { imessage: 'iMessage', whatsapp: 'WhatsApp', web: 'web tester', site: 'this page', app: 'the app' };
+async function loadReviews() {
+  try {
+    const j = await (await fetch('/api/review', { cache: 'no-store' })).json();
+    if (j.error) return;
+    $('rvnums').innerHTML = `<div class="num"><b>${j.count}</b><span>${j.count === 1 ? 'review' : 'reviews'}</span></div><div class="num"><b>${j.avg ?? '–'}</b><span>average stars</span></div>`;
+    $('rvsrc').textContent = Object.keys(j.bySource).length ? 'From ' + Object.entries(j.bySource).map(([k, v]) => `${SRC[k] ?? k} ${v}`).join(' · ') : 'Be the first to leave one.';
+    $('rvq').innerHTML = j.quotes.map((q) => `<div class="quote">${q.rating ? '★'.repeat(q.rating) + ' ' : ''}${esc(q.body)}<small>via ${esc(SRC[q.source] ?? q.source)} · ${ago(q.at)}</small></div>`).join('');
+  } catch { /* numbers stay as dashes */ }
+}
+$('rvf').onsubmit = async (e) => {
+  e.preventDefault();
+  const body = $('rvt').value.trim();
+  if (body.length < 3) { $('rvmsg').textContent = 'Write a few words, please.'; return; }
+  $('rvgo').disabled = true; $('rvmsg').textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/review', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ body, rating: stars || null, show: $('rvok').checked, source: 'site' }) });
+    const j = await r.json();
+    $('rvmsg').textContent = j.reply || j.error || 'Thanks!';
+    if (r.ok) { $('rvt').value = ''; loadReviews(); }
+  } catch { $('rvmsg').textContent = 'Couldn’t send just now. Please try again.'; }
+  $('rvgo').disabled = false;
+};
+loadReviews();
+
 </script>
 <script src="https://app.merryshipmas.com/u.js" data-project="histalog-dc8491" defer></script>
 </body>

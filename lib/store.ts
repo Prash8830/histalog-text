@@ -178,3 +178,23 @@ export async function remindable(): Promise<(Texter & { tz: string | null; lastN
 export async function markNudged(senderHash: string, date: string): Promise<void> {
   await rest(`texters?sender_hash=eq.${encodeURIComponent(senderHash)}`, { method: 'PATCH', body: JSON.stringify({ last_nudge: date }), prefer: 'return=minimal' });
 }
+
+export interface ReviewRow { source: 'imessage' | 'whatsapp' | 'web' | 'site' | 'app'; who: string | null; rating: number | null; body: string; show: boolean }
+
+export async function saveReview(r: ReviewRow): Promise<void> {
+  await rest('reviews', { method: 'POST', body: JSON.stringify(r), prefer: 'return=minimal' });
+}
+
+/** Count, average stars, by channel, and the newest few that people agreed to have quoted. */
+export async function reviewStats(): Promise<{ count: number; avg: number | null; bySource: Record<string, number>; quotes: { rating: number | null; body: string; source: string; at: string }[] }> {
+  const rows: any[] = (await rest('reviews?select=at,source,rating,body,show&order=at.desc&limit=1000')) ?? [];
+  const rated = rows.filter((r) => r.rating != null);
+  const bySource: Record<string, number> = {};
+  for (const r of rows) bySource[r.source] = (bySource[r.source] ?? 0) + 1;
+  return {
+    count: rows.length,
+    avg: rated.length ? Math.round((rated.reduce((a, r) => a + r.rating, 0) / rated.length) * 10) / 10 : null,
+    bySource,
+    quotes: rows.filter((r) => r.show).slice(0, 6).map((r) => ({ rating: r.rating, body: String(r.body).replace(/\b(ok to (share|quote)|you can (share|quote))\b[.!]?/gi, '').trim(), source: r.source, at: r.at })),
+  };
+}
