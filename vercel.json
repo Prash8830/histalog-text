@@ -19,5 +19,11 @@
   ],
   "regions": [
     "dub1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/feedback",
+      "schedule": "0 7 * * *"
+    }
   ]
 }

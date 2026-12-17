@@ -1,4 +1,4 @@
-import { readReviewText, REVIEW_ASK, thanks as reviewThanks } from './review.js';
+import { readReviewText, REVIEW_ASK, splitRating, thanks as reviewThanks } from './review.js';
 import { randomUUID } from 'node:crypto';
 import { analyze } from './engine/analyze.js';
 import { reportToken } from './token.js';
@@ -30,6 +30,10 @@ export interface Texter {
   triggers: string[];
   /** Local hour for the opt-in evening check-in; null = off. */
   remindHour?: number | null;
+  /** When we last asked for a review (once, after a few logs). */
+  reviewAskedAt?: string | null;
+  /** After a bare REVIEW, the next plain message (until this time) is taken as the review. */
+  reviewWaitUntil?: string | null;
 }
 
 export type Effect =
@@ -81,7 +85,7 @@ export const HELP = [
   '• “can I have avocado?”, or a menu: “risotto, salmon or pizza?”',
   '• “how’s today?”, “my triggers” or “my chart”',
   '• REMIND ON for a gentle check-in each evening',
-  '• REVIEW 5 + a few words to tell us what you think',
+  '• REVIEW + a few words to tell us what you think',
   'I keep score of your histamine bucket as you go and spot your personal triggers over time.',
   BUCKET_WHAT,
   'UNDO removes the last log. LINK + code syncs with the HistaLog app. STOP pauses, DELETE erases everything. Not medical advice.',
@@ -463,7 +467,43 @@ const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1
 
 // ---------- entry point ----------
 
+/** Reply to a "REVIEW" on its own: wait a little for the review as a plain message. */
+export const REVIEW_WAIT = '⭐ Thank you! Just reply with what you think: a score from 1 to 5 if you like, then a few words, e.g. “4 love the replies, wish it had recipes”. Add “ok to share” if we can quote you (never your name or number).';
+export const REVIEW_NUDGE = '💬 Quick favour: how is HistaLog working for you? Reply REVIEW and a few words, e.g. “REVIEW 5 so easy, wish it had recipes”. We read every one.';
+const COMMAND = /^(start|join|begin|resume|stop|pause|cancel|end|quit|delete|erase|help|menu|undo|link|remind|review|feedback|rate|bucket|report|forget)\b/;
+
+/** Reviews made easy by text: a bare REVIEW waits for a plain reply, and after a few logs we ask once. */
 export async function think(ctx: BrainInput): Promise<BrainResult> {
+  const t = ctx.texter;
+  const text = ctx.text.trim().slice(0, 1000);
+  const word = text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+  const now = ctx.now.toISOString();
+  if (t?.consentAt && !t.stoppedAt) {
+    // "REVIEW" on its own → "just reply with what you think".
+    if (/^(review|feedback|rate|rating)$/.test(word)) {
+      return { reply: REVIEW_WAIT, intent: 'review_ask', telemetry: null, effects: [{ type: 'texter', patch: { reviewWaitUntil: new Date(ctx.now.getTime() + 30 * 60000).toISOString() } }] };
+    }
+    // The reply to that.
+    if (t.reviewWaitUntil && t.reviewWaitUntil > now && !COMMAND.test(word) && text.length >= 3) {
+      const r = splitRating(text);
+      if (r.body.length >= 3) {
+        return {
+          reply: reviewThanks(r), intent: 'review', telemetry: null,
+          effects: [{ type: 'review', rating: r.rating, body: r.body, show: /ok to (share|quote)|you can (share|quote)/i.test(r.body) }, { type: 'texter', patch: { reviewWaitUntil: null } }],
+        };
+      }
+    }
+  }
+  const res = await thinkCore(ctx);
+  // Once, after someone has logged a few things: ask how it's going.
+  if (t?.consentAt && !t.stoppedAt && !t.reviewAskedAt && ctx.entries.length >= 4 && res.effects.some((e) => e.type === 'put')) {
+    res.reply = `${res.reply}\n\n${REVIEW_NUDGE}`;
+    res.effects.push({ type: 'texter', patch: { reviewAskedAt: now } });
+  }
+  return res;
+}
+
+async function thinkCore(ctx: BrainInput): Promise<BrainResult> {
   const text = ctx.text.trim().slice(0, 1000);
   const word = text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
   const effects: Effect[] = [];

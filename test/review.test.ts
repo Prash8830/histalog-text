@@ -36,3 +36,18 @@ test('DELETE MY ACCOUNT (and similar) erases, even before START', async () => {
   const keep = await think(ctx('deleted the last log by mistake') as any);
   assert.notEqual(keep.intent, 'delete');
 });
+
+test('texting: bare REVIEW waits, and the next plain reply is saved as the review', async () => {
+  const now = new Date('2026-12-17T12:00:00Z');
+  const texter: any = { senderHash: 'abc', chatId: null, diaryId: 'd', linked: false, consentAt: '2026-12-10T00:00:00Z', stoppedAt: null, triggers: [] };
+  const ask = await think({ ...ctx('review'), texter } as any);
+  assert.equal(ask.intent, 'review_ask');
+  const wait = (ask.effects[0] as any).patch.reviewWaitUntil;
+  assert.ok(wait > now.toISOString());
+  const reply = await think({ ...ctx('4 love the replies, wish it had recipes'), texter: { ...texter, reviewWaitUntil: wait } } as any);
+  assert.equal(reply.intent, 'review');
+  assert.deepEqual(reply.effects[0], { type: 'review', rating: 4, body: 'love the replies, wish it had recipes', show: false });
+  // A command inside the window is still a command.
+  const stop = await think({ ...ctx('STOP'), texter: { ...texter, reviewWaitUntil: wait } } as any);
+  assert.equal(stop.intent, 'stop');
+});

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { think, type Texter } from './brain.js';
 import { senderHash, trackShipmasUser } from './privacy.js';
+import { processReview } from './feedback.js';
 import { apply, claimEvent, diaryEntries, getTexter, redeemInvite, eraseTrail, saveReview, saveTurn } from './store.js';
 import { addDays, localDate, tzFor } from './time.js';
 
@@ -66,6 +67,6 @@ export async function handleInbound(m: Inbound, started = Date.now()): Promise<v
     }),
     tracked,
     // Reviews are kept on any channel, even before START: the words and stars only, with the hashed sender, never the number.
-    ...effects.flatMap((e) => (e.type === 'review' ? [saveReview({ source: m.channel, who, rating: e.rating, body: e.body, show: e.show })] : [])),
+    ...effects.flatMap((e) => (e.type === 'review' ? [saveReview({ source: m.channel, who, rating: e.rating, body: e.body, show: e.show }).then(processReview)] : [])),
   ]);
 }

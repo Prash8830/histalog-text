@@ -55,3 +55,11 @@ create index if not exists reviews_at on public.reviews (at desc);
 alter table public.reviews enable row level security;
 grant select, insert, delete on public.reviews to service_role;
 grant usage, select on sequence public.reviews_id_seq to service_role;
+
+-- Review type, the AI reviewer's notes, when it was emailed; texting review nudge and "reply with your review" window.
+alter table public.reviews add column if not exists kind text check (kind in ('fix','idea','love'));
+alter table public.reviews add column if not exists ai jsonb;
+alter table public.reviews add column if not exists emailed_at timestamptz;
+grant update on public.reviews to service_role;
+alter table public.texters add column if not exists review_asked_at timestamptz;
+alter table public.texters add column if not exists review_wait_until timestamptz;

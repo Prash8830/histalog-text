@@ -1,4 +1,7 @@
+import { processReview } from '../lib/feedback.js';
 import { reviewStats, saveReview } from '../lib/store.js';
+
+export const maxDuration = 30;
 
 /** Reviews from the website form and the HistaLog app. Texts use "REVIEW 5 …" and land in the same table. */
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type', 'Cache-Control': 'no-store' };
@@ -37,11 +40,15 @@ export async function POST(req: Request): Promise<Response> {
   const rating = Number.isInteger(r) && r >= 1 && r <= 5 ? r : null;
   const source = b.source === 'app' ? 'app' : 'site';
   const who = typeof b.who === 'string' && /^[a-z0-9_-]{6,64}$/i.test(b.who) ? b.who : null;
+  const kind = ['fix', 'idea', 'love'].includes(b.kind) ? b.kind : null;
+  let saved;
   try {
-    await saveReview({ source, who, rating, body, show: b.show === true });
+    saved = await saveReview({ source, who, rating, body, show: b.show === true, kind });
   } catch (e) {
     console.error('saveReview', (e as Error).message);
     return Response.json({ error: 'Couldn’t save it just now. Please try again in a minute.' }, { status: 503, headers: CORS });
   }
+  // The feedback agent reads it and emails the team; the person doesn't wait long for it.
+  await Promise.race([processReview(saved), new Promise((r) => setTimeout(r, 9000))]);
   return Response.json({ ok: true, reply: `🙏 Thank you${rating ? ` for the ${rating}/5` : ''}! We read every review.` }, { headers: CORS });
 }

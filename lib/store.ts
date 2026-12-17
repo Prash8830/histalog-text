@@ -4,7 +4,7 @@ import type { DiaryEntry, Effect, Texter } from './brain.js';
 const url = () => (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const key = () => process.env.SUPABASE_SERVICE_KEY || '';
 
-async function rest(path: string, init: RequestInit & { prefer?: string } = {}): Promise<any> {
+export async function rest(path: string, init: RequestInit & { prefer?: string } = {}): Promise<any> {
   const res = await fetch(`${url()}/rest/v1/${path}`, {
     ...init,
     headers: {
@@ -22,6 +22,7 @@ async function rest(path: string, init: RequestInit & { prefer?: string } = {}):
 const fromRow = (r: any): Texter => ({
   senderHash: r.sender_hash, chatId: r.chat_id, diaryId: r.diary_id, linked: r.linked,
   consentAt: r.consent_at, stoppedAt: r.stopped_at, triggers: r.triggers ?? [], remindHour: r.remind_hour ?? null,
+  reviewAskedAt: r.review_asked_at ?? null, reviewWaitUntil: r.review_wait_until ?? null,
 });
 
 export async function getTexter(senderHash: string): Promise<Texter | null> {
@@ -93,6 +94,7 @@ export async function apply(texter: Texter, effects: Effect[], extra: { chatId: 
       sender_hash: t.senderHash, chat_id: t.chatId, diary_id: t.diaryId, linked: t.linked,
       consent_at: t.consentAt, stopped_at: t.stoppedAt, triggers: t.triggers, last_at: now,
       ...(t.remindHour !== undefined ? { remind_hour: t.remindHour } : {}), ...(extra.tz ? { tz: extra.tz } : {}),
+      ...(t.reviewAskedAt !== undefined ? { review_asked_at: t.reviewAskedAt } : {}), ...(t.reviewWaitUntil !== undefined ? { review_wait_until: t.reviewWaitUntil } : {}),
     }),
   });
 }
@@ -188,10 +190,12 @@ export async function eraseTrail(who: string): Promise<void> {
   ]);
 }
 
-export interface ReviewRow { source: 'imessage' | 'whatsapp' | 'web' | 'site' | 'app'; who: string | null; rating: number | null; body: string; show: boolean }
+export interface ReviewRow { source: 'imessage' | 'whatsapp' | 'web' | 'site' | 'app'; who: string | null; rating: number | null; body: string; show: boolean; kind?: 'fix' | 'idea' | 'love' | null }
 
-export async function saveReview(r: ReviewRow): Promise<void> {
-  await rest('reviews', { method: 'POST', body: JSON.stringify(r), prefer: 'return=minimal' });
+/** Saves a review and hands back its row (id included), for the feedback agent. */
+export async function saveReview(r: ReviewRow): Promise<{ id: number; source: string; rating: number | null; body: string; show: boolean; kind: string | null }> {
+  const rows = await rest('reviews', { method: 'POST', body: JSON.stringify(r), prefer: 'return=representation' });
+  return rows[0];
 }
 
 /** Count, average stars, by channel, and the newest few that people agreed to have quoted. */
