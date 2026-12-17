@@ -53,3 +53,5 @@ create table if not exists public.reviews (
 );
 create index if not exists reviews_at on public.reviews (at desc);
 alter table public.reviews enable row level security;
+grant select, insert, delete on public.reviews to service_role;
+grant usage, select on sequence public.reviews_id_seq to service_role;

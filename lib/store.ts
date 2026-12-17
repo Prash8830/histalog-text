@@ -195,6 +195,6 @@ export async function reviewStats(): Promise<{ count: number; avg: number | null
     count: rows.length,
     avg: rated.length ? Math.round((rated.reduce((a, r) => a + r.rating, 0) / rated.length) * 10) / 10 : null,
     bySource,
-    quotes: rows.filter((r) => r.show).slice(0, 6).map((r) => ({ rating: r.rating, body: String(r.body).replace(/\b(ok to (share|quote)|you can (share|quote))\b[.!]?/gi, '').trim(), source: r.source, at: r.at })),
+    quotes: rows.filter((r) => r.show).slice(0, 6).map((r) => ({ rating: r.rating, body: String(r.body).replace(/\b(ok to (share|quote)|you can (share|quote))\b[.!]?/gi, '').trim().replace(/[\s,;:–-]+$/, ''), source: r.source, at: r.at })),
   };
 }
