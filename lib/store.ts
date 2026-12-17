@@ -106,7 +106,7 @@ export async function redeemInvite(code: string): Promise<string | null> {
 }
 
 export interface TurnRow {
-  who: string; inbound: string; outbound: string; intent: string; latency_ms: number;
+  who: string | null; inbound: string; outbound: string; intent: string; latency_ms: number;
   model: string | null; llm_ms: number | null; tokens_per_sec: number | null; source: 'imessage' | 'whatsapp' | 'web';
 }
 
@@ -177,6 +177,15 @@ export async function remindable(): Promise<(Texter & { tz: string | null; lastN
 
 export async function markNudged(senderHash: string, date: string): Promise<void> {
   await rest(`texters?sender_hash=eq.${encodeURIComponent(senderHash)}`, { method: 'PATCH', body: JSON.stringify({ last_nudge: date }), prefer: 'return=minimal' });
+}
+
+/** DELETE by text: also erase this person's usage rows and reviews (tagged with their hashed id), so nothing stays linked to them. */
+export async function eraseTrail(who: string): Promise<void> {
+  const w = encodeURIComponent(who);
+  await Promise.all([
+    rest(`text_turns?who=eq.${w}`, { method: 'DELETE', prefer: 'return=minimal' }),
+    rest(`reviews?who=eq.${w}`, { method: 'DELETE', prefer: 'return=minimal' }),
+  ]);
 }
 
 export interface ReviewRow { source: 'imessage' | 'whatsapp' | 'web' | 'site' | 'app'; who: string | null; rating: number | null; body: string; show: boolean }

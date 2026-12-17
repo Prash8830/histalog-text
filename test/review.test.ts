@@ -26,3 +26,13 @@ test('REVIEW works before START and never calls the model', async () => {
   assert.equal(ask.intent, 'review_ask');
   assert.equal(ask.effects.length, 0);
 });
+
+test('DELETE MY ACCOUNT (and similar) erases, even before START', async () => {
+  for (const msg of ['DELETE MY ACCOUNT.', 'delete', 'Delete my data', 'forget me', 'remove my account']) {
+    const r = await think(ctx(msg) as any);
+    assert.equal(r.intent, 'delete', msg);
+    assert.ok(r.effects.some((e: any) => e.type === 'erase'), msg);
+  }
+  const keep = await think(ctx('deleted the last log by mistake') as any);
+  assert.notEqual(keep.intent, 'delete');
+});

@@ -486,11 +486,11 @@ export async function think(ctx: BrainInput): Promise<BrainResult> {
     effects.push({ type: 'texter', patch: { stoppedAt: ctx.now.toISOString() } });
     return done('Paused. I won’t message you or save anything. Your diary is kept. Text START to carry on, or DELETE to erase it.', 'stop');
   }
-  if (/^(delete|erase|delete everything|delete my data|forget me)$/.test(word)) {
+  if (/^(delete|erase|delete everything|delete my (data|account|diary|info|information)|delete account|delete me|erase me|remove me|remove my (data|account)|forget me)[.!]*$/.test(word)) {
     effects.push({ type: 'erase' });
     return done(t?.linked
-      ? 'Done. I’ve forgotten your number. Logs already synced to your HistaLog app stay there; delete them in the app if you want. Text START to begin again.'
-      : 'Done. Your diary and your number are erased. Text START if you ever want to begin again.', 'delete');
+      ? 'Done. I’ve forgotten your number, your reviews and your usage history. Logs already synced to your HistaLog app stay there; delete them in the app if you want. Text START to begin again.'
+      : 'Done. Your diary, your number, your reviews and your usage history are erased. Text START if you ever want to begin again.', 'delete');
   }
   // LINK + code from the app's "Connect iMessage" card. Checked before consent: sending a code made in
   // the app is a clear yes, so a first-time texter is signed up and linked in one go.
