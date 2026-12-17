@@ -105,6 +105,9 @@
   .log time { color:var(--muted); font-size:13px; padding-top:2px; }
   .log em { font-style:normal; color:var(--green); font-weight:600; }
   @media (max-width:760px) { .grid4 { grid-template-columns:repeat(2,1fr); } }
+  .rate { margin-left:8px; }
+  .rate button { font:inherit; font-size:12px; margin:2px 3px; padding:2px 8px; border-radius:999px; border:1px solid rgb(127 127 127 / 35%); background:transparent; color:inherit; cursor:pointer; }
+  .rate button[aria-pressed="true"] { background:#7B6CF6; color:#fff; border-color:#7B6CF6; }
 </style>
 </head>
 <body>
@@ -122,6 +125,7 @@
       <a class="cta2" href="#try">Or try it right here in your browser ↓</a>
       <a class="cta2" href="/foods.html">Can I eat it? Check 268 foods →</a>
       <div class="under">Opens Messages to <b>+1 (310) 270-1048</b> with START filled in. Text STOP any time.<br>On Android? Use the <a href="https://histalog.vercel.app">HistaLog web app</a> or try the box below.</div>
+      <div class="under" style="opacity:.8;margin-top:6px">ⓘ For information only, not medical advice. Food tolerance varies from person to person: check diet changes with your doctor or dietitian.</div>
       <div class="qr"><img src="/qr.svg" alt="QR code that opens a text to HistaLog"><p>On a computer? Scan with your iPhone camera to start the chat.</p></div>
     </div>
     <div class="phone" aria-label="Example conversation">
@@ -306,7 +310,7 @@ async function ask() {
     const r = await fetch('/api/brain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, session }) });
     const j = await r.json();
     if (j.session) { session = j.session; showSession(); }
-    $('pending').outerHTML = `<div class="bubble bot">${esc(j.reply || j.error)}</div><div class="meta">${j.latency_ms ? `replied in ${j.latency_ms} ms ` : ''}${badge(j.nebius)}</div>`;
+    $('pending').outerHTML = `<div class="bubble bot">${esc(j.reply || j.error)}</div><div class="meta">${j.latency_ms ? `replied in ${j.latency_ms} ms ` : ''}${badge(j.nebius)}${j.reply ? ` <span class="rate" data-q="${esc(text)}" data-a="${esc(j.reply)}">Helpful? <button type="button" data-v="up" aria-label="Helpful">👍</button><button type="button" data-v="down" aria-label="Not helpful">👎</button></span>` : ''}</div>`;
     save();
     loadTurns();
   } catch (e) {
@@ -315,6 +319,19 @@ async function ask() {
   $('go').disabled = false; chat.scrollTop = chat.scrollHeight;
 }
 $('f').onsubmit = (e) => { e.preventDefault(); ask(); };
+const REASONS = [['inaccurate', 'Inaccurate'], ['irrelevant', 'Not relevant'], ['incomplete', 'Incomplete'], ['unclear', 'Poorly explained']];
+async function rate(box, vote, reasons) {
+  box.textContent = vote === 'up' ? 'Thanks, glad it helped.' : 'Thanks, we’ll use this to improve answers.';
+  try { await fetch('/api/ai-feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ vote, reasons, question: box.dataset.q, answer: box.dataset.a, source: 'site' }) }); } catch {}
+  save();
+}
+$('chat').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); const box = e.target.closest('.rate'); if (!b || !box) return;
+  if (b.dataset.v === 'up') return rate(box, 'up', []);
+  if (b.dataset.v === 'down') { box.innerHTML = 'What was wrong? ' + REASONS.map(([k, l]) => `<button type="button" data-r="${k}" aria-pressed="false">${l}</button>`).join('') + '<button type="button" data-send="1"><b>Send</b></button> <small>Sends the question and answer, no name.</small>'; return; }
+  if (b.dataset.r) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); return; }
+  if (b.dataset.send) rate(box, 'down', [...box.querySelectorAll('[data-r][aria-pressed="true"]')].map((x) => x.dataset.r));
+});
 showSession(); $('reset').hidden = !session;
 
 async function loadTurns() {

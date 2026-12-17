@@ -44,3 +44,18 @@ test('works on the real food list the app uses', () => {
   assert.equal(filteredFoods(data.foods, 'avocado', 'all', 'all')[0].level, 'high');
   assert.ok(filteredFoods(data.foods, '', 'dairy', 'low').every((f: { cat: string; level: string }) => f.cat === 'dairy' && f.level === 'low'));
 });
+
+test('real list: other names, singulars and Indian names find the right food', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/foods.json', import.meta.url), 'utf8'));
+  const top = (q: string) => filteredFoods(data.foods, q, 'all', 'all')[0]?.name;
+  const cases: [string, string][] = [
+    ['lemon', 'Lemon'], ['lemon juice', 'Lemon'], ['nimbu', 'Lemon'], ['haldi', 'Turmeric'], ['jeera', 'Cumin'], ['roti', 'Roti'],
+    ['idli', 'Idli'], ['poha', 'Poha (flattened rice)'], ['bhindi', 'Okra'], ['capsicum', 'Bell pepper'], ['zucchini', 'Courgette'],
+    ['blueberry', 'Blueberries'], ['jaggery', 'Jaggery'], ['coconut water', 'Coconut water'], ['dahi', 'Yogurt'], ['methi', 'Fenugreek leaves'],
+  ];
+  for (const [q, want] of cases) assert.equal(top(q), want, q);
+  assert.equal(top('tamarind'), 'Tamarind');
+  assert.ok(!filteredFoods(data.foods, 'tamarind', 'all', 'all').some((f: { name: string }) => f.name === 'Tamari'));
+  assert.equal(data.foods.find((f: { name: string }) => f.name === 'Lemon').level, 'trigger');
+  assert.equal(filteredFoods(data.foods, 'dragon fruit', 'all', 'all').length, 0);
+});

@@ -51,7 +51,7 @@ const TABLE: Record<Exclude<HistamineClass, 'low'>, string[]> = {
 const LOW_FIRST = [
   'cottage cheese', 'cream cheese', 'mozzarella', 'burrata', 'ricotta', 'mascarpone', 'paneer', 'fresh cheese', 'quark',
   'herbal tea', 'peppermint tea', 'chamomile tea', 'chamomile', 'rooibos tea', 'rooibos', 'ginger tea', 'fennel tea', 'decaf',
-  'olive oil', 'fresh fish', 'fresh chicken', 'egg yolk', 'coconut', 'butter', 'ghee', 'rice', 'oat', 'quinoa', 'potato',
+  'olive oil', 'mustard oil', 'fresh fish', 'fresh chicken', 'egg yolk', 'coconut', 'butter', 'ghee', 'rice', 'oat', 'quinoa', 'potato',
   'sweet potato', 'courgette', 'zucchini', 'cucumber', 'carrot', 'broccoli', 'cauliflower', 'lettuce', 'apple', 'pear', 'blueberr', 'melon', 'watermelon',
 ];
 
@@ -69,6 +69,7 @@ const DISHES: Record<string, string[]> = {
   korma: ['yogurt', 'cashew'], biryani: ['yogurt', 'garam masala'], 'pav bhaji': ['tomato', 'bread'], 'chole bhature': ['chickpea', 'tomato'],
   'rajma chawal': ['rajma', 'tomato'], 'palak paneer': ['spinach'], palak: ['spinach'], sambar: ['dal', 'tomato'], rasam: ['tomato', 'tamarind'],
   raita: ['yogurt'], kadhi: ['yogurt'], uttapam: ['dosa'], pakora: ['chickpea'], bhaji: ['chickpea'], samosa: ['pea', 'pastry'],
+  khichdi: ['rice', 'dal'], khichri: ['rice', 'dal'], chole: ['chickpea', 'tomato'], 'chana masala': ['chickpea', 'tomato'], 'paneer bhurji': ['paneer'],
   shakshuka: ['tomato'], ketchup: ['tomato', 'vinegar'], salsa: ['tomato', 'chilli'], guacamole: ['avocado', 'lime'],
   'caesar salad': ['parmesan', 'anchovy'], 'greek salad': ['feta', 'tomato', 'olive'],
   smoothie: ['banana', 'strawberr'], 'hot chocolate': ['chocolate'], brownie: ['chocolate'], tiramisu: ['coffee', 'cocoa'],

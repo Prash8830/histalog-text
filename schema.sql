@@ -75,3 +75,19 @@ create table if not exists public.people_seen (
 alter table public.people_seen enable row level security;
 grant select, insert, update on public.people_seen to service_role;
 grant usage, select on sequence public.people_seen_id_seq to service_role;
+
+-- 👍 / 👎 on AI answers. No name, number or id: only the vote, reasons, comment and the scrubbed question/answer.
+create table if not exists public.ai_feedback (
+  id bigint generated always as identity primary key,
+  at timestamptz not null default now(),
+  vote text not null check (vote in ('up', 'down')),
+  reasons text[] not null default '{}',
+  comment text,
+  question text not null,
+  answer text not null,
+  source text not null default 'app',
+  topic text
+);
+alter table public.ai_feedback enable row level security;
+grant select, insert on public.ai_feedback to service_role;
+grant usage, select on sequence public.ai_feedback_id_seq to service_role;

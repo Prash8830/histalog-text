@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HistaLog · AI answer feedback</title>
+<style>
+  :root { color-scheme: light; --ink:#1E1B4B; --muted:#6B7A99; --line:#E6E3F5; --brand:#7B6CF6; }
+  body { font:15px/1.5 system-ui, -apple-system, sans-serif; margin:0; background:#F7F5FF; color:var(--ink); }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:24px 0 8px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+  .nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .num b { display:block; font-size:26px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; }
+  input, select, button { font:inherit; padding:8px 12px; border-radius:10px; border:1px solid var(--line); }
+  button { background:var(--brand); color:#fff; border:0; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .bar { height:8px; border-radius:4px; background:#F2546B; }
+  pre { white-space:pre-wrap; font:inherit; margin:0; }
+  .warn { background:#FFF7E6; border-color:#FFE2A8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI answer feedback</h1>
+  <p class="muted">👍/👎 on answers in the app and on the website. No names or ids are stored; contact details are stripped from questions.</p>
+  <form id="f">
+    <input id="key" type="password" placeholder="Admin key" autocomplete="current-password" required>
+    <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+    <button>Load</button>
+  </form>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const LABEL = { inaccurate: 'Inaccurate information', irrelevant: 'Irrelevant response', incomplete: 'Incomplete information', unclear: 'Poor explanation' };
+try { $('key').value = sessionStorage.getItem('hl_admin') || ''; } catch {}
+$('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const key = $('key').value.trim();
+  try { sessionStorage.setItem('hl_admin', key); } catch {}
+  $('out').innerHTML = '<p class="muted">Loading and analysing…</p>';
+  const r = await fetch(`/api/admin/ai-feedback?days=${$('days').value}`, { headers: { authorization: `Bearer ${key}` } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { $('out').innerHTML = `<div class="card warn">${esc(j.error || r.status)}</div>`; return; }
+  const max = Math.max(1, ...Object.values(j.reasons));
+  $('out').innerHTML = `
+    <div class="card nums">
+      <div class="num"><b>${j.total}</b>ratings</div><div class="num"><b>${j.up}</b>👍 helpful</div>
+      <div class="num"><b>${j.down}</b>👎 not helpful</div><div class="num"><b>${j.helpful ?? '–'}${j.helpful == null ? '' : '%'}</b>helpful rate</div>
+    </div>
+    <h2>Why answers missed</h2>
+    <div class="card"><table>${Object.keys(LABEL).map((k) => `<tr><td>${LABEL[k]}</td><td style="width:50%"><div class="bar" style="width:${((j.reasons[k] || 0) / max) * 100}%"></div></td><td>${j.reasons[k] || 0}</td></tr>`).join('')}</table></div>
+    <h2>By topic</h2>
+    <div class="card"><table><tr><th>Topic</th><th>Ratings</th><th>👎</th><th>Helpful</th></tr>${j.topics.map((t) => `<tr><td>${esc(t.topic)}</td><td>${t.total}</td><td>${t.down}</td><td>${Math.round(((t.total - t.down) / t.total) * 100)}%</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No ratings yet.</td></tr>'}</table></div>
+    <h2>Analysis</h2>
+    <div class="card warn"><p class="muted" style="margin-top:0">Feedback is people’s opinion, not verified medical information. Check any disputed health fact against published sources before changing answers.</p><pre>${esc(j.analysis || 'No thumbs-down yet, so nothing to analyse.')}</pre></div>
+    <h2>Latest thumbs-down</h2>
+    ${j.recent.map((x) => `<div class="card"><div class="muted">${new Date(x.at).toLocaleString()} · ${esc(x.topic)} · ${x.reasons.map((k) => LABEL[k] || k).join(', ') || 'no reason given'}</div>${x.comment ? `<p><b>Comment:</b> ${esc(x.comment)}</p>` : ''}<p><b>Q:</b> ${esc(x.question)}</p><p class="muted"><b>A:</b> ${esc(x.answer)}</p></div>`).join('') || '<p class="muted">None.</p>'}`;
+};
+</script>
+</body>
+</html>
