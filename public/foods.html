@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Built with Shelled (shelled://bc9d3125), 17 Dec 2026. Additions by hand: share tags, autofocus, desktop text line, event user counter. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can I eat it? Search 268 foods and see how high in histamine each one usually is. Free, from HistaLog.">
+  <meta property="og:title" content="Can I eat it? Low-histamine food checker">
+  <meta property="og:description" content="Search 268 foods and see how high in histamine each one usually is. Then text HistaLog to track how you react.">
+  <meta property="og:image" content="https://histalog-text.vercel.app/icon.png">
+  <meta property="og:url" content="https://histalog-text.vercel.app/foods.html">
+  <link rel="icon" href="favicon.png">
+  <title>Can I eat it? Low-histamine food checker · HistaLog</title>
+  <style>
+    :root { color-scheme: dark; --navy:#0B1020; --panel:#121a2d; --panel-2:#18233b; --line:#2b3853; --muted:#9aa7bf; --text:#f4f7fb; --teal:#22A88F; --amber:#D9822B; --red:#C7354B; --focus:#8ce8d3; }
+    * { box-sizing:border-box; }
+    html { background:var(--navy); }
+    body { margin:0; min-width:320px; color:var(--text); background:radial-gradient(circle at 80% -10%, #1a3150 0, var(--navy) 38rem); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.5; }
+    button, input { font:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    .shell { width:min(100% - 2rem, 70rem); margin:0 auto; }
+    header { padding:1.5rem 0 2rem; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:3rem; }
+    .brand { color:var(--text); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-decoration:none; text-transform:uppercase; }
+    .brand span { color:var(--teal); }
+    .kicker { margin:0 0 .7rem; color:var(--teal); font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { max-width:11ch; margin:0; font-size:clamp(2.8rem, 12vw, 6.3rem); letter-spacing:-.07em; line-height:.92; }
+    .intro { max-width:37rem; margin:1.35rem 0 0; color:var(--muted); font-size:1.05rem; }
+    .checker { margin-top:1.8rem; padding:1rem; border:1px solid var(--line); border-radius:1.15rem; background:rgb(18 26 45 / 86%); box-shadow:0 1rem 3rem rgb(0 0 0 / 20%); }
+    .search-wrap { position:relative; }
+    .search-icon { position:absolute; top:50%; left:1rem; color:var(--muted); transform:translateY(-50%); pointer-events:none; }
+    #search { width:100%; min-height:3.2rem; padding:.8rem 1rem .8rem 2.9rem; border:1px solid #40506f; border-radius:.75rem; color:var(--text); background:#0d1528; font-size:1rem; }
+    #search::placeholder { color:#73819b; }
+    .filter-group { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:1rem; }
+    .filter-label { width:100%; color:var(--muted); font-size:.76rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    .chip { padding:.42rem .78rem; border:1px solid var(--line); border-radius:99px; color:#cbd5e7; background:transparent; cursor:pointer; font-size:.88rem; transition:background .18s, border-color .18s, transform .18s; }
+    .chip:hover { border-color:#7183a8; transform:translateY(-1px); }
+    .chip[aria-pressed="true"] { border-color:var(--teal); color:#061a18; background:var(--teal); font-weight:750; }
+    .status-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1.25rem 0 .85rem; }
+    .count { margin:0; color:var(--muted); font-size:.9rem; }
+    .copy { border:0; color:var(--focus); background:transparent; cursor:pointer; font-size:.88rem; font-weight:750; }
+    .copy[data-copied="true"] { color:var(--teal); }
+    .notice { margin:0 0 1rem; padding:.8rem 1rem; border-left:3px solid var(--amber); color:#f4cf9f; background:rgb(217 130 43 / 12%); }
+    .notice[hidden] { display:none; }
+    .results { display:grid; gap:.65rem; padding:0; margin:0; list-style:none; }
+    .food-row { border:1px solid var(--line); border-radius:.85rem; background:#111a2e; overflow:hidden; }
+    .food-summary { display:flex; align-items:center; gap:.8rem; width:100%; padding:1rem; border:0; color:var(--text); background:transparent; text-align:left; cursor:pointer; }
+    .food-summary:hover { background:var(--panel-2); }
+    .food-summary::after { margin-left:auto; color:var(--muted); content:'+'; font-size:1.35rem; font-weight:300; }
+    details[open] .food-summary::after { content:'−'; }
+    .food-name { min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:1rem; font-weight:760; }
+    .level { flex:none; padding:.2rem .5rem; border-radius:.35rem; font-size:.68rem; font-weight:850; letter-spacing:.05em; text-transform:uppercase; }
+    .level-low { color:#8ef0d8; background:rgb(34 168 143 / 18%); }
+    .level-moderate { color:#ffd09b; background:rgb(217 130 43 / 18%); }
+    .level-high { color:#ffacb9; background:rgb(199 53 75 / 18%); }
+    .why { padding:0 1rem 1rem 1rem; color:var(--muted); font-size:.9rem; }
+    .why strong { color:#d7e0f0; }
+    .details { padding:0 1rem 1rem; border-top:1px solid var(--line); }
+    .details ul { margin:.8rem 0 1rem; padding-left:1.2rem; color:#c1ccdf; font-size:.9rem; }
+    .ask { display:inline-flex; padding:.55rem .75rem; border:1px solid #3d6c72; border-radius:.55rem; color:#a4f1e1; background:#12313a; font-size:.86rem; font-weight:750; text-decoration:none; }
+    .empty { padding:2rem 1rem; border:1px dashed #40506f; border-radius:.85rem; color:var(--muted); text-align:center; }
+    .empty strong { display:block; margin-bottom:.35rem; color:var(--text); font-size:1.1rem; }
+    .text-us { margin:1.2rem 0 0; color:var(--muted); font-size:.9rem; }
+    .text-us a { color:#a4f1e1; }
+    footer { padding:3rem 0 2.5rem; color:var(--muted); font-size:.83rem; }
+    footer h2 { margin:0 0 .8rem; color:var(--text); font-size:1rem; }
+    .sources { display:grid; gap:.5rem; padding:0; margin:0 0 1.5rem; list-style:none; }
+    footer a { color:#a4f1e1; }
+    .disclaimer { max-width:42rem; padding-top:1rem; border-top:1px solid var(--line); }
+    @media (min-width:640px) { header { padding-top:2rem; } .checker { padding:1.35rem; } .filter-label { width:auto; margin-right:.25rem; } .why { padding-left:1rem; } .results { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="topline"><a class="brand" href="/">Hista<span>Log</span></a><span aria-hidden="true">✦</span></div>
+    <p class="kicker">A calmer way to check</p>
+    <h1>Can I eat it?</h1>
+    <p class="intro">Search a food to see where it sits on the low-histamine spectrum. Start with what feels useful today.</p>
+  </header>
+
+  <main class="shell">
+    <section class="checker" aria-labelledby="checker-title">
+      <h2 id="checker-title" hidden>Food checker</h2>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label for="search" hidden>Search foods</label>
+        <input id="search" type="search" role="searchbox" aria-label="Search foods" placeholder="Try chicken, berries, or oats" autocomplete="off" autofocus>
+      </div>
+      <div class="filter-group" id="category-filters" aria-label="Filter by category"><span class="filter-label">Category</span></div>
+      <div class="filter-group" id="level-filters" aria-label="Filter by histamine level"><span class="filter-label">Level</span></div>
+      <div class="status-row"><p class="count" id="count" aria-live="polite">Loading foods…</p><button class="copy" id="copy-link" type="button">Copy link</button></div>
+      <p class="notice" id="error" role="alert" hidden></p>
+      <ul class="results" id="results" aria-label="Food results"></ul>
+      <p class="text-us">On a computer? Text <strong>START</strong> to <strong>+1 310 270 1048</strong> from iMessage or WhatsApp, or <a href="/#try">try HistaLog right in your browser</a>. It keeps your diary and spots your own triggers.</p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <h2>Sources</h2>
+    <ul class="sources" id="sources"><li>Loading sources…</li></ul>
+    <p class="disclaimer">This is a starting point, not medical advice. Histamine tolerance is personal and can change. Please work with a qualified clinician for guidance specific to you.</p>
+  </footer>
+
+  <script>
+    'use strict';
+    const state = { data: { cats: [], why: {}, sources: [], foods: [] }, query: '', category: 'all', level: 'all' };
+    const $ = (selector) => document.querySelector(selector);
+    const normalize = (value) => String(value || '').toLocaleLowerCase().trim().replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, '');
+    const distance = (a, b) => { if (!a || !b) return Math.max(a.length, b.length); const row = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i += 1) { let diagonal = row[0]; row[0] = i; for (let j = 1; j <= b.length; j += 1) { const above = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1)); diagonal = above; } } return row[b.length]; };
+    function matches(food, query) { const needle = normalize(query); if (!needle) return true; const name = normalize(food.name); if (name.startsWith(needle)) return true; if (name.split(/\s+/).some((word) => word.startsWith(needle))) return true; return distance(name, needle) <= Math.max(1, Math.floor(needle.length / 4)); }
+    function filteredFoods(foods, query, category, level) { return foods.filter((food) => (category === 'all' || food.cat === category) && (level === 'all' || food.level === level) && matches(food, query)).sort((a, b) => { const q = normalize(query); const ap = normalize(a.name).startsWith(q) ? 0 : 1; const bp = normalize(b.name).startsWith(q) ? 0 : 1; return ap - bp || a.name.localeCompare(b.name); }); }
+     function parseHash(hash) { const params = new URLSearchParams(String(hash || '').replace(/^#/, '')); return { query: params.get('q') || '', category: params.get('cat') || 'all', level: params.get('level') || 'all' }; }
+     function formatHash(nextState) { const params = new URLSearchParams(); if (nextState.query) params.set('q', nextState.query); if (nextState.category !== 'all') params.set('cat', nextState.category); if (nextState.level !== 'all') params.set('level', nextState.level); const next = params.toString(); return next ? `#${next}` : ''; }
+     function readHash() { return parseHash(location.hash); }
+     function writeHash() { const next = formatHash(state); history.replaceState(null, '', next || location.pathname); }
+     window.HistaLogFoods = { normalize, distance, matches, filteredFoods, parseHash, formatHash, readHash, writeHash };
+    const levelLabel = (level) => level.charAt(0).toUpperCase() + level.slice(1);
+    const askLink = (name) => `sms:+13102701048&body=${encodeURIComponent(`can I have ${name}?`)}`;
+    function chip(label, value, active, onClick) { const button = document.createElement('button'); button.className = 'chip'; button.type = 'button'; button.textContent = label; button.setAttribute('aria-pressed', String(active)); button.addEventListener('click', () => onClick(value)); return button; }
+    function renderFilters() { const cats = $('#category-filters'); const levels = $('#level-filters'); cats.querySelectorAll('.chip').forEach((node) => node.remove()); levels.querySelectorAll('.chip').forEach((node) => node.remove()); cats.append(chip('All', 'all', state.category === 'all', setCategory)); state.data.cats.forEach((cat) => cats.append(chip(`${cat.emoji || ''} ${cat.label}`, cat.key, state.category === cat.key, setCategory))); levels.append(chip('All', 'all', state.level === 'all', setLevel)); ['low', 'moderate', 'high'].forEach((value) => levels.append(chip(levelLabel(value), value, state.level === value, setLevel))); }
+    function renderSources() { const list = $('#sources'); list.replaceChildren(); if (!state.data.sources.length) { list.innerHTML = '<li>Source details are unavailable right now.</li>'; return; } state.data.sources.forEach((source) => { const item = document.createElement('li'); const link = document.createElement('a'); link.href = source.url; link.target = '_blank'; link.rel = 'noreferrer'; link.textContent = source.title; item.append(link, source.by ? ` — ${source.by}` : ''); list.append(item); }); }
+    function renderResults() { const results = $('#results'); const foods = filteredFoods(state.data.foods, state.query, state.category, state.level); results.replaceChildren(); $('#count').textContent = `${foods.length} ${foods.length === 1 ? 'food' : 'foods'} found`; if (!foods.length) { const item = document.createElement('li'); item.className = 'empty'; const strong = document.createElement('strong'); strong.textContent = 'Not in the list yet'; const copy = document.createElement('span'); copy.textContent = state.query ? `We couldn't find “${state.query}”.` : 'Try a different filter.'; const link = document.createElement('a'); link.className = 'ask'; link.href = askLink(state.query || 'this food'); link.textContent = 'Ask HistaLog'; item.append(strong, copy, document.createElement('br'), document.createElement('br'), link); results.append(item); return; } foods.forEach((food) => { const item = document.createElement('li'); item.className = 'food-row'; const details = document.createElement('details'); const summary = document.createElement('summary'); summary.className = 'food-summary'; const name = document.createElement('span'); name.className = 'food-name'; name.textContent = food.name; const pill = document.createElement('span'); pill.className = `level level-${food.level}`; pill.textContent = levelLabel(food.level); summary.append(name, pill); const why = document.createElement('p'); why.className = 'why'; why.innerHTML = `<strong>Why:</strong> ${state.data.why[food.cls] || 'Check your own tolerance and context.'}`; const expanded = document.createElement('div'); expanded.className = 'details'; const list = document.createElement('ul'); (food.because || []).forEach((reason) => { const li = document.createElement('li'); li.textContent = reason; list.append(li); }); const link = document.createElement('a'); link.className = 'ask'; link.href = askLink(food.name); link.textContent = 'Ask HistaLog'; expanded.append(list, link); details.append(summary, why, expanded); item.append(details); results.append(item); }); }
+    function sync() { $('#search').value = state.query; renderFilters(); renderResults(); writeHash(); }
+    function setCategory(value) { state.category = value; sync(); }
+    function setLevel(value) { state.level = value; sync(); }
+    async function load() { const saved = readHash(); state.query = saved.query; state.category = saved.category; state.level = saved.level; try { const response = await fetch('/foods.json', { headers: { Accept: 'application/json' } }); if (!response.ok) throw new Error(`Request failed (${response.status})`); const data = await response.json(); if (!Array.isArray(data.foods)) throw new Error('Food data is not in the expected format.'); state.data = { cats: data.cats || [], why: data.why || {}, sources: data.sources || [], foods: data.foods }; $('#error').hidden = true; renderSources(); sync(); } catch (error) { $('#error').textContent = `We couldn't load the food list. ${error.message} Please try again. You can still ask HistaLog below.`; $('#error').hidden = false; renderSources(); renderResults(); } }
+     if (typeof document !== 'undefined') {
+       $('#search').addEventListener('input', (event) => { state.query = event.target.value; sync(); });
+       $('#copy-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('#copy-link').textContent = 'Copied'; $('#copy-link').dataset.copied = 'true'; setTimeout(() => { $('#copy-link').textContent = 'Copy link'; delete $('#copy-link').dataset.copied; }, 1800); } catch (error) { $('#copy-link').textContent = 'Copy unavailable'; } });
+       window.addEventListener('hashchange', () => { Object.assign(state, readHash()); sync(); });
+       load();
+     }
+  </script>
+  <script src="https://app.merryshipmas.com/u.js" data-project="histalog-dc8491" defer></script>
+</body>
+</html>
