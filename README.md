@@ -1,5 +1,7 @@
 # HistaLog by text
 
+> 🎄 **HistaLog is in the Merry Shipmas People's Choice vote until Wed 23 Dec.** If it's useful to you, [vote here](https://app.merryshipmas.com/v/histalog-dc8491) (30 seconds, email code) · [live standings](https://histalog-text.vercel.app/standings.html)
+
 **Your histamine diary is one text away.** Text what you eat and how you feel to HistaLog in iMessage (or WhatsApp, in beta). It logs it, scores your daily histamine "bucket", answers "can I have…?", and finds the foods that keep coming before your flares. No app, no login.
 
 - **Text START:** [`sms:+13102701048?&body=START`](sms:+13102701048?&body=START)
