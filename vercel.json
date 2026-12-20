@@ -25,5 +25,11 @@
       "path": "/api/cron/feedback",
       "schedule": "0 7 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/pc-data",
+      "destination": "https://app.merryshipmas.com/api/v1/public/peoples-choice"
+    }
   ]
 }
