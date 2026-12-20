@@ -30,12 +30,15 @@ Return ONLY a JSON object with exactly these keys:
  "chat":null}
 Rules:
 - meals = things they say they ate or drank (past or now). Split separate dishes. For a dish, list its usual main ingredients in plain words (e.g. pizza -> tomato, aged cheese, bread; pad thai -> rice noodles, egg, prawn, peanut, fish sauce, lime, tamarind). Say "aged cheese" for cheddar/parmesan-type cheese, keep fresh cheeses by name (mozzarella, paneer). Keep words the person used (e.g. "leftover").
+- type: a drink on its own (wine, beer, coffee, tea, juice, a smoothie) is "drink", whatever the time.
 - minutes_ago: minutes between the current time and when it happened, from "an hour ago", "at 8", "at lunch", "last night" etc. Default 0. Never negative.
 - severity: map words: slightly/a bit/a little/mild=3, moderate/quite=5, bad=7, really bad/awful=8, worst=10; a number like "6" or "6/10" is the severity; null if no hint. Never default to 5.
 - ask: questions like "can I have X", "is X ok", "X safe?", "what about X". Not meals.
 - menu: when they list 2 or more dishes to choose between (a pasted menu, "which should I order", "X or Y?", "options: ..."), put EACH dish in menu (up to 12) and leave meals and ask empty.
 - today=true for "how's today", "summary", "how am I doing". triggers=true for "my triggers", "what's causing this", "weekly report", "what should I avoid".
+- If a symptom names a food or drink it came after ("headache after wine", "itchy since the curry"), also put that food in meals with the same minutes_ago.
 - chat: ONLY if the message is a general question or chit-chat that none of the above covers, write a warm, accurate reply under 280 characters about histamine intolerance in plain words. Never diagnose; for severe reactions say to seek urgent care. Otherwise null.
+- In chat, any food or meal idea must use only fresh, low-histamine foods: freshly cooked meat, chicken or fish, eggs, rice, oats, quinoa, potato, sweet potato, courgette, carrot, broccoli, green beans, cucumber, apple, pear, blueberries, fresh herbs, olive oil, salt. NEVER suggest lemon, lime or other citrus, vinegar, tomato, spinach, aubergine, avocado, mushrooms, aged cheese, yogurt, cured or smoked meat or fish, anything fermented, wine or beer, chocolate, nuts, strawberries, banana, pineapple, soy sauce or leftovers.
 - Use empty arrays when nothing applies. Never invent meals or symptoms that are not in the message.`;
 
 const MEAL_TYPES = new Set(['breakfast', 'lunch', 'dinner', 'snack', 'drink']);

@@ -340,7 +340,7 @@ function answerAsk(a: { food: string; ingredients: string[] }, ctx: BrainInput, 
   const food = a.food.toLowerCase();
   const why = because.filter((w) => !food.includes(w) && !w.includes(food.replace(/s$/, '')));
   const lines = [`${ICON[cls]} ${name} ${are} ${VERDICT[cls].replace('IT', are === 'are' ? 'they' : 'it')}.${why.length ? ` It has ${list(why.map(say))} in it.` : ''}`];
-  if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `🟢 ${name} ${are === 'are' ? 'aren’t' : 'isn’t'} on my high-histamine list, so probably gentle. Fresh beats leftover.`;
+  if (cls === 'low' && !own.known && !parts.some((p) => p.known)) lines[0] = `⚪ ${name} ${are === 'are' ? 'aren’t' : 'isn’t'} in my food list, and there isn’t enough evidence for me to rate ${are === 'are' ? 'them' : 'it'}, so I won’t guess. In general fresh foods are gentler than aged, fermented or leftover ones: try a small portion on a calm day and tell me how you feel.`;
   const mine = ctx.texter?.triggers.filter((t) => [a.food, ...a.ingredients].join(' ').includes(t)) ?? [];
   if (mine.length) lines.push(`❗ You told me you react to ${list(mine)}.`);
   const deep = deepLine(a.food, entries, localDate(ctx.now, ctx.tz)) ?? (because[0] ? deepLine(because[0], entries, localDate(ctx.now, ctx.tz)) : null);
@@ -621,10 +621,28 @@ async function thinkCore(ctx: BrainInput): Promise<BrainResult> {
   if (before < 4 && out.some((o) => o.includes('🪣 Bucket'))) out.push(BUCKET_WHAT);
   // First logs from someone without check-ins: offer the evening nudge once or twice, so people come back.
   if (t && t.remindHour == null && before < 2 && justLoggedAll.size) out.push('🌙 Want a gentle nudge each evening, only if you haven’t logged yet? Reply REMIND ON. REMIND OFF stops it any time.');
-  if (!out.length && parsed.chat) { out.push(parsed.chat); intents.push('chat'); }
+  if (!out.length && PERIOD.test(text)) { out.push(PERIOD_REPLY); intents.push('cycle'); }
+  if (!out.length && parsed.chat) { out.push(safeChat(parsed.chat)); intents.push('chat'); }
   if (!out.length) {
     out.push('I didn’t catch a meal or a symptom there. Try “chicken and rice for dinner”, “headache 4” or “can I have mango?”. Text HELP for more.');
     intents.push('unknown');
   }
   return done(out.join('\n\n'), intents.join('+'), telemetry);
+}
+
+const PERIOD = /\b(period|menstrua\w*|my cycle|time of the month|pms)\b/i;
+const PERIOD_REPLY = 'Thanks for telling me 🌸 Some people notice more histamine symptoms around their period, as hormone levels change. I can’t track cycles by text yet, but the HistaLog app has a period tracker on Today that checks whether your flares follow your cycle. Keep texting me meals and symptoms as usual.';
+
+/** Foods the model must not recommend: the table rates each as high, a liberator or a DAO blocker. */
+const RISKY_IDEA = /\b(lemons?|lime|limes|oranges?|grapefruit|citrus|vinegar|tomato(?:es)?|spinach|aubergine|eggplant|avocados?|mushrooms?|parmesan|cheddar|aged cheese|blue cheese|yogh?urt|salami|bacon|ham|chorizo|smoked \w+|cured \w+|sauerkraut|kimchi|miso|kombucha|soy sauce|wine|beer|chocolate|cocoa|walnuts?|cashews?|peanuts?|strawberr(?:y|ies)|bananas?|pineapple|papaya|kiwi|leftovers?)\b/gi;
+
+/** The model's free-text answer must never recommend a food the table rates as a trigger. */
+export function safeChat(reply: string): string {
+  const flagged = new Set<string>();
+  for (const sentence of reply.split(/(?<=[.!?])\s+/)) {
+    if (/\b(avoid|skip|limit|cut|not|no|never|instead of|without|high|trigger|liberator)\b/i.test(sentence)) continue;
+    for (const m of sentence.matchAll(RISKY_IDEA)) flagged.add(m[0].toLowerCase());
+  }
+  if (!flagged.size) return reply;
+  return `${reply}\n\n⚠️ Skip the ${[...flagged].slice(0, 3).join(', ')} if you’re sensitive: ${flagged.size > 1 ? 'they’re' : 'it’s'} often listed as a histamine trigger.`;
 }
