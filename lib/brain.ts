@@ -548,7 +548,7 @@ async function thinkCore(ctx: BrainInput): Promise<BrainResult> {
     if (t?.stoppedAt) return done('You’re paused, so I haven’t saved that. Text START to carry on.', 'paused');
     return done(`${HELP}\n\n${CONSENT}`, 'intro');
   }
-  if (/^(help|\?|menu|commands|info)$/.test(word)) return done(HELP, 'help');
+  if (/^(help|\?|menu|commands|info)$/.test(word)) return done(withVote(HELP, ctx.now), 'help');
   if (/^(?:what(?:'s| is| does)?|whats|explain)?\s*(?:the |my |a |this )?(?:histamine )?bucket(?: mean| means)?\??$/.test(word)) return done(BUCKET_WHAT, 'bucket_what');
   const remind = word.match(/^(?:remind(?:er|ers)?|check ?ins?|nudge)(?: me)?(?: (on|off|stop|yes|no))?(?: (?:at|around) (\d{1,2})(?: ?(am|pm))?)?$/);
   if (remind) {
@@ -645,4 +645,11 @@ export function safeChat(reply: string): string {
   }
   if (!flagged.size) return reply;
   return `${reply}\n\n⚠️ Skip the ${[...flagged].slice(0, 3).join(', ')} if you’re sensitive: ${flagged.size > 1 ? 'they’re' : 'it’s'} often listed as a histamine trigger.`;
+}
+
+/** While People's Choice voting is open (until Wed 23 Dec 2026, 23:59 UTC), HELP ends with one line asking for a vote. */
+const VOTE_END = Date.parse('2026-12-24T00:00:00Z');
+export function withVote(text: string, now: Date): string {
+  if (now.getTime() >= VOTE_END) return text;
+  return `${text}\n\n🏆 HistaLog is up for the Merry Shipmas People’s Choice award. If I’m helping you, a vote means a lot: https://app.merryshipmas.com/try/histalog-dc8491`;
 }
