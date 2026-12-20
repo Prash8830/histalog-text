@@ -91,6 +91,19 @@
     .qr { display:none; }
     .cta { width:100%; justify-content:center; }
   }
+  .ways { display:grid; gap:10px; margin-top:6px; max-width:34rem; }
+  .way { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:var(--card); border:1px solid var(--line); text-decoration:none; color:var(--ink); transition:transform .15s, box-shadow .15s; }
+  a.way:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(108,92,231,.14); }
+  .way-main { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .way-main small { color:rgba(255,255,255,.88) !important; }
+  .way-ico { font-size:22px; width:30px; text-align:center; flex:none; }
+  .way-txt { display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+  .way-txt b { font-size:16px; }
+  .way-txt small { font-size:13px; color:var(--muted); line-height:1.35; }
+  .way-go { font-weight:800; font-size:18px; flex:none; }
+  .way-soon { opacity:.72; }
+  .way-tag { font-size:12px; font-weight:800; color:var(--primary); background:var(--soft); border-radius:999px; padding:4px 10px; flex:none; }
+  .ways + .cta2 { margin-left:0; padding-left:2px; }
   .cta2 { display:inline-block; margin-left:12px; font-weight:700; color:var(--primary); text-decoration:none; padding:14px 6px; }
   .cta2:hover { text-decoration:underline; }
   @media (max-width:760px) { .cta2 { display:block; margin:10px 0 0; padding:4px 0; } }
@@ -117,14 +130,31 @@
   <div class="hero">
     <div>
       <h1>Your histamine diary is <em>one text away</em>.</h1>
-      <p class="lead">Text what you eat and how you feel. HistaLog scores your histamine bucket, answers “can I have…?”, and finds the foods behind your flares. No app. No login. No forms.</p>
-      <a class="cta" id="cta" href="sms:+13102701048?&body=START">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.5 6.1L5 21l4.2-2.3c.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>
-        Text START to begin
-      </a>
-      <a class="cta2" href="#try">Or try it right here in your browser ↓</a>
+      <p class="lead">Text what you eat and how you feel. HistaLog scores your histamine bucket, answers “can I have…?”, and finds the foods behind your flares. Text it, use the website, or try it right here.</p>
+      <div class="ways" aria-label="Ways to try HistaLog">
+        <a class="way way-main" id="cta" href="sms:+13102701048?&body=START">
+          <span class="way-ico">💬</span>
+          <span class="way-txt"><b>iMessage</b><small>Text START to +1 (310) 270-1048. iPhone, iPad or Mac.</small></span>
+          <span class="way-go">→</span>
+        </a>
+        <a class="way" href="https://histalog.vercel.app/welcome">
+          <span class="way-ico">🌐</span>
+          <span class="way-txt"><b>Website</b><small>Sign in with Google or email. Any phone or computer.</small></span>
+          <span class="way-go">→</span>
+        </a>
+        <a class="way" href="#try">
+          <span class="way-ico">⚡</span>
+          <span class="way-txt"><b>Try it here</b><small>No sign-up. Chat with HistaLog on this page.</small></span>
+          <span class="way-go">↓</span>
+        </a>
+        <div class="way way-soon" aria-disabled="true">
+          <span class="way-ico">🟢</span>
+          <span class="way-txt"><b>WhatsApp</b><small>Working in testing; opening to everyone soon. Use iMessage or the website today.</small></span>
+          <span class="way-tag">Soon</span>
+        </div>
+      </div>
       <a class="cta2" href="/foods.html">Can I eat it? Check 357 foods →</a>
-      <div class="under">Opens Messages to <b>+1 (310) 270-1048</b> with START filled in. Text STOP any time.<br>On Android? Use the <a href="https://histalog.vercel.app">HistaLog web app</a> or try the box below.</div>
+      <div class="under">Same diary everywhere: link your texts to the web app with LINK + code. Text STOP any time.</div>
       <div class="under" style="opacity:.8;margin-top:6px">ⓘ For information only, not medical advice. Food tolerance varies from person to person: check diet changes with your doctor or dietitian.</div>
       <div class="qr"><img src="/qr.svg" alt="QR code that opens a text to HistaLog"><p>On a computer? Scan with your iPhone camera to start the chat.</p></div>
     </div>
