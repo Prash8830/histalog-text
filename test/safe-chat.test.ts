@@ -15,5 +15,6 @@ test('safe ideas and warnings to avoid pass unchanged', () => {
 import { withVote } from '../lib/brain.js';
 test('HELP asks for a vote only while voting is open', () => {
   assert.match(withVote('help', new Date('2026-12-20T10:00:00Z')), /try\/histalog-dc8491/);
-  assert.equal(withVote('help', new Date('2026-12-24T00:00:01Z')), 'help');
+  assert.match(withVote('help', new Date('2026-12-25T02:59:00Z')), /try\/histalog-dc8491/);
+  assert.equal(withVote('help', new Date('2026-12-25T03:00:01Z')), 'help');
 });

@@ -1,6 +1,6 @@
-/* People's Choice banner: shown until voting closes (Wed 23 Dec 2026, 23:59 UTC), dismissible. */
+/* People's Choice banner: shown until voting closes (Fri 25 Dec 2026, 03:00 UTC), dismissible. */
 (function () {
-  var END = Date.parse('2026-12-24T00:00:00Z');
+  var END = Date.parse('2026-12-25T03:00:00Z');
   if (Date.now() >= END) return;
   try { if (localStorage.getItem('hl_vote_hide') === '1') return; } catch (e) {}
   var url = 'https://app.merryshipmas.com/try/histalog-dc8491';

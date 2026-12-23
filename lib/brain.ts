@@ -647,8 +647,8 @@ export function safeChat(reply: string): string {
   return `${reply}\n\n⚠️ Skip the ${[...flagged].slice(0, 3).join(', ')} if you’re sensitive: ${flagged.size > 1 ? 'they’re' : 'it’s'} often listed as a histamine trigger.`;
 }
 
-/** While People's Choice voting is open (until Wed 23 Dec 2026, 23:59 UTC), HELP ends with one line asking for a vote. */
-const VOTE_END = Date.parse('2026-12-24T00:00:00Z');
+/** While People's Choice voting is open (until Fri 25 Dec 2026, 03:00 UTC), HELP ends with one line asking for a vote. */
+const VOTE_END = Date.parse('2026-12-25T03:00:00Z');
 export function withVote(text: string, now: Date): string {
   if (now.getTime() >= VOTE_END) return text;
   return `${text}\n\n🏆 HistaLog is up for the Merry Shipmas People’s Choice award. If I’m helping you, a vote means a lot: https://app.merryshipmas.com/try/histalog-dc8491`;

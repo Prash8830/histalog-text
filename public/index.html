@@ -333,9 +333,9 @@ function showSession() {
 }
 const VOTE_URL = 'https://app.merryshipmas.com/v/histalog-dc8491';
 function voteNudge(why) {
-  try { if (Date.now() > Date.parse('2026-12-24T00:00:00Z') || localStorage.getItem('hl-vote-nudge')) return; localStorage.setItem('hl-vote-nudge', why); } catch { return; }
+  try { if (Date.now() > Date.parse('2026-12-25T03:00:00Z') || localStorage.getItem('hl-vote-nudge')) return; localStorage.setItem('hl-vote-nudge', why); } catch { return; }
   const lead = why === 'up' ? 'Glad that helped 💜' : 'Enjoying HistaLog?';
-  $('chat').insertAdjacentHTML('beforeend', `<div class="bubble bot vote-nudge">${lead} It’s in the Merry Shipmas People’s Choice vote until Wed 23 Dec. A vote takes 30 seconds: <a href="${VOTE_URL}" target="_blank" rel="noopener">vote for HistaLog</a> 🙏</div>`);
+  $('chat').insertAdjacentHTML('beforeend', `<div class="bubble bot vote-nudge">${lead} It’s in the Merry Shipmas People’s Choice vote until Fri 25 Dec, 03:00 UTC. A vote takes 30 seconds: <a href="${VOTE_URL}" target="_blank" rel="noopener">vote for HistaLog</a> 🙏</div>`);
   $('chat').scrollTop = $('chat').scrollHeight;
 }
 async function ask() {
